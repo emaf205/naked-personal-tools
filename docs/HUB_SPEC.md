@@ -6,10 +6,11 @@ Purpose: personal creative/operational workbench that converts ideas and existin
 |---|---|---|---|
 | PWA Builder 3.1 | `site/tools/pwa-builder/index.html` | Guided PWA agentic kit compiler | Existing color edition |
 | Idea Prototype Builder 3.1 | `site/tools/idea-prototype-builder/index.html` | Guided general software prototype kit | Existing streamlined implementation |
-| Flow Launcher 3.1 | `site/tools/flow-launcher/index.html` | 1-Click prompt launcher and workflow converter for ChatGPT | Implemented in portal |
 | AI-to-Tool Engine 1.0 | `site/tools/ai-to-tool/index.html` | Auto-activating master agent instruction protocol to transform plugins, skills, prompts and files into portable tools or workflows | Implemented in portal |
 | Pipeline Hub 1.0 | `site/tools/pipeline-hub/index.html` | Full catalog of studio skills and pipelines with clear inputs, outputs and 1-click prompts | Implemented in portal |
 | Instant UX 1.0 | `site/tools/instant-ux/index.html` | Visual reference & mockup to sampled color palette, design DNA & 1-click Master Prompt | Implemented in portal |
+
+Flow Launcher 3.1 has been archived under `releases/flow-launcher/` as its workflow launcher and cataloging capabilities are superseded by AI-to-Tool Engine, Pipeline Hub and Instant UX.
 
 Landing/Asset Builder is a future tool idea. The AI-to-Tool conversion engine is now live both as an operational workbench tool and workspace skill.
 
