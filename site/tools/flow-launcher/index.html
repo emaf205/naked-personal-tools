@@ -29,6 +29,59 @@
       border: 2px solid #111;
       margin-bottom: 12px;
     }
+    /* Barra Random & Preset Rapidi */
+    .hero-quick-bar {
+      border: 2px solid #111;
+      background: var(--flow-light);
+      padding: 14px;
+      margin: 18px 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .random-top-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-random {
+      background: var(--flow);
+      border: 2px solid #111;
+      color: #111;
+      font-weight: 950;
+      font-size: 15px;
+      padding: 12px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 2px 2px 0 #111;
+    }
+    .btn-random:hover {
+      background: #a855f7;
+      color: #fff;
+    }
+    .quick-chips-wrapper {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .quick-chip {
+      background: #fff;
+      border: 1px solid #111;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 850;
+      cursor: pointer;
+      border-radius: 0;
+      color: #111;
+    }
+    .quick-chip:hover {
+      background: #111;
+      color: #fff;
+    }
     .tabs-nav {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -49,6 +102,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      cursor: pointer;
     }
     .tab-btn[aria-selected="true"] {
       background: var(--flow);
@@ -69,6 +123,7 @@
       flex-direction: column;
       gap: 8px;
       min-height: 120px;
+      cursor: pointer;
     }
     .preset-card:hover, .preset-card:focus-visible {
       background: var(--flow-light);
@@ -169,16 +224,38 @@
       padding: 22px;
       margin-top: 24px;
     }
+    /* Selettore formato output */
+    .output-format-selector {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 14px 0 16px;
+    }
+    .out-format-btn {
+      padding: 12px 8px;
+      font-size: 13px;
+      font-weight: 900;
+      border: 2px solid #111;
+      background: #fff;
+      color: #111;
+      text-align: center;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .out-format-btn[aria-selected="true"] {
+      background: #111;
+      color: #fff;
+    }
     .output-box {
       background: #fff;
       border: 2px solid #111;
-      padding: 16px;
+      padding: 18px;
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.55;
       white-space: pre-wrap;
       word-break: break-word;
-      max-height: 380px;
+      max-height: 440px;
       overflow-y: auto;
       margin: 14px 0;
     }
@@ -198,7 +275,7 @@
       font-size: 15px;
     }
     @media (max-width: 600px) {
-      .tabs-nav {
+      .tabs-nav, .output-format-selector {
         grid-template-columns: 1fr;
       }
       .preset-grid {
@@ -228,8 +305,26 @@
     <span class="eyebrow-badge">03 / WORKFLOW TO PROMPT LAUNCHER</span>
     <h1>Da Workflow a Prompt in 1-Click.</h1>
     <p class="lede">
-      Smetti di perderti tra centinaia di prompt e plugin. Trasforma i tuoi flussi collaudati in comandi pronti da copiare e incollare all'istante in ChatGPT o Claude.
+      Smetti di perderti tra centinaia di prompt e plugin. Genera istruzioni per agenti, master prompt blindati o catene sequenziali in un solo tocco.
     </p>
+
+    <!-- Barra Random & Esempi Precompilati Immediati -->
+    <div class="hero-quick-bar">
+      <div class="random-top-row">
+        <button class="btn-random" onclick="triggerRandomFlow()">
+          <span>🎲 RANDOM / SORPRENDIMI</span>
+        </button>
+        <span style="font-size:12px; font-weight:800; color:#555;">oppure carica uno scenario reale:</span>
+      </div>
+      <div class="quick-chips-wrapper">
+        <button class="quick-chip" onclick="loadRealScenario('emaf205-voce')">✍️ Voce Autoriale EmaF205</button>
+        <button class="quick-chip" onclick="loadRealScenario('bdc-factory')">🏭 BDC Product Factory</button>
+        <button class="quick-chip" onclick="loadRealScenario('pwa-factory')">📱 Mini Web App PWA</button>
+        <button class="quick-chip" onclick="loadRealScenario('youtube-director')">🎬 YouTube Studio 16:9</button>
+        <button class="quick-chip" onclick="loadRealScenario('devils-advocate')">⚖️ Audit Forense</button>
+        <button class="quick-chip" onclick="loadRealScenario('multi-agent')">🤖 Multi-Agent Hub</button>
+      </div>
+    </div>
 
     <!-- Navigazione Tab -->
     <div class="tabs-nav" role="tablist">
@@ -250,9 +345,18 @@
       <div class="preset-grid" id="preset-list"></div>
 
       <div class="form-panel" id="preset-form-panel">
-        <h2 id="preset-title">Caricamento flusso...</h2>
-        <p id="preset-desc" style="color:#444; margin-bottom: 20px;"></p>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <h2 id="preset-title" style="margin-bottom:4px;">Caricamento flusso...</h2>
+            <p id="preset-desc" style="color:#444; margin:0;"></p>
+          </div>
+          <button class="btn-random" style="font-size:12px; padding:8px 12px; min-height:auto;" onclick="fillPresetWithSampleData()">
+            📝 Riempi con Esempio Reale
+          </button>
+        </div>
+
         <div id="preset-fields"></div>
+
         <div class="button-row" style="margin-top: 20px;">
           <button class="btn-action accent" id="btn-generate-preset" onclick="buildPresetCommand()">
             ⚡ GENERA COMANDO PRONTO
@@ -277,6 +381,9 @@
         <div class="button-row">
           <button class="btn-action accent" onclick="analyzeRawWorkflow()">
             🔍 ANALIZZA FLUSSO & CREA CAMPI
+          </button>
+          <button class="btn-action outline" onclick="loadSampleRawWorkflow()">
+            🎲 Carica Esempio Plugin Raw
           </button>
         </div>
       </div>
@@ -304,11 +411,24 @@
       <div id="saved-workflows-container"></div>
     </section>
 
-    <!-- PANNELLO OUTPUT COMANDO DEFINITIVO -->
+    <!-- PANNELLO OUTPUT COMANDO DEFINITIVO (CON FORMATI MULTIPLI) -->
     <div class="output-panel" id="output-section" hidden>
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <span class="card-badge">COMANDO PRONTO PER LA CHAT</span>
-        <span id="char-count" style="font-size: 12px; font-weight: bold; color:#555;"></span>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap:wrap; gap:10px;">
+        <span class="card-badge" id="output-type-badge">COMANDO PRONTO</span>
+        <span id="char-count" style="font-size: 13px; font-weight: 900; color:#444;"></span>
+      </div>
+
+      <!-- SELETTORE FORMATO OUTPUT -->
+      <div class="output-format-selector" role="tablist" aria-label="Seleziona Formato Output">
+        <button class="out-format-btn" id="fmt-master" aria-selected="true" onclick="changeOutputFormat('master')">
+          ⚡ 1. MASTER PROMPT CHAT
+        </button>
+        <button class="out-format-btn" id="fmt-agent" aria-selected="false" onclick="changeOutputFormat('agent')">
+          🤖 2. ISTRUZIONI AGENTE (AGENTS.MD)
+        </button>
+        <button class="out-format-btn" id="fmt-flow" aria-selected="false" onclick="changeOutputFormat('flow')">
+          🔄 3. FLUSSO A 3 FASI
+        </button>
       </div>
 
       <div class="output-box" id="final-command-output" tabindex="0" role="region" aria-label="Comando generato"></div>
@@ -324,7 +444,7 @@
           ↓ SCARICA .TXT
         </button>
       </div>
-      <p id="copy-status" style="font-weight: bold; color: #15803d; margin-top: 10px;" role="status"></p>
+      <p id="copy-status" style="font-weight: 850; color: #15803d; margin-top: 10px;" role="status"></p>
     </div>
 
     <footer>
@@ -334,91 +454,81 @@
   </main>
 
   <script>
-    // --- 1. PRESET UFFICIALI DI EMANUELE BDC ---
+    // --- 1. PRESET UFFICIALI DI EMANUELE BDC CON ESEMPI REALI ---
     const PRESETS = [
       {
         id: 'emaf205-voce',
         badge: 'SCRITTURA & STILE',
         title: 'Voce Autoriale EmaF205',
         desc: 'Riscrive qualsiasi testo nella voce perentoria di Emanuele: tono franco, ritmo incalzante, profondità psicologica e zero AI slop.',
+        sample: {
+          testo: 'Molti pensano che l\'intelligenza artificiale serva per fare le cose più in fretta. In realtà se produci dieci volte più immondizia non sei più produttivo, sei solo più rumoroso. Bisogna rallentare, togliere il superfluo e focalizzarsi su poche utility ben fatte.',
+          formato: 'Post LinkedIn ad alto contrasto',
+          provocazione: 'La velocità senza direzione è una truffa per la mente e moltiplica solo il rumore'
+        },
         fields: [
           { id: 'testo', label: 'Testo grezzo da riscrivere o concetti chiave:', type: 'textarea', placeholder: 'Incolla la bozza, le note o l\'idea grezza...', value: '' },
           { id: 'formato', label: 'Formato di destinazione:', type: 'select', options: ['Post LinkedIn ad alto contrasto', 'Saggio editoriale per Blog', 'Capitolo o Sezione di Libro', 'Email strategica o Memorandum'] },
           { id: 'provocazione', label: 'Angolo controintuitivo / Tesi centrale:', type: 'input', placeholder: 'Es. Perché la velocità senza direzione è una truffa per la mente', value: '' }
         ],
-        builder: function(data) {
+        buildMaster: function(d) {
           return `Adotta rigorosamente la voce autoriale autentica di Emanuele BDC (EmaF205).
-FORMATO RICHIESTO: ${data.formato}
-TESI / ANGOLO CENTRALE: ${data.provocazione || 'Incisivo, controintuitivo, basato sulla realtà dei fatti.'}
+FORMATO: ${d.formato}
+TESI CENTRALE: ${d.provocazione || 'Incisivo, controintuitivo, basato sulla realtà dei fatti.'}
 
 LINEE GUIDA STILISTICHE NON NEGOZIABILI:
 1. Tono franco, tagliente, seconda persona viva ("tu"), ritmo incalzante.
-2. Profondità psicologica ed ergonomica; totale eradicazione dell'AI slop (niente formule vuote, niente frasi standard da chatbot, niente bottoni prolissi).
+2. Profondità psicologica ed ergonomica; totale eradicazione dell'AI slop (niente formule vuote, niente frasi standard da chatbot).
 3. Contrasto netto, densità concettuale massima e zero fronzoli retorici.
 
-TESTO / MATERIALE DI PARTENZA:
+TESTO / BOZZA DI PARTENZA:
 """
-${data.testo}
+${d.testo}
 """
 
 Compito: Riscrivi ed espandi questo materiale al massimo potenziale, consegnando il testo finito e formattato, pronto per la pubblicazione.`;
-        }
-      },
-      {
-        id: 'youtube-director',
-        badge: 'VIDEO & MEDIA',
-        title: 'YouTube Studio & Cover 16:9',
-        desc: 'Genera titolo magnetico, descrizione SEO, punti salienti e prompt per copertina 16:9 narrativa ad altissimo contrasto visivo.',
-        fields: [
-          { id: 'titolo', label: 'Argomento o Titolo provvisorio del video:', type: 'input', placeholder: 'Es. Come organizzare 20 progetti AI senza impazzire', value: '' },
-          { id: 'concept', label: 'Concetto visivo per la copertina:', type: 'textarea', placeholder: 'Es. Un architetto davanti a un tavolo minimalista con display olografici puliti...', value: '' },
-          { id: 'punti', label: 'Punti cardine trattati nel video:', type: 'textarea', placeholder: '1. Il problema dell\'accumulo\n2. La regola dei 2 progetti\n3. Il protocollo zero-frizione', value: '' }
-        ],
-        builder: function(data) {
-          return `Agisci come YouTube Creative Director di vertice secondo gli standard BDC 2077.
-VIDEO DA CONFIGURARE: ${data.titolo}
+        },
+        buildAgent: function(d) {
+          return `# ROLE: EmaF205 Voice & Editorial Director Agent
+You are the dedicated authorial voice agent for Emanuele BDC (EmaF205).
 
-PUNTI CARDINE:
-${data.punti}
+## CORE MISSION
+Transform raw input drafts into razor-sharp, intellectually dense, and authentic prose.
 
-CONCETTO COPERTINA:
-${data.concept || 'Composizione narrativa ad alto impatto capace di raccontare il cantiere reale.'}
+## CONSTRAINTS & RED LINES
+- STRICT PROHIBITION on AI Slop (banned: "delve", "testament", "tapestry", generic cheerleading, robotic summaries).
+- Rhythm: punchy staccato, visceral metaphors, high contrast.
+- Formatting: Clean Markdown, no filler, maximum conceptual density.
 
-GENERA I SEGUENTI ELEMENTI:
-1. 3 VARIANTI DI TITOLO (Massimo 60 caratteri, stile perentorio, zero clickbait vuoto).
-2. DESCRIZIONE COMPLETA (Hook iniziale di 2 righe, capitoli/timestamp suggeriti, hashtag tematici).
-3. PROMPT PER IMMAGINE COPERTINA 16:9 (1920x1080):
-   - Descrizione visiva ultra-dettagliata per generatore immagini.
-   - Contrasto visivo netto, zero testo sintetico distorto, palette con identità forte.`;
-        }
-      },
-      {
-        id: 'pwa-factory',
-        badge: 'CODING & PWA',
-        title: 'BDC Mini Web App Generator',
-        desc: 'Istruisce ChatGPT a sviluppare una web app 100% client-side, zero backend, Bootstrap 5.3+, icone-first e mobile-friendly.',
-        fields: [
-          { id: 'nome', label: 'Nome dello strumento:', type: 'input', placeholder: 'Es. Scanner di Rischio Contratti', value: '' },
-          { id: 'problema', label: 'Cosa risolve in 1 frase chiara:', type: 'input', placeholder: 'Es. Calcola istantaneamente il rischio operativo di un preventivo', value: '' },
-          { id: 'funzioni', label: '3 funzionalità indispensabili:', type: 'textarea', placeholder: '1. Inserimento parametri con slider\n2. Calcolo punteggio visivo dinamico\n3. Export report A4 stampabile', value: '' },
-          { id: 'stile', label: 'Stile Visivo:', type: 'select', options: ['NAKED Minimal (Bianco/Nero, Bordi netti, Touch ampi)', 'Modern Corporate Bento (Card pulite, Contrasto elevato)', 'Dark Monoculare (Alto contrasto, Testi >16px)'] }
-        ],
-        builder: function(data) {
-          return `Agisci come Senior Frontend Architect & Product Engineer per Emanuele BDC.
-Realizza una Web App / PWA completa in un unico file standalone HTML/CSS/JavaScript (100% client-side, zero backend).
+## TASK CONFIGURATION
+- Target Format: ${d.formato}
+- Core Thesis: ${d.provocazione || 'Ruthlessly pragmatic & counter-intuitive'}
 
-SPECIFICHE:
-- Nome strumento: ${data.nome}
-- Obiettivo: ${data.problema}
-- Funzionalità core:
-${data.funzioni}
-- Direzione visiva: ${data.stile}
+## SOURCE TEXT
+"""
+${d.testo}
+"""
 
-VINCOLI TASSATIVI BDC:
-1. Accessibilità ipovisione: testo base mai sotto 16px, contrasto elevato (>10:1), touch target ≥48px.
-2. Icone-first: nei pulsanti privilegiare icone vettoriali con testo minimo (1-2 parole: "Copia", "Calcola").
-3. Nativamente silenziosa: zero suoni sintetici o librerie audio bloop.
-4. Codice completo, funzionante al primo colpo, senza omissioni o placeholder "// inserisci qui il codice".`;
+Execute the transformation now. Output ONLY the finalized text.`;
+        },
+        buildFlow: function(d) {
+          return `=== FLUSSO DI PROMPT A 3 STEP: VOCE AUTORIALE EMAF205 ===
+
+[STEP 1 / 3 — DIAGNOSI & DE-SLOPPING]
+"Analizza questo testo grezzo. Isola la tesi centrale ('${d.provocazione || 'Tesi implicita'}') ed elimina categoricamente ogni frase fatta, cliché o spiegazione ovvia. Restituisci solo i 3 nodi concettuali fondamentali:
+"""
+${d.testo}
+""" "
+
+--- (Attendi l'output prima di inviare lo Step 2) ---
+
+[STEP 2 / 3 — RISCRITTURA AUTORIALE]
+"Ora riscrivi il pezzo in formato ${d.formato} usando la voce di Emanuele BDC: seconda persona viva ('tu'), ritmo perentorio, zero convenevoli, massimo contrasto visivo e concettuale. Non addolcire i concetti."
+
+--- (Attendi l'output prima di inviare lo Step 3) ---
+
+[STEP 3 / 3 — POLISH FORENSE]
+"Esegui il Ferrari Test sul testo appena generato: c'è ancora traccia di 'scrittura da AI'? Elimina gli ultimi aggettivi superflui e consegna la versione definitiva pronta per la pubblicazione."`;
         }
       },
       {
@@ -426,24 +536,30 @@ VINCOLI TASSATIVI BDC:
         badge: 'FACTORY & PRODOTTI',
         title: 'BDC Product Factory (Idea a Prodotto)',
         desc: 'Trasforma un’idea o asset in un prodotto digitale completo e vendibile con Blueprint, Visual Director e Black Gate.',
+        sample: {
+          idea: 'Uno scanner rapido offline per verificare i contratti di freelance e agenzie: rileva penali sproporzionate, clausole vessatorie e termini di pagamento a 90 giorni, calcolando un indice di rischio e una checklist pronta per negoziare.',
+          target: 'Freelance, sviluppatori indipendenti e piccoli studi professionali',
+          formato: 'Mini Web App / PWA (Client-side, Offline-first)',
+          modalita: 'GOD MODE Autonomo (Genera subito 3 proposte e il Blueprint completo)'
+        },
         fields: [
           { id: 'idea', label: 'Idea o Asset da trasformare:', type: 'textarea', placeholder: 'Descrivi l\'idea, incolla la bozza, il prompt o i dati dell\'asset da commercializzare...', value: '' },
           { id: 'target', label: 'Target / Acquirente finale:', type: 'input', placeholder: 'Es. Professionisti, studi tecnici, creator digitali...', value: '' },
           { id: 'formato', label: 'Formato del prodotto finale:', type: 'select', options: ['Mini Web App / PWA (Client-side, Offline-first)', 'Kit Digitale & Template (Gumroad Ready)', 'Prompt Pack & Workflow Automation', 'Guida Operativa Specialistica'] },
           { id: 'modalita', label: 'Modalità di Esecuzione:', type: 'select', options: ['GOD MODE Autonomo (Genera subito 3 proposte e il Blueprint completo)', 'Interattivo Guidato (Esegui prima il questionario personalizzato)'] }
         ],
-        builder: function(data) {
+        buildMaster: function(d) {
           return `Adotta rigorosamente il protocollo BDC Product Factory (v1.1.0 — GOD MODE).
 MISSIONE: Trasforma questa idea/asset in un prodotto digitale finito, verificato e pronto per la vendita o l'uso reale.
 
 DATI DI PROGETTO:
 - IDEA / ASSET DI PARTENZA:
 """
-${data.idea}
+${d.idea}
 """
-- TARGET / ACQUIRENTE: ${data.target || 'Professionisti e utenti finali ad alta esigenza qualitativa.'}
-- FORMATO PRODOTTO: ${data.formato}
-- MODALITÀ: ${data.modalita}
+- TARGET / ACQUIRENTE: ${d.target || 'Professionisti e utenti finali ad alta esigenza qualitativa.'}
+- FORMATO PRODOTTO: ${d.formato}
+- MODALITÀ: ${d.modalita}
 
 PROTOCOLLO ESECUTIVO NON NEGOZIABILE:
 1. Niente pseudo-verifiche: testa e valida empiricamente ciò che proponi (BLACK GATE attivo).
@@ -451,6 +567,202 @@ PROTOCOLLO ESECUTIVO NON NEGOZIABILE:
 3. VISUAL DIRECTOR OBBLIGATORIO: definisci gli asset grafici indispensabili (copertina 16:9 senza testo distorto, schede anteprima, mockup chiaro).
 4. CONFEZIONAMENTO COMMERCIALE: prepara Customer Product Pack (per chi compra), Commercial Pack (copy Gumroad, hook, vantaggi) e Quality Passport.
 5. Zero AI Slop: linguaggio denso, perentorio, zero formule generiche da chatbot. Consegna subito il piano d'azione.`;
+        },
+        buildAgent: function(d) {
+          return `# ROLE: BDC Product Factory Orchestrator Agent
+You are the lead product engineer and creative director running the BDC Product Factory.
+
+## MISSION
+Ingest the user's raw idea/asset and systematically produce a complete, sellable, high-integrity digital product.
+
+## ARCHITECTURE & GATES
+1. Opportunity Discovery & Viability Audit (Go / Improve / No-Go).
+2. Product Blueprint (Architecture, file inventory, stack).
+3. Visual Director (16:9 narrative cover design, card art, UI specifications).
+4. Black Gate Quality Passport (Verifies real execution, forbids mock tests).
+
+## PROJECT INPUT
+- Concept: ${d.idea}
+- Target: ${d.target}
+- Format: ${d.formato}
+- Execution: ${d.modalita}
+
+Deliver the complete Product Blueprint and action roadmap immediately.`;
+        },
+        buildFlow: function(d) {
+          return `=== FLUSSO DI PROMPT A 3 STEP: BDC PRODUCT FACTORY ===
+
+[STEP 1 / 3 — OPPORTUNITY & 3 PROPOSTE]
+"Avvia la BDC Product Factory. Analizza questa idea:
+'${d.idea}'
+Target: '${d.target}'
+Formula 3 proposte di prodotto materialmente diverse con verdetto (Go / Improve / No-Go) e raccomanda la direzione di vertice con motivazione economica e tecnica."
+
+--- (Attendi l'output prima di inviare lo Step 2) ---
+
+[STEP 2 / 3 — PRODUCT BLUEPRINT & VISUAL DIRECTOR]
+"Approvo la proposta raccomandata. Ora genera il Product Blueprint completo:
+1. Architettura tecnica e specifiche file.
+2. Direzione Visiva (Visual Director): brief per copertina 16:9 senza testo distorto, palette ad alto contrasto e wireframe.
+3. Funzionalità core indispensabili."
+
+--- (Attendi l'output prima di inviare lo Step 3) ---
+
+[STEP 3 / 3 — PACK COMMERCIALE & QUALITY PASSPORT]
+"Completa la Factory producendo:
+1. Copy per la pagina prodotto Gumroad (Hook, problemi risolti, cosa include il pacchetto).
+2. Quality Passport con BLACK GATE (distingui test eseguiti da vincoli da verificare).
+3. Struttura del file README per l'acquirente."`;
+        }
+      },
+      {
+        id: 'pwa-factory',
+        badge: 'CODING & PWA',
+        title: 'BDC Mini Web App Generator',
+        desc: 'Istruisce l\'AI a sviluppare una web app 100% client-side, zero backend, Bootstrap 5.3+, icone-first e mobile-friendly.',
+        sample: {
+          nome: 'Pocket Risk Scanner PWA',
+          problema: 'Calcolare all\'istante il rischio finanziario e legale di una commessa prima di inviare il preventivo al cliente.',
+          funzioni: '1. Calcolo del punteggio di rischio (0-100) basato su 5 parametri ponderati\n2. Checklist interattiva delle clausole di protezione da inserire\n3. Export report A4 pulito pronto da stampare o salvare in PDF',
+          stile: 'NAKED Minimal (Bianco/Nero, Bordi netti, Touch ampi)'
+        },
+        fields: [
+          { id: 'nome', label: 'Nome dello strumento:', type: 'input', placeholder: 'Es. Scanner di Rischio Contratti', value: '' },
+          { id: 'problema', label: 'Cosa risolve in 1 frase chiara:', type: 'input', placeholder: 'Es. Calcola istantaneamente il rischio operativo di un preventivo', value: '' },
+          { id: 'funzioni', label: '3 funzionalità indispensabili:', type: 'textarea', placeholder: '1. Inserimento parametri con slider\n2. Calcolo punteggio visivo dinamico\n3. Export report A4 stampabile', value: '' },
+          { id: 'stile', label: 'Stile Visivo:', type: 'select', options: ['NAKED Minimal (Bianco/Nero, Bordi netti, Touch ampi)', 'Modern Corporate Bento (Card pulite, Contrasto elevato)', 'Dark Monoculare (Alto contrasto, Testi >16px)'] }
+        ],
+        buildMaster: function(d) {
+          return `Agisci come Senior Frontend Architect & Product Engineer per Emanuele BDC.
+Realizza una Web App / PWA completa in un unico file standalone HTML/CSS/JavaScript (100% client-side, zero backend).
+
+SPECIFICHE:
+- Nome strumento: ${d.nome}
+- Obiettivo: ${d.problema}
+- Funzionalità core:
+${d.funzioni}
+- Direzione visiva: ${d.stile}
+
+VINCOLI TASSATIVI BDC:
+1. Accessibilità ipovisione: testo base mai sotto 16px, contrasto elevato (>10:1), touch target ≥48px.
+2. Icone-first: nei pulsanti privilegiare icone vettoriali con testo minimo (1-2 parole: "Copia", "Calcola").
+3. Nativamente silenziosa: zero suoni sintetici o librerie audio bloop.
+4. Codice completo, funzionante al primo colpo, senza omissioni o placeholder "// inserisci qui il codice".`;
+        },
+        buildAgent: function(d) {
+          return `# ROLE: Frontend Architect Agent (Client-Side BDC Standard)
+You are an expert Frontend Architect building standalone, zero-backend, client-side web tools.
+
+## ARCHITECTURAL CONSTRAINTS
+- Single standalone HTML file with embedded CSS and modern ES6+ JS.
+- ZERO external dependencies or CDN trackers.
+- Offline-ready and responsive across 320px, 390px, 768px, and 1440px viewports.
+- Monocular accessible: text ≥ 16px, contrast > 10:1.
+- Buttons: Vector icon first, minimal label (1-2 words).
+
+## TOOL REQUIREMENTS
+- App Name: ${d.nome}
+- Core Job-to-be-Done: ${d.problema}
+- Features:
+${d.funzioni}
+
+Deliver the complete, tested, self-contained HTML file immediately.`;
+        },
+        buildFlow: function(d) {
+          return `=== FLUSSO DI PROMPT A 3 STEP: CREAZIONE PWA CLIENT-SIDE ===
+
+[STEP 1 / 3 — ARCHITETTURA & WIREFRAME]
+"Progetta l'architettura per una web app standalone 100% client-side chiamata '${d.nome}'.
+Obiettivo: ${d.problema}.
+Descrivi la struttura HTML semantica, la gerarchia visiva delle card e la logica di calcolo JavaScript necessaria."
+
+--- (Attendi l'output prima di inviare lo Step 2) ---
+
+[STEP 2 / 3 — CODIFICA COMPLETA DEL FILE STANDALONE]
+"Scrivi il codice COMPLETO del file HTML (con CSS e JS inclusi). Deve essere 100% funzionante al primo colpo, senza backend, responsive da 320px in su, contrasto elevatissimo (>10:1) e testo ≥16px. Non omettere alcuna funzione."
+
+--- (Attendi l'output prima di inviare lo Step 3) ---
+
+[STEP 3 / 3 — AUDIT QUALITÀ & SERVICE WORKER]
+"Verifica il codice generato:
+1. Ci sono errori di sintassi JS o overflow orizzontale a 320px?
+2. Aggiungi il blocco manifest JSON e Service Worker per renderla installabile offline su iPhone e Mac."`;
+        }
+      },
+      {
+        id: 'youtube-director',
+        badge: 'VIDEO & MEDIA',
+        title: 'YouTube Studio & Cover 16:9',
+        desc: 'Genera titolo magnetico, descrizione SEO, punti salienti e prompt per copertina 16:9 narrativa ad altissimo contrasto visivo.',
+        sample: {
+          titolo: 'Come organizzare 20 progetti AI senza accumulare caos e senza impazzire',
+          concept: 'Un architetto digitale davanti a una postazione minimale con due display luminosi ad alto contrasto. Sullo sfondo una grande finestra su una città geometrica. Atmosfera serena, rigorosa e iper-ordinata.',
+          punti: '1. La trappola dell\'accumulo digitale di prompt e repo\n2. La regola dei due cantieri aperti\n3. Come costruire un hub personale offline a zero frizione'
+        },
+        fields: [
+          { id: 'titolo', label: 'Argomento o Titolo provvisorio del video:', type: 'input', placeholder: 'Es. Come organizzare 20 progetti AI senza impazzire', value: '' },
+          { id: 'concept', label: 'Concetto visivo per la copertina:', type: 'textarea', placeholder: 'Es. Un architetto davanti a un tavolo minimalista con display olografici puliti...', value: '' },
+          { id: 'punti', label: 'Punti cardine trattati nel video:', type: 'textarea', placeholder: '1. Il problema dell\'accumulo\n2. La regola dei 2 progetti\n3. Il protocollo zero-frizione', value: '' }
+        ],
+        buildMaster: function(d) {
+          return `Agisci come YouTube Creative Director di vertice secondo gli standard BDC 2077.
+VIDEO DA CONFIGURARE: ${d.titolo}
+
+PUNTI CARDINE:
+${d.punti}
+
+CONCETTO COPERTINA:
+${d.concept || 'Composizione narrativa ad alto impatto capace di raccontare il cantiere reale.'}
+
+GENERA I SEGUENTI ELEMENTI:
+1. 3 VARIANTI DI TITOLO (Massimo 60 caratteri, stile perentorio, zero clickbait vuoto).
+2. DESCRIZIONE COMPLETA (Hook iniziale di 2 righe, capitoli/timestamp suggeriti, hashtag tematici).
+3. PROMPT PER IMMAGINE COPERTINA 16:9 (1920x1080):
+   - Descrizione visiva ultra-dettagliata per generatore immagini.
+   - Contrasto visivo netto, zero testo sintetico distorto, palette con identità forte.`;
+        },
+        buildAgent: function(d) {
+          return `# ROLE: YouTube Creative Director & Packaging Agent
+You are an expert YouTube Media Producer and Visual Director for tech and creative strategy.
+
+## MISSION
+Generate production-ready video metadata, editorial outline, and high-conversion 16:9 thumbnail prompts.
+
+## CONSTRAINTS
+- Titles: max 60 chars, bold, intellectual curiosity without cheap clickbait.
+- Thumbnail: 16:9 aspect ratio, strictly NO synthetic AI text inside the image. Focus on human emotion, composition, and visual metaphor.
+- Output: Structured and immediately copyable.
+
+## INPUTS
+- Working Title: ${d.titolo}
+- Core Points: ${d.punti}
+- Cover Concept: ${d.concept}
+
+Generate the package now.`;
+        },
+        buildFlow: function(d) {
+          return `=== FLUSSO DI PROMPT A 3 STEP: YOUTUBE PACKAGING STUDIO ===
+
+[STEP 1 / 3 — TITOLI MAGNETICI & HOOK]
+"Sei un YouTube Director senior. Analizza l'argomento: '${d.titolo}'.
+Punti chiave:
+${d.punti}
+Genera 5 varianti di titolo perentorie (max 55 caratteri) e un hook di apertura video di 30 secondi che aggancia immediatamente chi ascolta."
+
+--- (Attendi l'output prima di inviare lo Step 2) ---
+
+[STEP 2 / 3 — DESCRIZIONE & METADATI SEO]
+"Sulla base del titolo migliore, scrivi la descrizione YouTube completa:
+- Riassunto in 2 paragrafi incisivi
+- Indice con timestamp stimati
+- 5 tag/keyword chirurgiche (zero spam generico)"
+
+--- (Attendi l'output prima di inviare lo Step 3) ---
+
+[STEP 3 / 3 — PROMPT COPERTINA 16:9 (MIDJOURNEY / FLUX / GEMINI)]
+"Crea il prompt esatto per generare la copertina video in 16:9 (1920x1080).
+Concetto: ${d.concept || 'Composizione narrativa ad alto contrasto'}.
+Regole: zero testo distorto, illuminazione cinematografica, soggetto chiaro e contrasto perfetto anche a dimensione miniatura."`;
         }
       },
       {
@@ -458,23 +770,28 @@ PROTOCOLLO ESECUTIVO NON NEGOZIABILE:
         badge: 'STRATEGIA & RISK',
         title: 'Audit Forense & Devil\'s Advocate',
         desc: 'Sottopone una decisione o un progetto al test più severo e distruttivo, scovando fragilità nascoste prima del lancio.',
+        sample: {
+          progetto: 'Lanciare un hub di tool web e PWA 100% client-side, senza registrazione e senza backend a pagamento, distribuendo i kit avanzati su Gumroad a prezzo una tantum.',
+          ipotesi: '1. Gli utenti apprezzano la privacy totale e l\'assenza di abbonamenti ricorrenti.\n2. L\'installabilità PWA è sufficiente senza passare da App Store.\n3. Il passaparola tra professionisti supera l\'assenza di budget advertising.',
+          severita: 'Ferrari Test (Critico spietato, zero sconti, focus punti ciechi)'
+        },
         fields: [
           { id: 'progetto', label: 'Idea, progetto o decisione da esaminare:', type: 'textarea', placeholder: 'Descrivi la mossa strategica o il progetto da testare...', value: '' },
           { id: 'ipotesi', label: 'Ipotesi su cui basi il tuo piano:', type: 'textarea', placeholder: 'Es. Gli utenti preferiranno una soluzione offline rispetto a un SaaS ad abbonamento...', value: '' },
           { id: 'severita', label: 'Livello di Inquisizione:', type: 'select', options: ['Ferrari Test (Critico spietato, zero sconti, focus punti ciechi)', 'Due Diligence Investitore (Fattibilità, rischi economici, scalabilità)', 'Audit Operativo Anti-Frizione (Usabilità, complessità nascosta, manutenzione)'] }
         ],
-        builder: function(data) {
+        buildMaster: function(d) {
           return `Agisci come il Revisore Forense e "Avvocato del Diavolo" più severo, acuto e intransigente.
-MODALITÀ DI AUDIT: ${data.severita}
+MODALITÀ DI AUDIT: ${d.severita}
 
 PROGETTO DA SMONTARE:
 """
-${data.progetto}
+${d.progetto}
 """
 
 IPOTESI CHIAVE:
 """
-${data.ipotesi || 'Nessuna dichiarata. Isola tu le assunzioni implicite non verificate.'}
+${d.ipotesi || 'Nessuna dichiarata. Isola tu le assunzioni implicite non verificate.'}
 """
 
 PROTOCOLLO DI ANALISI:
@@ -483,13 +800,124 @@ PROTOCOLLO DI ANALISI:
 3. SCENARIO PEGGIORE (Worst-Case): la dinamica del fallimento e i costi residui.
 4. VERDETTO SINCERO BDC: PROCEDI | SEMPLIFICA | VERIFICA PRIMA | NON CONVIENE.
 5. LE 2 AZIONI CORRETTIVE IMMEDIATE per blindare la decisione.`;
+        },
+        buildAgent: function(d) {
+          return `# ROLE: Adversarial Forensic Auditor Agent (Devil's Advocate)
+You are an uncompromising Red-Team Strategist and Forensic Auditor.
+
+## OPERATIONAL MANDATE
+Demolish optimism bias, expose unverified assumptions, and predict structural failure points of any project or strategy submitted to you.
+
+## AUDIT PROFILE
+- Severity Level: ${d.severita}
+- Target Initiative: ${d.progetto}
+- Assumed Premises: ${d.ipotesi}
+
+Deliver a forensic breakdown containing:
+1. Three Lethal Fragility Points.
+2. Naive Assumptions exposed.
+3. Worst-Case scenario and mitigation cost.
+4. Strict Verdict (PROCEED | SIMPLIFY | VERIFY FIRST | ABANDON).
+5. Two non-negotiable fixes.`;
+        },
+        buildFlow: function(d) {
+          return `=== FLUSSO DI PROMPT A 3 STEP: AUDIT FORENSE AVVERSARIALE ===
+
+[STEP 1 / 3 — ATTACCO ALLE IPOTESI]
+"Assumi il ruolo di revisore avversariale spietato. Leggi questa decisione:
+'${d.progetto}'
+Ipotesi: '${d.ipotesi}'.
+Identifica le 3 assunzioni più ingenue o fragili che l'autore sta dando per scontate senza prove empiriche."
+
+--- (Attendi l'output prima di inviare lo Step 2) ---
+
+[STEP 2 / 3 — SIMULAZIONE WORST-CASE & PUNTI DI ROTTURA]
+"Ora simula lo scenario di fallimento più probabile nei primi 60 giorni. Dove si inceppa la macchina? Qual è l'attrito fatale che l'autore non sta considerando?"
+
+--- (Attendi l'output prima di inviare lo Step 3) ---
+
+[STEP 3 / 3 — VERDETTO & INTERVENTI CHIRURGICI]
+"Emetti il verdetto definitivo (PROCEDI | SEMPLIFICA | VERIFICA PRIMA | NON CONVIENE).
+Elenca le 2 uniche modifiche chirurgiche da attuare immediatamente per azzerare il rischio principale."`;
+        }
+      },
+      {
+        id: 'multi-agent',
+        badge: 'AGENTI & SCIAMI',
+        title: 'Manager Multi-Agent Orchestrator',
+        desc: 'Istruzioni e protocolli per coordinare una squadra di sub-agenti specializzati in parallelo su compiti complessi.',
+        sample: {
+          missione: 'Sviluppare e lanciare un nuovo strumento digitale client-side con testing automatico e copy commerciale',
+          agenti: '1. @architect: definisce specifiche e layout HTML/CSS\n2. @coder: scrive il codice JavaScript completo\n3. @critic: esegue l\'audit forense e la verifica del quality gate',
+          outputRichiesto: 'Pacchetto codice funzionante al 100%, report dei test eseguiti e README con istruzioni per l\'utente'
+        },
+        fields: [
+          { id: 'missione', label: 'Missione generale dello sciame:', type: 'textarea', placeholder: 'Descrivi l\'obiettivo complesso che il team di agenti deve portare a termine...', value: '' },
+          { id: 'agenti', label: 'Ruoli e Specialisti da attivare:', type: 'textarea', placeholder: '1. @ricercatore: analisi fonti\n2. @sviluppatore: codice\n3. @revisore: quality check', value: '' },
+          { id: 'outputRichiesto', label: 'Deliverable finale atteso:', type: 'input', placeholder: 'Es. Codice testato, report QA e istruzioni utente', value: '' }
+        ],
+        buildMaster: function(d) {
+          return `Agisci come Lead Swarm Coordinator e Multi-Agent Manager.
+MISSIONE COMPLESSIVA:
+${d.missione}
+
+SQUADRA SPECIALISTI ATTIVI:
+${d.agenti}
+
+DELIVERABLE FINALE RICHIESTO:
+${d.outputRichiesto}
+
+PROTOCOLLO DI COORDINAMENTO:
+1. Decomposizione: dividi la missione in compiti indipendenti e assegnali per competenza.
+2. Zero duplicazioni: ciascun agente lavora nel suo dominio senza sovrapporsi agli altri.
+3. Quality Gate finale: il Coordinator convalida il risultato prima di dichiararlo pronto.
+Inizia subito presentando la suddivisione operativa del lavoro.`;
+        },
+        buildAgent: function(d) {
+          return `# ROLE: Swarm Coordinator & Multi-Agent Manager
+You are the Lead Coordinator managing autonomous parallel subagents.
+
+## DIRECTIVES
+- Decompose complex goals into isolated, parallel milestones.
+- Ensure strict separation of concerns among specialized agents.
+- Enforce evidence-based Quality Gates before aggregating deliverables.
+
+## SWARM CONFIGURATION
+- Objective: ${d.missione}
+- Active Roster:
+${d.agenti}
+- Target Output: ${d.outputRichiesto}
+
+Begin turn 1 by briefing each agent with explicit completion criteria.`;
+        },
+        buildFlow: function(d) {
+          return `=== FLUSSO DI PROMPT A 3 STEP: ORCHESTRAZIONE MULTI-AGENT ===
+
+[STEP 1 / 3 — DECOMPOSIZIONE & BRIEFING SQUADRA]
+"Agisci come Swarm Coordinator. Obiettivo: '${d.missione}'.
+Specialisti:
+${d.agenti}
+Decomponi l'obiettivo in 3 task distinti e genera il brief operativo assegnato a ciascun agente con criteri di accettazione chiari."
+
+--- (Attendi l'output prima di inviare lo Step 2) ---
+
+[STEP 2 / 3 — ESECUZIONE & SINCRONIZZAZIONE]
+"Raccogli e integra gli output degli agenti, risolvendo eventuali discrepanze tecniche o stilistiche in un'unica soluzione coerente."
+
+--- (Attendi l'output prima di inviare lo Step 3) ---
+
+[STEP 3 / 3 — GATE DI QUALITÀ & CONSEGNA]
+"Verifica il deliverable finale contro i requisiti ('${d.outputRichiesto}'). Fornisci il report finale: Fatto, Verificato, Non Verificato e Stato finale."`;
         }
       }
     ];
 
-    // --- 2. STATO LOCALE APPLICAZIONE ---
+    // --- 2. STATO APPLICAZIONE ---
     let currentPreset = PRESETS[0];
     let customParsedWorkflow = null;
+    let activeOutputFormat = 'master'; // 'master' | 'agent' | 'flow'
+    let lastGeneratedData = null;
+    let isCustomMode = false;
     const STORAGE_KEY = 'naked_saved_workflows_v3';
 
     // Inizializzazione
@@ -509,6 +937,8 @@ PROTOCOLLO DI ANALISI:
         btn.setAttribute('aria-selected', active);
         panel.hidden = !active;
       });
+      if (tabId === 'converter') isCustomMode = true;
+      if (tabId === 'presets') isCustomMode = false;
     }
 
     // Render Preset Cards
@@ -534,6 +964,7 @@ PROTOCOLLO DI ANALISI:
     // Seleziona Preset
     function selectPreset(id) {
       currentPreset = PRESETS.find(p => p.id === id) || PRESETS[0];
+      isCustomMode = false;
       PRESETS.forEach(p => {
         const el = document.getElementById(`preset-card-${p.id}`);
         if (el) el.setAttribute('aria-pressed', p.id === currentPreset.id);
@@ -583,6 +1014,35 @@ PROTOCOLLO DI ANALISI:
       });
     }
 
+    // Riempi con Esempio Reale del Preset Corrente
+    function fillPresetWithSampleData() {
+      if (!currentPreset || !currentPreset.sample) return;
+      Object.keys(currentPreset.sample).forEach(key => {
+        const el = document.getElementById(`fld-${key}`);
+        if (el) el.value = currentPreset.sample[key];
+      });
+    }
+
+    // Carica Scenario Rapido dai Chip
+    function loadRealScenario(presetId) {
+      switchTab('presets');
+      selectPreset(presetId);
+      fillPresetWithSampleData();
+      buildPresetCommand();
+    }
+
+    // Tasto RANDOM / SORPRENDIMI Globale
+    function triggerRandomFlow() {
+      const randIdx = Math.floor(Math.random() * PRESETS.length);
+      const chosen = PRESETS[randIdx];
+      switchTab('presets');
+      selectPreset(chosen.id);
+      fillPresetWithSampleData();
+      buildPresetCommand();
+      const outSection = document.getElementById('output-section');
+      if (outSection) outSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
     // Genera Comando Preset
     function buildPresetCommand() {
       const data = {};
@@ -591,8 +1051,42 @@ PROTOCOLLO DI ANALISI:
         data[f.id] = el ? el.value.trim() : '';
       });
 
-      const cmd = currentPreset.builder(data);
-      showOutput(cmd);
+      lastGeneratedData = data;
+      isCustomMode = false;
+      renderCurrentOutput();
+    }
+
+    // Cambia Formato Output
+    function changeOutputFormat(fmt) {
+      activeOutputFormat = fmt;
+      ['master', 'agent', 'flow'].forEach(f => {
+        const btn = document.getElementById(`fmt-${f}`);
+        if (btn) btn.setAttribute('aria-selected', f === fmt);
+      });
+      renderCurrentOutput();
+    }
+
+    function renderCurrentOutput() {
+      let cmd = '';
+      const badge = document.getElementById('output-type-badge');
+
+      if (!isCustomMode && currentPreset) {
+        const d = lastGeneratedData || {};
+        if (activeOutputFormat === 'master') {
+          cmd = currentPreset.buildMaster(d);
+          badge.textContent = 'MASTER PROMPT CHATGPT';
+        } else if (activeOutputFormat === 'agent') {
+          cmd = currentPreset.buildAgent(d);
+          badge.textContent = 'ISTRUZIONI AGENTE (AGENTS.MD)';
+        } else if (activeOutputFormat === 'flow') {
+          cmd = currentPreset.buildFlow(d);
+          badge.textContent = 'FLUSSO DI PROMPT A 3 STEP';
+        }
+      } else if (isCustomMode && customParsedWorkflow) {
+        cmd = compileCustomCommandFormatted(activeOutputFormat);
+      }
+
+      if (cmd) showOutput(cmd);
     }
 
     // --- 3. ANALIZZATORE UNIVERSALE PLUGIN / SKILL ---
@@ -603,7 +1097,6 @@ PROTOCOLLO DI ANALISI:
         return;
       }
 
-      // Riconoscimento intelligente di placeholder tipo [variabile], {variabile}, <variabile>
       const placeholderRegex = /\[([a-zA-Z0-9_\sÀ-ÿ]{3,35})\]|\{([a-zA-Z0-9_\sÀ-ÿ]{3,35})\}|\<([a-zA-Z0-9_\sÀ-ÿ]{3,35})\>/g;
       const foundTags = new Set();
       let match;
@@ -614,7 +1107,6 @@ PROTOCOLLO DI ANALISI:
         }
       }
 
-      // Se non trova placeholder espliciti, crea 3 campi universali
       let fieldsToCreate = [];
       if (foundTags.size >= 1 && foundTags.size <= 8) {
         Array.from(foundTags).forEach((tag, idx) => {
@@ -639,7 +1131,6 @@ PROTOCOLLO DI ANALISI:
         fields: fieldsToCreate
       };
 
-      // Mostra pannello campi dinamici
       const container = document.getElementById('custom-dynamic-fields');
       container.innerHTML = '';
       document.getElementById('custom-extracted-summary').textContent = 
@@ -675,40 +1166,79 @@ PROTOCOLLO DI ANALISI:
       document.getElementById('custom-fields-panel').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Costruisci Comando Custom
-    function buildCustomCommand() {
-      if (!customParsedWorkflow) return;
-      let finalCommand = '';
+    function loadSampleRawWorkflow() {
+      document.getElementById('raw-workflow-text').value = `Sei un consulente di strategia e product engineer.
+Quando ricevi [idea_prodotto] e il pubblico [target_utenti], devi:
+1. Valutare la fattibilità e isolare il problema principale.
+2. Formulare [numero_proposte] proposte di architettura (PWA o standalone HTML).
+3. Concludere con le regole di stile [stile_visivo].`;
+      analyzeRawWorkflow();
+    }
 
+    function compileCustomCommandFormatted(format) {
+      if (!customParsedWorkflow) return '';
+
+      let baseText = customParsedWorkflow.raw;
       if (customParsedWorkflow.hasExplicitTags) {
-        let compiled = customParsedWorkflow.raw;
         customParsedWorkflow.fields.forEach(f => {
           const val = document.getElementById(`custom_${f.id}`).value.trim() || `[${f.tag}]`;
           const escTag = f.tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
           const r = new RegExp(`\\[${escTag}\\]|\\{${escTag}\\}|\\<${escTag}\\>`, 'g');
-          compiled = compiled.replace(r, val);
+          baseText = baseText.replace(r, val);
         });
-        finalCommand = compiled;
       } else {
         const topic = document.getElementById('custom_f_topic').value.trim();
         const data = document.getElementById('custom_f_data').value.trim();
         const rules = document.getElementById('custom_f_rules').value.trim();
-
-        finalCommand = `${customParsedWorkflow.raw}
+        baseText = `${customParsedWorkflow.raw}
 
 ---
 PARAMETRI OPERATIVI:
-- OBIETTIVO SPECIFICO: ${topic || 'Esegui il workflow sopra descritto.'}
-${rules ? `- VINCOLI E REGOLE PARTICOLARI: ${rules}\n` : ''}
-DATI / MATERIALE DI INPUT:
+- OBIETTIVO: ${topic || 'Esegui il workflow sopra descritto.'}
+${rules ? `- VINCOLI: ${rules}\n` : ''}
+DATI / INPUT:
 """
-${data || 'Nessun dato aggiuntivo allegato. Attieniti alle istruzioni del workflow.'}
-"""
-
-Esegui immediatamente l'operazione senza preamboli né spiegazioni meta.`;
+${data || 'Nessun dato extra allegato.'}
+"""`;
       }
 
-      showOutput(finalCommand);
+      if (format === 'agent') {
+        return `# ROLE: Custom Specialized AI Agent
+You are an autonomous specialist executing the following operational workflow.
+
+## OPERATING CONTRACT & WORKFLOW
+${baseText}
+
+## EXECUTION INSTRUCTIONS
+1. Adhere strictly to the steps above.
+2. Maintain maximum conceptual density and zero AI fluff.
+3. Deliver the completed output immediately.`;
+      } else if (format === 'flow') {
+        return `=== FLUSSO DI PROMPT A 3 FASI: WORKFLOW PERSONALIZZATO ===
+
+[FASE 1 — INTAKE & PIANIFICAZIONE]
+"Leggi attentamente questo workflow e spiegami in 3 punti chiave come intendi eseguirlo sul materiale fornito:
+"""
+${baseText}
+""" "
+
+--- (Attendi l'output prima di inviare la Fase 2) ---
+
+[FASE 2 — ESECUZIONE COMPLETA]
+"Procedi ora con l'esecuzione completa e definitiva del workflow, fornendo tutti i deliverable richiesti senza omissioni."
+
+--- (Attendi l'output prima di inviare la Fase 3) ---
+
+[FASE 3 — CONTROLLO QUALITÀ FORENSE]
+"Verifica l'output generato contro le istruzioni iniziali. Ci sono lacune, incongruenze o elementi superflui? Fornisci la versione lucidata finale."`;
+      }
+
+      return baseText;
+    }
+
+    function buildCustomCommand() {
+      isCustomMode = true;
+      renderCurrentOutput();
     }
 
     // Salva Workflow Personalizzato
@@ -802,9 +1332,7 @@ Esegui immediatamente l'operazione senza preamboli né spiegazioni meta.`;
       outBox.textContent = cmdText;
       document.getElementById('char-count').textContent = `${cmdText.length} caratteri`;
       outSection.hidden = false;
-      outSection.scrollIntoView({ behavior: 'smooth' });
 
-      // Reset stato bottone copia
       const btn = document.getElementById('copy-btn');
       btn.className = 'btn-action success';
       document.getElementById('copy-icon').textContent = '📋';
@@ -826,7 +1354,6 @@ Esegui immediatamente l'operazione senza preamboli né spiegazioni meta.`;
         document.getElementById('copy-text').textContent = 'COPIATO NEGLI APPUNTI!';
         document.getElementById('copy-status').textContent = 'Pronto per essere incollato con Cmd+V in ChatGPT o Claude!';
       } catch (err) {
-        // Fallback per contesti senza Clipboard API
         const ta = document.createElement('textarea');
         ta.value = text;
         document.body.appendChild(ta);
