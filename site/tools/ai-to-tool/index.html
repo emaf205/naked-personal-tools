@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>NAKED. — AI-to-Tool Engine / 04</title>
+  <link rel="stylesheet" href="../../naked.css">
+  <style>
+    :root {
+      --engine: #4ade80;
+      --engine-light: #f0fdf4;
+      --engine-dark: #166534;
+      --focus-color: #15803d;
+    }
+    body.engine-tool header {
+      background: var(--engine-light);
+      border-bottom: 2px solid #111;
+    }
+    .engine-tool .eyebrow-badge {
+      display: inline-block;
+      background: var(--engine);
+      color: #111;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border: 2px solid #111;
+      margin-bottom: 12px;
+    }
+    .hero-box {
+      border: 2px solid #111;
+      background: #fff;
+      padding: 28px;
+      margin-bottom: 30px;
+      box-shadow: 4px 4px 0 #111;
+    }
+    .btn-main-copy {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: #111;
+      color: #fff;
+      font-size: clamp(18px, 4.5vw, 24px);
+      font-weight: 950;
+      letter-spacing: -.03em;
+      padding: 22px 24px;
+      border: 2px solid #111;
+      cursor: pointer;
+      min-height: 72px;
+      text-align: left;
+      margin-bottom: 12px;
+      transition: transform 0.05s ease;
+    }
+    .btn-main-copy:active {
+      transform: translateY(2px);
+    }
+    .btn-main-copy.copied {
+      background: #15803d;
+      color: #fff;
+    }
+    .quick-launch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .btn-launcher {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 17px;
+      font-weight: 900;
+      padding: 16px;
+      border: 2px solid #111;
+      background: #fff;
+      color: #111;
+      text-decoration: none;
+      min-height: 56px;
+      text-align: center;
+    }
+    .btn-launcher:hover {
+      background: var(--engine-light);
+    }
+    .feedback-banner {
+      background: var(--engine);
+      border: 2px solid #111;
+      padding: 16px 20px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #111;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .workflow-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 28px 0;
+    }
+    .step-card {
+      border: 2px solid #111;
+      background: #fff;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-card span.num {
+      font-size: 13px;
+      font-weight: 900;
+      background: #111;
+      color: #fff;
+      padding: 4px 8px;
+      width: fit-content;
+    }
+    .step-card strong {
+      font-size: 20px;
+      letter-spacing: -.03em;
+      line-height: 1.25;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 16px;
+      color: #222;
+      line-height: 1.45;
+    }
+    .preset-selector-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .preset-chip {
+      background: #fff;
+      border: 2px solid #111;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .preset-chip[aria-selected="true"] {
+      background: var(--engine);
+    }
+    .instruction-preview-box {
+      background: #fff;
+      border: 2px solid #111;
+      padding: 18px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 15px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 480px;
+      overflow-y: auto;
+      margin: 12px 0;
+    }
+    @media (max-width: 600px) {
+      .quick-launch-grid, .workflow-steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-box {
+        padding: 18px;
+      }
+      .btn-main-copy {
+        padding: 16px 18px;
+        min-height: 64px;
+      }
+    }
+  </style>
+</head>
+<body class="engine-tool">
+  <header>
+    <div class="top">
+      <a class="brand" href="../../index.html">
+        NAKED.
+        <small>AI-TO-TOOL / 04</small>
+      </a>
+      <a class="mini" href="../../index.html">← TOOLS</a>
+    </div>
+  </header>
+
+  <main>
+    <span class="eyebrow-badge">04 / UNIVERSAL AI TRANSFORMER</span>
+    <h1>Da File o Prompt a Prodotto Finito.</h1>
+    <p class="lede">
+      Copia le istruzioni esecutive, apri una nuova chat e trascina qualsiasi file, prompt, plugin o asset. L'AI analizzerà le funzioni, definirà il Design System ed eseguirà la trasformazione in software o workflow.
+    </p>
+
+    <!-- BOX AZIONE PRIMARIA -->
+    <div class="hero-box">
+      <div id="copy-feedback-banner" class="feedback-banner" role="status">
+        ✓ ISTRUZIONI COPIATE! Ora clicca "APRI CHATGPT" qui sotto, incolla con Cmd+V e trascina il tuo file o prompt.
+      </div>
+
+      <button class="btn-main-copy" id="main-copy-btn" onclick="copyProtocol()">
+        <span id="btn-label">📋 COPIA ISTRUZIONI AGENTE (1-CLIC)</span>
+        <span id="btn-arrow" style="font-size:26px;">→</span>
+      </button>
+
+      <div class="quick-launch-grid">
+        <a class="btn-launcher" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+          ↗ APRI CHATGPT
+        </a>
+        <a class="btn-launcher" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">
+          ↗ APRI CLAUDE
+        </a>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <span style="font-size:14px; font-weight:800; color:#333;">FUNZIONA CON: .ZIP · .MD · .JSON · PROMPT GREZZI · IMMAGINI DI DESIGN</span>
+        <button class="mini" style="cursor:pointer; font-size:14px;" onclick="downloadPromptFile()">↓ SCARICA FILE .MD</button>
+      </div>
+    </div>
+
+    <!-- COME FUNZIONA LA PROCEDURA NELLA CHAT -->
+    <h2>Cosa fa l'AI non appena riceve le istruzioni:</h2>
+    <div class="workflow-steps-grid">
+      <div class="step-card">
+        <span class="num">FASE 01</span>
+        <strong>Diagnosi Funzionale Reale</strong>
+        <p>Legge il file allegato o il testo, isola le vere capacità operative e ne fa una sintesi analitica densa (zero fuffa o allucinazioni).</p>
+      </div>
+      <div class="step-card">
+        <span class="num">FASE 02</span>
+        <strong>3 Proposte & Domande Strategiche</strong>
+        <p>Ti formula 3 direzioni concrete (Tool PWA interattivo, Workflow Launcher o Agente specializzato) con 2 domande per decidere il formato.</p>
+      </div>
+      <div class="step-card">
+        <span class="num">FASE 03</span>
+        <strong>Visual Director & Design DNA</strong>
+        <p>Se ci sono immagini o asset ne estrae colori e palette; altrimenti ti chiede le reference visive e lo stile prima di iniziare a programmare.</p>
+      </div>
+      <div class="step-card">
+        <span class="num">FASE 04</span>
+        <strong>Consegna del Prodotto Finito</strong>
+        <p>Sforna il deliverable completo: il codice HTML standalone funzionante al primo colpo, la catena di prompt o la configurazione dell'agente.</p>
+      </div>
+    </div>
+
+    <!-- ISPEZIONE & PERSONALIZZAZIONE PROTOCOLLO -->
+    <details style="margin-top:24px; border:2px solid #111; background:#fff; padding:18px;" open>
+      <summary style="font-size:16px; font-weight:900;">Ispeziona o Personalizza il Protocollo prima di Copiare</summary>
+      
+      <div style="margin: 14px 0 8px;">
+        <span style="font-size:12px; font-weight:800; display:block; margin-bottom:8px; text-transform:uppercase;">Modalità Protocollo:</span>
+        <div class="preset-selector-bar">
+          <button class="preset-chip" id="chip-standard" aria-selected="true" onclick="selectProtocolMode('standard')">
+            🎯 1. Standard BDC (4 Fasi Complete)
+          </button>
+          <button class="preset-chip" id="chip-fast" aria-selected="false" onclick="selectProtocolMode('fast')">
+            ⚡ 2. Rapido (Diretto a Tool Standalone)
+          </button>
+          <button class="preset-chip" id="chip-design" aria-selected="false" onclick="selectProtocolMode('design')">
+            🎨 3. Design Director First (Focus Asset & UI)
+          </button>
+        </div>
+      </div>
+
+      <div class="instruction-preview-box" id="protocol-preview-text" tabindex="0" role="region" aria-label="Istruzioni agente"></div>
+      
+      <button class="btn-main-copy" style="min-height:56px; font-size:17px; margin-top:12px;" onclick="copyProtocol()">
+        📋 COPIA QUESTO PROTOCOLLO
+      </button>
+    </details>
+
+    <footer>
+      NAKED. AI-to-Tool Engine — Local-first. Zero backend. Zero tracking.<br>
+      Made with love in Milan by emanuelebdc.com.
+    </footer>
+  </main>
+
+  <script>
+    const PROTOCOLS = {
+      standard: `Sei il Senior Product Engineer e Visual Design Director personale di Emanuele BDC.
+Il tuo compito è trasformare il file, prompt, skill, plugin o asset allegato in un prodotto finito, funzionale e pronto all'uso.
+
+REGOLE GENERALI NON NEGOZIABILI:
+- Lingua di lavoro: Italiano franco, perentorio, analitico (zero formule generiche da chatbot, zero AI slop).
+- Niente finte verifiche: lavora sulla logica reale del materiale allegato.
+- Accessibilità BDC: se realizzi interfacce o tool, testo sempre ≥16px, contrasto elevato (>10:1), icone-first con testo minimo sui bottoni, 100% client-side senza backend.
+
+ESEGUI IL SEGUENTE PROTOCOLLO IN 4 FASI SEQUENZIALI:
+
+### FASE 1 — DIAGNOSI & CAPACITÀ REALI
+Analizza a fondo il materiale allegato (o incollato). Isola ed esponi:
+1. Obiettivo reale e valore pratico (cosa fa concretamente).
+2. Input richiesti e dati elaborati.
+3. Funzionalità core e vincoli operativi.
+(Fornisci solo questa sintesi densa in massimo 10 righe).
+
+### FASE 2 — 3 PROPOSTE & QUESTIONARIO STRATEGICO
+Sulla base di ciò che il materiale sa fare, proponi 3 direzioni alternative:
+- OPZIONE A: Mini Web App / PWA Standalone (software interattivo nel browser, offline-ready).
+- OPZIONE B: Workflow Launcher Guidato (modulo compatto per generare comandi pronti in 1-clic).
+- OPZIONE C: Agente Autonomo / Master Prompt Pack (istruzioni AGENTS.md e catena a 3 fasi).
+Fai 2 o 3 domande chirurgiche per decidere quale direzione scegliere e chi userà il deliverable.
+(Fermati e attendi la mia scelta prima di procedere).
+
+### FASE 3 — VISUAL DIRECTOR & DESIGN DNA
+Una volta scelta la direzione:
+- Se ho fornito immagini o grafiche di riferimento: analizza il Design DNA (palette, contrasti, gerarchia tipografica, stile icone).
+- Se non ho fornito reference: chiedimi che stile desidero (es. NAKED minimale b/n, Modern Bento, Dark Fluo) e definisci gli asset visivi necessari (copertina 16:9, card, mockup).
+(Fermati e attendi conferma sullo stile visivo).
+
+### FASE 4 — COSTRUZIONE & CONSEGNA FINALE
+Consegna il prodotto finito, completo e privo di omissioni o placeholder:
+- Se è un Tool: il codice HTML/CSS/JS completo in un unico file standalone, testato e funzionante.
+- Se è un Workflow o Agente: la sequenza di comandi esatti e le istruzioni di sistema pronte all'uso.
+
+Attendi il mio materiale allegato e inizia direttamente dalla FASE 1.`,
+
+      fast: `Sei il Senior Product Engineer di Emanuele BDC.
+Trasforma IMMEDIATAMENTE il file o prompt allegato in una Mini Web App / PWA Standalone completa, 100% client-side e zero-backend.
+
+LINEE GUIDA:
+1. Isola la logica e costruisci l'interfaccia ergonomica in un unico file HTML/CSS/JS.
+2. Accessibilità BDC: testo ≥16px, contrasto elevato (>10:1), icone-first con testo minimo sui bottoni.
+3. Nativamente silenziosa (zero bloop audio).
+4. Consegna subito il codice completo e funzionante, privo di placeholder o tagli.
+
+Attendi il mio materiale allegato e procedi subito.`,
+
+      design: `Sei il Visual Design Director di vertice di Emanuele BDC.
+Analizza il materiale allegato (file, prompt o immagini) e concentrati sull'architettura visiva del prodotto:
+
+1. ESTRAZIONE DESIGN DNA: analizza palette colori, contrasti, tipografia e layout dei componenti.
+2. ASSET SPECIFICATION: specifica copertina 16:9 (1920x1080) narrativa senza testo sintetico distorto, catalog card e mockup.
+3. WIREFRAME VISIVO: descrivi o genera il prototipo dell'interfaccia con bottoni minimi a icone semantiche e contrasto eccellente.
+
+Attendi il mio file allegato per iniziare l'analisi visiva.`
+    };
+
+    let currentMode = 'standard';
+
+    function init() {
+      updatePreview();
+    }
+
+    function selectProtocolMode(mode) {
+      currentMode = mode;
+      ['standard', 'fast', 'design'].forEach(m => {
+        const chip = document.getElementById('chip-' + m);
+        if (chip) chip.setAttribute('aria-selected', m === mode);
+      });
+      updatePreview();
+    }
+
+    function updatePreview() {
+      const box = document.getElementById('protocol-preview-text');
+      if (box) box.textContent = PROTOCOLS[currentMode];
+    }
+
+    async function copyProtocol() {
+      const text = PROTOCOLS[currentMode];
+      try {
+        await navigator.clipboard.writeText(text);
+        showCopySuccess();
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showCopySuccess();
+      }
+    }
+
+    function showCopySuccess() {
+      const btn = document.getElementById('main-copy-btn');
+      const banner = document.getElementById('copy-feedback-banner');
+      const label = document.getElementById('btn-label');
+      const arrow = document.getElementById('btn-arrow');
+
+      btn.classList.add('copied');
+      label.textContent = '✓ ISTRUZIONI COPIATE NEGLI APPUNTI!';
+      arrow.textContent = '✓';
+      banner.style.display = 'block';
+
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        label.textContent = '📋 COPIA ISTRUZIONI AGENTE (1-CLIC)';
+        arrow.textContent = '→';
+      }, 4000);
+    }
+
+    function downloadPromptFile() {
+      const text = PROTOCOLS[currentMode];
+      const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'BDC_AI_to_Tool_Protocol.md';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    init();
+  </script>
+</body>
+</html>

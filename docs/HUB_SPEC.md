@@ -7,8 +7,9 @@ Purpose: personal creative/operational workbench that converts ideas and existin
 | PWA Builder 3.1 | `site/tools/pwa-builder/index.html` | Guided PWA agentic kit compiler | Existing color edition |
 | Idea Prototype Builder 3.1 | `site/tools/idea-prototype-builder/index.html` | Guided general software prototype kit | Existing streamlined implementation |
 | Flow Launcher 3.1 | `site/tools/flow-launcher/index.html` | 1-Click prompt launcher and workflow converter for ChatGPT | Implemented in portal |
+| AI-to-Tool Engine 1.0 | `site/tools/ai-to-tool/index.html` | Auto-activating master agent instruction protocol to transform plugins, skills, prompts and files into portable tools or workflows | Implemented in portal |
 
-AI-to-Tool and Landing/Asset Builder are future tool ideas, not implemented in the portal. The AI-to-Tool conversion skill in this workspace is available to the agent, not a third installed web tool.
+Landing/Asset Builder is a future tool idea. The AI-to-Tool conversion engine is now live both as an operational workbench tool and workspace skill.
 
 ## Experience decisions
 - Start with idea text, voice, or a category. Adapt steps and suggested defaults to the goal; typically 5–6 screens maximum for a main path. Avoid mandatory technical choices, show advanced settings only when useful. Selectable visual options, reference uploads, optional voice/dictation with fallback. Config import/export, no required project archive. Preserve manually entered choices and identify defaults/inferences.
