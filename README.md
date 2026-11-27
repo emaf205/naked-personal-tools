@@ -8,11 +8,9 @@ A personal, local-first workbench for Emanuele BDC. One installable PWA, indepen
 |---|---|---|
 | [PWA Builder](site/tools/pwa-builder/index.html) | 3.1 | Six-step agentic PWA kit generator |
 | [Idea Prototype Builder](site/tools/idea-prototype-builder/index.html) | 3.1 | General-purpose guided software prototype brief and build kit |
-| [AI-to-Tool Engine](site/tools/ai-to-tool/index.html) | 3.1 | Auto-activating agent protocol to transform files, skills & prompts into tools |
-| [Pipeline Hub](site/tools/pipeline-hub/index.html) | 1.0 | Full catalog of studio skills and pipelines with clear inputs, outputs and 1-click prompts |
 | [Instant UX](site/tools/instant-ux/index.html) | 1.0 | Visual reference & mockup to sampled color palette, design DNA & 1-click Master Prompt |
 
-Idea Prototype Builder is a new streamlined implementation inspired by the original `emaf205/app-prototype-builder` V2 schema; it is not a byte-for-byte migration of the 45-field engine. Flow Launcher has been archived under `releases/flow-launcher/`. PWA Builder's independent release is preserved under `releases/pwa-builder/`.
+Idea Prototype Builder is a new streamlined implementation inspired by the original `emaf205/app-prototype-builder` V2 schema; it is not a byte-for-byte migration of the 45-field engine. Flow Launcher, AI-to-Tool Engine, and Pipeline Hub have been preserved under `releases/`. PWA Builder's independent release is preserved under `releases/pwa-builder/`.
 
 ## Run locally
 
