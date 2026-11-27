@@ -1,92 +1,137 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <title>NAKED. — Instant UX</title>
+  <title>NAKED. — Instant UX / 05</title>
   <link rel="stylesheet" href="../../naked.css">
   <style>
     :root {
-      --accent: #e8ff00;
-      --border: #111111;
+      --ux: #e8ff00;
+      --ux-light: #fefce8;
+      --ink: #111111;
+      --paper: #ffffff;
+      --focus-color: #111111;
     }
-    body {
+    body.ux-tool {
       background: #fafafa;
-      color: var(--border);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
       margin: 0;
-      padding: 0;
-    }
-    header {
-      background: #fff;
-      border-bottom: 2px solid var(--border);
-      padding: 14px 20px;
-    }
-    .top-bar {
-      max-width: 580px;
-      margin: auto;
+      min-height: 100dvh;
       display: flex;
+      flex-direction: column;
+    }
+    body.ux-tool header {
+      background: var(--paper);
+      border-bottom: 2px solid var(--ink);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .ux-tool .top {
+      max-width: 680px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
       justify-content: space-between;
+      gap: 12px;
+    }
+    .ux-tool .brand {
+      text-decoration: none;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .ux-tool .brand strong {
+      display: block;
+      font-weight: 950;
+      letter-spacing: -.07em;
+      font-size: 22px;
+    }
+    .ux-tool .brand small {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .ux-tool .mini {
+      border: 2px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 6px 12px;
+      letter-spacing: .06em;
+      display: inline-flex;
       align-items: center;
     }
-    .brand {
-      font-size: 18px;
-      font-weight: 950;
-      text-decoration: none;
-      color: var(--border);
-      letter-spacing: -.03em;
+    .ux-tool .mini:hover {
+      background: var(--ux);
     }
-    .back-link {
-      font-size: 13px;
-      font-weight: 800;
-      text-decoration: none;
-      color: var(--border);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-    }
-    main {
-      max-width: 580px;
-      margin: 0 auto;
-      padding: 24px 18px 80px;
+    .ux-tool main {
+      width: min(100%, 680px);
+      margin: auto;
+      padding: 28px 20px 100px;
+      flex: 1;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
+    .eyebrow-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--ux);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border: 2px solid var(--ink);
+      margin-bottom: 4px;
+    }
     h1 {
-      font-size: 32px;
+      font-size: clamp(36px, 8vw, 52px);
+      line-height: .95;
+      letter-spacing: -.06em;
+      margin: 0 0 10px;
       font-weight: 950;
-      letter-spacing: -.05em;
-      margin: 0 0 4px;
     }
-    /* 1. IDEA / DETTATURA */
-    .field-wrap {
-      border: 2px solid var(--border);
-      background: #fff;
-      padding: 14px;
+    /* 1. IDEA FIELD */
+    .field-card {
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      padding: 16px;
+      box-shadow: 3px 3px 0 var(--ink);
     }
-    .field-head {
+    .field-card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
-    .field-title {
-      font-size: 12px;
+    .field-label {
+      font-size: 13px;
       font-weight: 900;
       letter-spacing: .08em;
       text-transform: uppercase;
+      margin: 0;
     }
     .btn-mic {
-      border: 1px solid var(--border);
-      background: #fff;
-      padding: 4px 8px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 6px 10px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
     }
     .btn-mic.recording {
       background: #ef4444;
@@ -95,31 +140,35 @@
     textarea {
       width: 100%;
       box-sizing: border-box;
-      border: 1px solid var(--border);
-      padding: 10px;
+      border: 2px solid var(--ink);
+      padding: 12px 14px;
       font-size: 16px;
-      resize: vertical;
-      min-height: 64px;
+      line-height: 1.4;
+      color: var(--ink);
       background: #fafafa;
       border-radius: 0;
+      min-height: 72px;
+      resize: vertical;
     }
-    /* 2. BUTTASTONE DROPZONE */
+    /* 2. DROPZONE */
     .buttastone {
       position: relative;
-      border: 3px dashed var(--border);
-      background: #fff;
-      padding: 28px 16px;
+      border: 3px dashed var(--ink);
+      background: var(--paper);
+      padding: 30px 16px;
       text-align: center;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      min-height: 140px;
+      gap: 8px;
+      min-height: 150px;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: background 0.1s ease;
     }
     .buttastone:hover, .buttastone.dragover {
-      background: var(--accent);
+      background: var(--ux);
       border-style: solid;
     }
     .buttastone input[type="file"] {
@@ -130,222 +179,271 @@
       opacity: 0;
       cursor: pointer;
     }
-    .buttastone-title {
-      font-size: 18px;
+    .drop-icon {
+      font-size: 36px;
+      line-height: 1;
+    }
+    .drop-title {
+      font-size: 20px;
       font-weight: 950;
+      letter-spacing: -.03em;
       margin: 0;
     }
-    .buttastone-sub {
-      font-size: 12px;
+    .drop-sub {
+      font-size: 13px;
       font-weight: 700;
       color: #555;
     }
-    .ref-preview {
+    /* PREVIEW & PALETTE */
+    .preview-card {
       display: none;
-      border: 2px solid var(--border);
-      background: #fff;
-      padding: 12px;
-      text-align: center;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      padding: 14px;
+      box-shadow: 3px 3px 0 var(--ink);
     }
-    .ref-preview img {
-      max-height: 120px;
+    .preview-card img {
+      max-height: 130px;
       max-width: 100%;
       object-fit: contain;
       display: block;
-      margin: 0 auto 8px;
+      margin: 0 auto 12px;
     }
-    .swatches {
+    .swatches-bar {
       display: flex;
-      gap: 4px;
-      height: 32px;
+      gap: 6px;
+      height: 38px;
     }
-    .swatch {
+    .swatch-box {
       flex: 1;
-      border: 1px solid var(--border);
+      border: 1px solid var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
-      font-weight: 900;
+      font-size: 11px;
       font-family: monospace;
+      font-weight: 900;
+      user-select: all;
     }
-    /* 3. SELETTORI ASSET */
-    .chips-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    /* 3. ASSET CHIPS */
+    .chips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
     }
-    .chip {
-      border: 1px solid var(--border);
-      background: #fff;
-      padding: 8px 12px;
+    .asset-chip {
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 12px 6px;
       font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      min-height: 40px;
-    }
-    .chip[aria-pressed="true"] {
-      background: var(--border);
-      color: #fff;
-    }
-    /* 4. COPIA PROMPT GIGANTE */
-    .btn-copy {
-      width: 100%;
-      background: var(--border);
-      color: #fff;
-      font-size: 18px;
-      font-weight: 950;
-      padding: 18px;
-      border: 2px solid var(--border);
+      font-weight: 900;
       cursor: pointer;
       text-align: center;
-      min-height: 60px;
-      box-shadow: 4px 4px 0 var(--accent);
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .asset-chip[aria-pressed="true"] {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    /* 4. PRIMARY ACTION BUTTON */
+    .btn-main-action {
+      width: 100%;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 950;
+      letter-spacing: -.03em;
+      padding: 20px;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      text-align: center;
+      min-height: 68px;
+      box-shadow: 4px 4px 0 var(--ux);
       margin-top: 8px;
+      transition: transform 0.05s ease;
     }
-    .btn-copy:active {
+    .btn-main-action:active {
       transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 var(--accent);
+      box-shadow: 2px 2px 0 var(--ux);
     }
-    .btn-copy.copied {
+    .btn-main-action.copied {
       background: #15803d;
-      color: #fff;
-      box-shadow: 4px 4px 0 var(--border);
+      color: #ffffff;
+      box-shadow: 4px 4px 0 var(--ink);
     }
-    .toast {
+    /* TOAST */
+    .toast-status {
       display: none;
-      background: var(--accent);
-      border: 2px solid var(--border);
-      padding: 10px;
-      font-size: 14px;
+      background: var(--ux);
+      border: 2px solid var(--ink);
+      padding: 12px;
+      font-size: 15px;
       font-weight: 900;
       text-align: center;
+    }
+    footer {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #666;
+      border-top: 1px solid #ddd;
+      padding-top: 20px;
+      margin-top: 20px;
+    }
+    @media (max-width: 580px) {
+      .chips-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
   </style>
 </head>
-<body>
+<body class="ux-tool">
   <header>
-    <div class="top-bar">
-      <a class="brand" href="../../index.html">NAKED.</a>
-      <a class="back-link" href="../../index.html">← CATALOGO</a>
+    <div class="top">
+      <a class="brand" href="../../index.html">
+        <strong>NAKED.</strong>
+        <small>INSTANT UX / 05</small>
+      </a>
+      <a class="mini" href="../../index.html">← TOOLS</a>
     </div>
   </header>
 
   <main>
+    <span class="eyebrow-badge">05 / INSTANT UX</span>
     <h1>Instant UX.</h1>
 
-    <div id="toast" class="toast" role="status"></div>
+    <div id="toast" class="toast-status" role="status"></div>
 
-    <!-- 1. IDEA / DETTATURA (OPZIONALE) -->
-    <div class="field-wrap">
-      <div class="field-head">
-        <span class="field-title">1. IDEA (OPZIONALE)</span>
-        <button type="button" class="btn-mic" id="mic-btn" onclick="toggleMic()">
+    <!-- 1. IDEA FIELD (OPTIONAL) -->
+    <div class="field-card">
+      <div class="field-card-head">
+        <label class="field-label" for="idea-text">1. IDEA (OPTIONAL)</label>
+        <button type="button" class="btn-mic" id="mic-btn" onclick="toggleDictation()">
           <span id="mic-icon">🎙️</span>
-          <span id="mic-label">DETTA</span>
+          <span id="mic-label">DICTATE</span>
         </button>
       </div>
-      <textarea id="idea-text" placeholder="Descrivi l'idea o detta..."></textarea>
+      <textarea id="idea-text" placeholder="Describe your idea or dictate (optional)..."></textarea>
     </div>
 
-    <!-- 2. BUTTASTONE UPLOAD REFERENCE -->
+    <!-- 2. BUTTASTONE DROPZONE -->
     <div class="buttastone" id="drop-area">
       <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp">
-      <span style="font-size:32px;">🖼️</span>
-      <p class="buttastone-title" id="drop-title">2. CARICA REFERENCE</p>
-      <span class="buttastone-sub" id="drop-sub">Trascina o tocca l'immagine</span>
+      <span class="drop-icon">🖼️</span>
+      <p class="drop-title" id="drop-title">2. DROP REFERENCE IMAGE</p>
+      <span class="drop-sub" id="drop-sub">Drag & drop or tap to select (PNG, JPG, WebP)</span>
     </div>
 
-    <!-- ANTEPRIMA & COLORI -->
-    <div class="ref-preview" id="preview-wrap">
-      <img id="preview-img" alt="Reference">
-      <div class="swatches" id="swatches-wrap"></div>
+    <!-- PREVIEW & EXTRACTED PALETTE -->
+    <div class="preview-card" id="preview-card">
+      <img id="preview-img" alt="Reference Preview">
+      <div class="swatches-bar" id="swatches-bar"></div>
     </div>
 
-    <!-- 3. SELETTORI ASSET (OPZIONALI) -->
-    <div class="field-wrap">
-      <div class="field-head">
-        <span class="field-title">3. ASSET DA GENERARE (OPZIONALI)</span>
+    <!-- 3. ASSETS TO GENERATE (OPTIONAL) -->
+    <div class="field-card">
+      <div class="field-card-head">
+        <span class="field-label">3. ASSETS TO GENERATE (OPTIONAL)</span>
       </div>
-      <div class="chips-row">
-        <button type="button" class="chip" aria-pressed="true" data-name="Palette HEX" onclick="toggleChip(this)">✓ Palette HEX</button>
-        <button type="button" class="chip" aria-pressed="true" data-name="Design Tokens" onclick="toggleChip(this)">✓ Tokens</button>
-        <button type="button" class="chip" aria-pressed="true" data-name="UI Demo" onclick="toggleChip(this)">✓ UI Demo</button>
-        <button type="button" class="chip" aria-pressed="false" data-name="Icona App" onclick="toggleChip(this)">Icona App</button>
-        <button type="button" class="chip" aria-pressed="false" data-name="Cover 16:9" onclick="toggleChip(this)">Cover 16:9</button>
+      <div class="chips-grid">
+        <button type="button" class="asset-chip" aria-pressed="true" data-name="Palette HEX" onclick="toggleChip(this)">✓ Palette HEX</button>
+        <button type="button" class="asset-chip" aria-pressed="true" data-name="Design Tokens" onclick="toggleChip(this)">✓ Design Tokens</button>
+        <button type="button" class="asset-chip" aria-pressed="true" data-name="UI Demo" onclick="toggleChip(this)">✓ UI Demo</button>
+        <button type="button" class="asset-chip" aria-pressed="false" data-name="App Icon 1:1" onclick="toggleChip(this)">App Icon 1:1</button>
+        <button type="button" class="asset-chip" aria-pressed="false" data-name="Cover 16:9" onclick="toggleChip(this)">Cover 16:9</button>
+        <button type="button" class="asset-chip" aria-pressed="false" data-name="A11y Rules" onclick="toggleChip(this)">A11y Rules</button>
       </div>
     </div>
 
-    <!-- 4. PULSANTE COPIA PROMPT -->
-    <button type="button" class="btn-copy" id="copy-btn" onclick="copyPrompt()">
-      📋 COPIA PROMPT
+    <!-- 4. COPY PROMPT BUTTON -->
+    <button type="button" class="btn-main-action" id="copy-btn" onclick="copyMasterPrompt()">
+      📋 COPY PROMPT
     </button>
+
+    <footer>
+      Local-first. Zero backend. Zero tracking.<br>
+      Made with love in Milan by emanuelebdc.com.
+    </footer>
   </main>
 
   <script>
-    let currentImgName = '';
-    let palette = ['#111111', '#FFFFFF', '#E8FF00', '#2563EB', '#64748B'];
+    let currentFileName = '';
+    let sampledPalette = ['#111111', '#FFFFFF', '#E8FF00', '#2563EB', '#64748B'];
     let recognition = null;
     let isRecording = false;
 
-    // File Drop & Pick
+    // File Drag & Drop
     const dropArea = document.getElementById('drop-area');
     const fileInput = document.getElementById('file-input');
 
     fileInput.addEventListener('change', e => {
-      if (e.target.files && e.target.files[0]) processImage(e.target.files[0]);
+      if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
     });
 
     ['dragover', 'dragenter'].forEach(ev => {
-      dropArea.addEventListener(ev, e => { e.preventDefault(); dropArea.classList.add('dragover'); });
+      dropArea.addEventListener(ev, e => {
+        e.preventDefault();
+        dropArea.classList.add('dragover');
+      });
     });
     ['dragleave', 'drop'].forEach(ev => {
-      dropArea.addEventListener(ev, e => { e.preventDefault(); dropArea.classList.remove('dragover'); });
+      dropArea.addEventListener(ev, e => {
+        e.preventDefault();
+        dropArea.classList.remove('dragover');
+      });
     });
     dropArea.addEventListener('drop', e => {
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) processImage(e.dataTransfer.files[0]);
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
     });
 
-    function processImage(file) {
-      if (!file.type.match(/^image\//)) return;
-      currentImgName = file.name;
+    function handleFile(file) {
+      if (!file.type.match(/^image\/(png|jpeg|webp)$/)) {
+        showToast('Unsupported format. Please use PNG, JPG or WebP.');
+        return;
+      }
+      currentFileName = file.name;
       document.getElementById('drop-title').textContent = '✓ ' + file.name;
-      document.getElementById('drop-sub').textContent = 'Tocca per sostituire';
+      document.getElementById('drop-sub').textContent = `${(file.size / 1024).toFixed(0)} KB · Tap to replace`;
 
       const reader = new FileReader();
       reader.onload = ev => {
         const img = new Image();
         img.onload = () => {
           document.getElementById('preview-img').src = ev.target.result;
-          document.getElementById('preview-wrap').style.display = 'block';
-          extractColors(img);
+          document.getElementById('preview-card').style.display = 'block';
+          extractPalette(img);
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    function extractColors(img) {
+    function extractPalette(img) {
       const cvs = document.createElement('canvas');
       const ctx = cvs.getContext('2d');
-      cvs.width = 40; cvs.height = 40;
-      ctx.drawImage(img, 0, 0, 40, 40);
-      const data = ctx.getImageData(0, 0, 40, 40).data;
-      const map = {};
+      cvs.width = 48;
+      cvs.height = 48;
+      ctx.drawImage(img, 0, 0, 48, 48);
+      const data = ctx.getImageData(0, 0, 48, 48).data;
+      const counts = {};
 
       for (let i = 0; i < data.length; i += 16) {
         const r = Math.round(data[i] / 32) * 32;
         const g = Math.round(data[i+1] / 32) * 32;
         const b = Math.round(data[i+2] / 32) * 32;
         const hex = '#' + [r,g,b].map(x => Math.min(255, Math.max(0, x)).toString(16).padStart(2,'0')).join('').toUpperCase();
-        map[hex] = (map[hex] || 0) + 1;
+        counts[hex] = (counts[hex] || 0) + 1;
       }
-      const sorted = Object.keys(map).sort((a,b) => map[b] - map[a]);
-      if (sorted.length) palette = sorted.slice(0, 5);
+      const sorted = Object.keys(counts).sort((a,b) => counts[b] - counts[a]);
+      if (sorted.length) sampledPalette = sorted.slice(0, 5);
 
-      const swWrap = document.getElementById('swatches-wrap');
-      swWrap.innerHTML = palette.map(hex => `
-        <div class="swatch" style="background:${hex}; color:${isDark(hex)?'#fff':'#111'}">${hex}</div>
+      const swWrap = document.getElementById('swatches-bar');
+      swWrap.innerHTML = sampledPalette.map(hex => `
+        <div class="swatch-box" style="background:${hex}; color:${isDark(hex)?'#ffffff':'#111111'}">${hex}</div>
       `).join('');
     }
 
@@ -355,7 +453,7 @@
       return (r * 0.299 + g * 0.587 + b * 0.114) < 140;
     }
 
-    // Chips
+    // Chips Toggle
     function toggleChip(btn) {
       const active = btn.getAttribute('aria-pressed') === 'true';
       btn.setAttribute('aria-pressed', !active);
@@ -363,34 +461,37 @@
       btn.textContent = !active ? `✓ ${name}` : name;
     }
 
-    function getSelectedChips() {
-      return Array.from(document.querySelectorAll('.chip[aria-pressed="true"]'))
+    function getSelectedAssets() {
+      return Array.from(document.querySelectorAll('.asset-chip[aria-pressed="true"]'))
         .map(b => b.getAttribute('data-name'));
     }
 
-    // Copia Prompt
-    function buildPrompt() {
+    // Build & Copy Master Prompt
+    function buildMasterPrompt() {
       const idea = document.getElementById('idea-text').value.trim();
-      const assets = getSelectedChips();
-      const ref = currentImgName || 'reference_allegata.png';
+      const assets = getSelectedAssets();
+      const refName = currentFileName || 'reference_asset.png';
 
-      return `Estrai il Design System dalla reference e genera gli asset.
+      return `Act as a Senior Product Designer & Design Systems Engineer (NAKED Standard).
+Task: Extract the design system from the supplied reference image and generate production assets.
 
-${idea ? `IDEA / PROGETTO:\n${idea}\n` : ''}REFERENCE:
-- Immagine: ${ref}
-- Palette Campionata: ${palette.join(', ')}
+${idea ? `## IDEA / BRIEF:\n${idea}\n` : ''}## REFERENCE & COLORS:
+- Reference Image: ${refName}
+- Sampled Palette (HEX): ${sampledPalette.join(', ')}
 
-ASSET RICHIESTI:
-${assets.map(a => `- ${a}`).join('\n')}
+## REQUESTED ASSETS:
+${assets.length ? assets.map(a => `- ${a}`).join('\n') : '- Palette, Design Tokens, UI Demo'}
 
-VINCOLI TECNICI:
-- 100% Client-Side, zero backend, testo minimo sui bottoni, contrasto elevato (>10:1), font mai sotto 16px.
-- Consegna subito il codice pronto all'uso.`;
+## CORE CONSTRAINTS:
+1. 100% Client-Side: zero backend, no procedural audio bloops, pure production-ready code.
+2. BDC Ergonomics: high contrast (>10:1), minimum body font 16px, icon-first buttons with minimal text (1-2 words).
+3. Deliver complete, copy-pasteable working files immediately without placeholders.`;
     }
 
-    async function copyPrompt() {
-      const text = buildPrompt();
+    async function copyMasterPrompt() {
+      const text = buildMasterPrompt();
       const btn = document.getElementById('copy-btn');
+
       try {
         await navigator.clipboard.writeText(text);
       } catch {
@@ -401,12 +502,14 @@ VINCOLI TECNICI:
         document.execCommand('copy');
         document.body.removeChild(ta);
       }
+
       btn.classList.add('copied');
-      btn.textContent = '✓ COPIATO NEGLI APPUNTI!';
-      showToast('Prompt copiato! Incollalo nella tua AI.');
+      btn.textContent = '✓ COPIED TO CLIPBOARD!';
+      showToast('Master prompt copied! Paste into ChatGPT or Claude.');
+
       setTimeout(() => {
         btn.classList.remove('copied');
-        btn.textContent = '📋 COPIA PROMPT';
+        btn.textContent = '📋 COPY PROMPT';
       }, 3000);
     }
 
@@ -417,19 +520,25 @@ VINCOLI TECNICI:
       setTimeout(() => { t.style.display = 'none'; }, 3000);
     }
 
-    // Dettatura
-    function toggleMic() {
+    // Speech Dictation
+    function toggleDictation() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { showToast('Usa il microfono della tastiera'); return; }
+      if (!SR) {
+        showToast('Dictation unavailable: use your keyboard microphone.');
+        return;
+      }
       if (!recognition) {
         recognition = new SR();
-        recognition.lang = 'it-IT';
+        recognition.lang = navigator.language || 'en-US';
         recognition.onresult = e => {
           const val = e.results[0][0].transcript;
           const ta = document.getElementById('idea-text');
           ta.value = ta.value ? `${ta.value} ${val}` : val;
         };
-        recognition.onend = () => { isRecording = false; updateMicUI(); };
+        recognition.onend = () => {
+          isRecording = false;
+          updateMicUI();
+        };
       }
       if (!isRecording) {
         recognition.start();
@@ -444,7 +553,7 @@ VINCOLI TECNICI:
     function updateMicUI() {
       const btn = document.getElementById('mic-btn');
       btn.classList.toggle('recording', isRecording);
-      document.getElementById('mic-label').textContent = isRecording ? 'STOP' : 'DETTA';
+      document.getElementById('mic-label').textContent = isRecording ? 'STOP' : 'DICTATE';
     }
   </script>
 </body>
