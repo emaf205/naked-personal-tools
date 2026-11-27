@@ -8,6 +8,7 @@ A personal, local-first workbench for Emanuele BDC. One installable PWA, indepen
 |---|---|---|
 | [PWA Builder](site/tools/pwa-builder/index.html) | 3.1 | Six-step agentic PWA kit generator |
 | [Idea Prototype Builder](site/tools/idea-prototype-builder/index.html) | 3.1 | General-purpose guided software prototype brief and build kit |
+| [Flow Launcher](site/tools/flow-launcher/index.html) | 3.1 | 1-Click prompt launcher and workflow converter for ChatGPT |
 
 Idea Prototype Builder is a new streamlined implementation inspired by the original `emaf205/app-prototype-builder` V2 schema; it is not a byte-for-byte migration of the 45-field engine. The original repository remains unchanged. PWA Builder's independent release is preserved under `releases/pwa-builder/`.
 
@@ -17,7 +18,7 @@ Open `site/index.html` directly for basic local use, or run `python3 -m http.ser
 
 ## Deploy
 
-Netlify: import this GitHub repository and use the provided `netlify.toml`, or unzip the deploy ZIP and upload its contents through Netlify Drop. No build step. Install from the homepage. GitHub privacy does not make a deployed website private; configure access separately if needed.
+Netlify: import the existing GitHub repository and use the provided `netlify.toml`, or unzip the deploy ZIP and upload its contents through Netlify Drop. No build step. Install from the homepage. GitHub privacy does not make a deployed website private; configure access separately if needed.
 
 ## Add a tool
 
@@ -33,5 +34,5 @@ Made with love in Milan by emanuelebdc.com.
 
 PWA Builder uses teal (`#52e5cf`); Idea Prototype Builder uses orange (`#ffb36b`). Each tool has a distinct illustrated catalog card. Color supports, but never replaces, text labels and selected-state indicators. New tools should choose one distinct accessible accent and a functional illustration. Original release files remain unchanged.
 
-## Repository import status
-The source backup is being imported. Do not deploy until the runtime files and manifest are present.
+## Antigravity creative workspace
+Start with [START.md](START.md). Workspace rules are in `AGENTS.md` and five on-demand skills under `.agents/skills/`. The official Antigravity format uses these paths. See `docs/HUB_SPEC.md`, `docs/DESIGN_SYSTEM.md` and `docs/RELEASE.md`. Run `python3 scripts/check_hub.py` (Node optional for syntax checks). This portable folder includes the two existing tools and release backups; no new web tools are claimed. It is not a Git clone; reconcile with the existing remote before committing.

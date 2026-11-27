@@ -1,18 +1,11 @@
-# Validation
+# Creative Hub — validation
 
-- PASS — JavaScript syntax for portal, both tools and shared service worker.
-- PASS — Portal links resolve statically to both tools; both pages render in Chromium using set_content; 320/390/768/1440px homepage without horizontal overflow.
-- PASS — Idea Prototype Builder: six-step category/format/features/layout, file attachment, ZIP CRC, personalized configuration and working brief preview.
-- PASS — No uncaught JavaScript errors in tested navigation/export.
-- NOT RUN — Hosted/offline test blocked: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:45401/
-- NOT RUN — Real device installation, microphone, dictation and native sharing.
-- IN PROGRESS — GitHub import to public repository; verify completeness before deployment.
-- NOT RUN — Netlify publication; not requested yet.
-- Scope — Idea Prototype Builder is a new streamlined implementation, not a feature-complete port of original V2. Included starter previews the brief; the agent builds final functionality.
+- PASS: all 24 original site/release files preserved byte-for-byte against the Color Edition archive.
+- PASS: static gate — 2 tools, 3 HTML pages, 4 JavaScript scripts, 10 precache entries, local assets, manifest, links, release ZIP CRC and five skill headers.
+- PASS: Chromium fresh-page rendering of all three HTML pages at 320, 390, 768 and 1440px; no horizontal overflow or uncaught page errors. Tested using set_content; not an actual navigation or offline test.
+- NOT RUN: actual HTTP navigation and service worker/offline/update test — localhost blocked by environment (ERR_BLOCKED_BY_ADMINISTRATOR).
+- NOT RUN: full functional/export regression for the unchanged tools; historical evidence is in releases/color-edition-validation.md.
+- NOT RUN: Antigravity skill discovery and execution on the user's device, real mobile installation/voice/share, GitHub sync and Netlify deployment.
+- No new web tool added; AI-to-Tool is an agent skill, not a third portal app. The workspace is a portable snapshot, not an initialized Git clone.
 
-## Color edition regression
-
-- PASS — Chromium: distinct computed card colors and no horizontal overflow at 320, 390, 768 and 1440 px.
-- PASS — Both tool entry screens render at 390 px, Idea Prototype Builder guided navigation and exported 8-file ZIP (CRC verified).
-- PASS — JavaScript syntax and no uncaught errors in the executed browser test.
-- NOT RUN — Full PWA Builder export regression, real-device installation and service worker in this color edition.
+Status: ready to open locally and review in Antigravity; not certified for production publication.

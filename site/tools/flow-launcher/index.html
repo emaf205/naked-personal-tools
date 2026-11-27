@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>NAKED. — Flow Launcher / 03</title>
+  <link rel="stylesheet" href="../../naked.css">
+  <style>
+    :root {
+      --flow: #c084fc;
+      --flow-light: #f5eeff;
+      --flow-dark: #6b21a8;
+      --focus-color: #7c3aed;
+    }
+    body.flow-tool header {
+      background: var(--flow-light);
+      border-bottom: 2px solid #111;
+    }
+    .flow-tool .eyebrow-badge {
+      display: inline-block;
+      background: var(--flow);
+      color: #111;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border: 2px solid #111;
+      margin-bottom: 12px;
+    }
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 20px 0 28px;
+    }
+    .tab-btn {
+      min-height: 52px;
+      padding: 10px 8px;
+      font-weight: 900;
+      font-size: 14px;
+      text-align: center;
+      background: #fff;
+      border: 2px solid #111;
+      color: #111;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--flow);
+      box-shadow: inset 0 0 0 1px #111;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .preset-card {
+      border: 2px solid #111;
+      background: #fff;
+      padding: 16px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 120px;
+    }
+    .preset-card:hover, .preset-card:focus-visible {
+      background: var(--flow-light);
+    }
+    .preset-card[aria-pressed="true"] {
+      background: var(--flow);
+      outline: 2px solid #111;
+    }
+    .preset-card strong {
+      font-size: 18px;
+      letter-spacing: -.03em;
+      line-height: 1.15;
+    }
+    .preset-card small {
+      font-size: 13px;
+      color: #333;
+      line-height: 1.35;
+    }
+    .card-badge {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .06em;
+      background: #111;
+      color: #fff;
+      padding: 3px 6px;
+      width: fit-content;
+      text-transform: uppercase;
+    }
+    .form-panel {
+      border: 2px solid #111;
+      background: #fff;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .form-panel h2 {
+      margin-top: 0;
+      font-size: 24px;
+    }
+    .field-group {
+      margin-bottom: 18px;
+    }
+    .field-group label {
+      display: block;
+      font-size: 15px;
+      font-weight: 900;
+      margin-bottom: 6px;
+      color: #111;
+    }
+    .field-group small {
+      display: block;
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 8px;
+    }
+    .field-group input, .field-group textarea, .field-group select {
+      width: 100%;
+      border: 2px solid #111;
+      padding: 12px 14px;
+      font-size: 16px;
+      background: #fff;
+      color: #111;
+      border-radius: 0;
+    }
+    .field-group textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+    .btn-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 950;
+      padding: 16px 20px;
+      border: 2px solid #111;
+      background: #111;
+      color: #fff;
+      min-height: 56px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-action.accent {
+      background: var(--flow);
+      color: #111;
+    }
+    .btn-action.success {
+      background: #22c55e;
+      color: #111;
+    }
+    .btn-action.outline {
+      background: #fff;
+      color: #111;
+    }
+    .output-panel {
+      border: 2px solid #111;
+      background: var(--flow-light);
+      padding: 22px;
+      margin-top: 24px;
+    }
+    .output-box {
+      background: #fff;
+      border: 2px solid #111;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 380px;
+      overflow-y: auto;
+      margin: 14px 0;
+    }
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .button-row > * {
+      flex: 1 1 200px;
+    }
+    .empty-state {
+      padding: 30px;
+      text-align: center;
+      border: 2px dashed #999;
+      color: #555;
+      font-size: 15px;
+    }
+    @media (max-width: 600px) {
+      .tabs-nav {
+        grid-template-columns: 1fr;
+      }
+      .preset-grid {
+        grid-template-columns: 1fr;
+      }
+      .button-row > * {
+        flex: 1 1 100%;
+      }
+      .form-panel, .output-panel {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body class="flow-tool">
+  <header>
+    <div class="top">
+      <a class="brand" href="../../index.html">
+        NAKED.
+        <small>FLOW LAUNCHER / 03</small>
+      </a>
+      <a class="mini" href="../../index.html">← TOOLS</a>
+    </div>
+  </header>
+
+  <main>
+    <span class="eyebrow-badge">03 / WORKFLOW TO PROMPT LAUNCHER</span>
+    <h1>Da Workflow a Prompt in 1-Click.</h1>
+    <p class="lede">
+      Smetti di perderti tra centinaia di prompt e plugin. Trasforma i tuoi flussi collaudati in comandi pronti da copiare e incollare all'istante in ChatGPT o Claude.
+    </p>
+
+    <!-- Navigazione Tab -->
+    <div class="tabs-nav" role="tablist">
+      <button class="tab-btn" id="tab-presets-btn" role="tab" aria-selected="true" onclick="switchTab('presets')">
+        ★ FLUSSI COLLAUDATI
+      </button>
+      <button class="tab-btn" id="tab-converter-btn" role="tab" aria-selected="false" onclick="switchTab('converter')">
+        ⚡ CONVERTI PLUGIN / SKILL
+      </button>
+      <button class="tab-btn" id="tab-saved-btn" role="tab" aria-selected="false" onclick="switchTab('saved')">
+        💾 FLUSSI SALVATI (<span id="saved-count">0</span>)
+      </button>
+    </div>
+
+    <!-- TAB 1: PRESET COLLAUDATI -->
+    <section id="panel-presets">
+      <h2>Scegli un tuo workflow collaudato:</h2>
+      <div class="preset-grid" id="preset-list"></div>
+
+      <div class="form-panel" id="preset-form-panel">
+        <h2 id="preset-title">Caricamento flusso...</h2>
+        <p id="preset-desc" style="color:#444; margin-bottom: 20px;"></p>
+        <div id="preset-fields"></div>
+        <div class="button-row" style="margin-top: 20px;">
+          <button class="btn-action accent" id="btn-generate-preset" onclick="buildPresetCommand()">
+            ⚡ GENERA COMANDO PRONTO
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CONVERTITORE UNIVERSALE -->
+    <section id="panel-converter" hidden>
+      <div class="form-panel">
+        <h2>Incolla Plugin, Skill o Workflow</h2>
+        <p style="color:#555; margin-bottom: 16px;">
+          Incolla le istruzioni grezze di un qualsiasi plugin di ChatGPT, di una skill o di un prompt operativo. Il motore estrarrà lo scopo reale e creerà i campi pronti da riempire.
+        </p>
+
+        <div class="field-group">
+          <label for="raw-workflow-text">Istruzioni / Flusso del Plugin o Prompt:</label>
+          <textarea id="raw-workflow-text" placeholder="Es. Sei un assistente per... Quando l'utente fornisce [argomento], tu devi creare [output] seguendo queste regole..."></textarea>
+        </div>
+
+        <div class="button-row">
+          <button class="btn-action accent" onclick="analyzeRawWorkflow()">
+            🔍 ANALIZZA FLUSSO & CREA CAMPI
+          </button>
+        </div>
+      </div>
+
+      <div class="form-panel" id="custom-fields-panel" hidden>
+        <h2>Campi Estratti dal Flusso</h2>
+        <p id="custom-extracted-summary" style="font-weight: bold; color: var(--flow-dark); margin-bottom: 16px;"></p>
+        <div id="custom-dynamic-fields"></div>
+
+        <div class="button-row" style="margin-top: 20px;">
+          <button class="btn-action accent" onclick="buildCustomCommand()">
+            ⚡ GENERA COMANDO
+          </button>
+          <button class="btn-action outline" onclick="saveCustomWorkflow()">
+            💾 SALVA NEI MIEI FLUSSI
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FLUSSI SALVATI LOCALI -->
+    <section id="panel-saved" hidden>
+      <h2>I tuoi Flussi Memorizzati in Locale</h2>
+      <p style="color:#555;">Salvati privatamente nel tuo browser, pronti da richiamare senza rifare la configurazione.</p>
+      <div id="saved-workflows-container"></div>
+    </section>
+
+    <!-- PANNELLO OUTPUT COMANDO DEFINITIVO -->
+    <div class="output-panel" id="output-section" hidden>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="card-badge">COMANDO PRONTO PER LA CHAT</span>
+        <span id="char-count" style="font-size: 12px; font-weight: bold; color:#555;"></span>
+      </div>
+
+      <div class="output-box" id="final-command-output" tabindex="0" role="region" aria-label="Comando generato"></div>
+
+      <div class="button-row">
+        <button class="btn-action success" id="copy-btn" onclick="copyFinalCommand()">
+          <span id="copy-icon">📋</span> <span id="copy-text">COPIA COMANDO</span>
+        </button>
+        <a class="btn-action outline" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+          ↗ APRI CHATGPT
+        </a>
+        <button class="btn-action outline" onclick="downloadCommandTxt()">
+          ↓ SCARICA .TXT
+        </button>
+      </div>
+      <p id="copy-status" style="font-weight: bold; color: #15803d; margin-top: 10px;" role="status"></p>
+    </div>
+
+    <footer>
+      NAKED. Flow Launcher — Local-first. Zero backend. Zero tracking.<br>
+      Made with love in Milan by emanuelebdc.com.
+    </footer>
+  </main>
+
+  <script>
+    // --- 1. PRESET UFFICIALI DI EMANUELE BDC ---
+    const PRESETS = [
+      {
+        id: 'emaf205-voce',
+        badge: 'SCRITTURA & STILE',
+        title: 'Voce Autoriale EmaF205',
+        desc: 'Riscrive qualsiasi testo nella voce perentoria di Emanuele: tono franco, ritmo incalzante, profondità psicologica e zero AI slop.',
+        fields: [
+          { id: 'testo', label: 'Testo grezzo da riscrivere o concetti chiave:', type: 'textarea', placeholder: 'Incolla la bozza, le note o l\'idea grezza...', value: '' },
+          { id: 'formato', label: 'Formato di destinazione:', type: 'select', options: ['Post LinkedIn ad alto contrasto', 'Saggio editoriale per Blog', 'Capitolo o Sezione di Libro', 'Email strategica o Memorandum'] },
+          { id: 'provocazione', label: 'Angolo controintuitivo / Tesi centrale:', type: 'input', placeholder: 'Es. Perché la velocità senza direzione è una truffa per la mente', value: '' }
+        ],
+        builder: function(data) {
+          return `Adotta rigorosamente la voce autoriale autentica di Emanuele BDC (EmaF205).
+FORMATO RICHIESTO: ${data.formato}
+TESI / ANGOLO CENTRALE: ${data.provocazione || 'Incisivo, controintuitivo, basato sulla realtà dei fatti.'}
+
+LINEE GUIDA STILISTICHE NON NEGOZIABILI:
+1. Tono franco, tagliente, seconda persona viva ("tu"), ritmo incalzante.
+2. Profondità psicologica ed ergonomica; totale eradicazione dell'AI slop (niente formule vuote, niente frasi standard da chatbot, niente bottoni prolissi).
+3. Contrasto netto, densità concettuale massima e zero fronzoli retorici.
+
+TESTO / MATERIALE DI PARTENZA:
+"""
+${data.testo}
+"""
+
+Compito: Riscrivi ed espandi questo materiale al massimo potenziale, consegnando il testo finito e formattato, pronto per la pubblicazione.`;
+        }
+      },
+      {
+        id: 'youtube-director',
+        badge: 'VIDEO & MEDIA',
+        title: 'YouTube Studio & Cover 16:9',
+        desc: 'Genera titolo magnetico, descrizione SEO, punti salienti e prompt per copertina 16:9 narrativa ad altissimo contrasto visivo.',
+        fields: [
+          { id: 'titolo', label: 'Argomento o Titolo provvisorio del video:', type: 'input', placeholder: 'Es. Come organizzare 20 progetti AI senza impazzire', value: '' },
+          { id: 'concept', label: 'Concetto visivo per la copertina:', type: 'textarea', placeholder: 'Es. Un architetto davanti a un tavolo minimalista con display olografici puliti...', value: '' },
+          { id: 'punti', label: 'Punti cardine trattati nel video:', type: 'textarea', placeholder: '1. Il problema dell\'accumulo\n2. La regola dei 2 progetti\n3. Il protocollo zero-frizione', value: '' }
+        ],
+        builder: function(data) {
+          return `Agisci come YouTube Creative Director di vertice secondo gli standard BDC 2077.
+VIDEO DA CONFIGURARE: ${data.titolo}
+
+PUNTI CARDINE:
+${data.punti}
+
+CONCETTO COPERTINA:
+${data.concept || 'Composizione narrativa ad alto impatto capace di raccontare il cantiere reale.'}
+
+GENERA I SEGUENTI ELEMENTI:
+1. 3 VARIANTI DI TITOLO (Massimo 60 caratteri, stile perentorio, zero clickbait vuoto).
+2. DESCRIZIONE COMPLETA (Hook iniziale di 2 righe, capitoli/timestamp suggeriti, hashtag tematici).
+3. PROMPT PER IMMAGINE COPERTINA 16:9 (1920x1080):
+   - Descrizione visiva ultra-dettagliata per generatore immagini.
+   - Contrasto visivo netto, zero testo sintetico distorto, palette con identità forte.`;
+        }
+      },
+      {
+        id: 'pwa-factory',
+        badge: 'CODING & PWA',
+        title: 'BDC Mini Web App Generator',
+        desc: 'Istruisce ChatGPT a sviluppare una web app 100% client-side, zero backend, Bootstrap 5.3+, icone-first e mobile-friendly.',
+        fields: [
+          { id: 'nome', label: 'Nome dello strumento:', type: 'input', placeholder: 'Es. Scanner di Rischio Contratti', value: '' },
+          { id: 'problema', label: 'Cosa risolve in 1 frase chiara:', type: 'input', placeholder: 'Es. Calcola istantaneamente il rischio operativo di un preventivo', value: '' },
+          { id: 'funzioni', label: '3 funzionalità indispensabili:', type: 'textarea', placeholder: '1. Inserimento parametri con slider\n2. Calcolo punteggio visivo dinamico\n3. Export report A4 stampabile', value: '' },
+          { id: 'stile', label: 'Stile Visivo:', type: 'select', options: ['NAKED Minimal (Bianco/Nero, Bordi netti, Touch ampi)', 'Modern Corporate Bento (Card pulite, Contrasto elevato)', 'Dark Monoculare (Alto contrasto, Testi >16px)'] }
+        ],
+        builder: function(data) {
+          return `Agisci come Senior Frontend Architect & Product Engineer per Emanuele BDC.
+Realizza una Web App / PWA completa in un unico file standalone HTML/CSS/JavaScript (100% client-side, zero backend).
+
+SPECIFICHE:
+- Nome strumento: ${data.nome}
+- Obiettivo: ${data.problema}
+- Funzionalità core:
+${data.funzioni}
+- Direzione visiva: ${data.stile}
+
+VINCOLI TASSATIVI BDC:
+1. Accessibilità ipovisione: testo base mai sotto 16px, contrasto elevato (>10:1), touch target ≥48px.
+2. Icone-first: nei pulsanti privilegiare icone vettoriali con testo minimo (1-2 parole: "Copia", "Calcola").
+3. Nativamente silenziosa: zero suoni sintetici o librerie audio bloop.
+4. Codice completo, funzionante al primo colpo, senza omissioni o placeholder "// inserisci qui il codice".`;
+        }
+      },
+      {
+        id: 'bdc-factory',
+        badge: 'FACTORY & PRODOTTI',
+        title: 'BDC Product Factory (Idea a Prodotto)',
+        desc: 'Trasforma un’idea o asset in un prodotto digitale completo e vendibile con Blueprint, Visual Director e Black Gate.',
+        fields: [
+          { id: 'idea', label: 'Idea o Asset da trasformare:', type: 'textarea', placeholder: 'Descrivi l\'idea, incolla la bozza, il prompt o i dati dell\'asset da commercializzare...', value: '' },
+          { id: 'target', label: 'Target / Acquirente finale:', type: 'input', placeholder: 'Es. Professionisti, studi tecnici, creator digitali...', value: '' },
+          { id: 'formato', label: 'Formato del prodotto finale:', type: 'select', options: ['Mini Web App / PWA (Client-side, Offline-first)', 'Kit Digitale & Template (Gumroad Ready)', 'Prompt Pack & Workflow Automation', 'Guida Operativa Specialistica'] },
+          { id: 'modalita', label: 'Modalità di Esecuzione:', type: 'select', options: ['GOD MODE Autonomo (Genera subito 3 proposte e il Blueprint completo)', 'Interattivo Guidato (Esegui prima il questionario personalizzato)'] }
+        ],
+        builder: function(data) {
+          return `Adotta rigorosamente il protocollo BDC Product Factory (v1.1.0 — GOD MODE).
+MISSIONE: Trasforma questa idea/asset in un prodotto digitale finito, verificato e pronto per la vendita o l'uso reale.
+
+DATI DI PROGETTO:
+- IDEA / ASSET DI PARTENZA:
+"""
+${data.idea}
+"""
+- TARGET / ACQUIRENTE: ${data.target || 'Professionisti e utenti finali ad alta esigenza qualitativa.'}
+- FORMATO PRODOTTO: ${data.formato}
+- MODALITÀ: ${data.modalita}
+
+PROTOCOLLO ESECUTIVO NON NEGOZIABILE:
+1. Niente pseudo-verifiche: testa e valida empiricamente ciò che proponi (BLACK GATE attivo).
+2. Se in GOD MODE: formula direttamente 3 proposte materialmente diverse con verdetto Go/Improve/No-go e raccomanda la migliore con Product Blueprint dettagliato.
+3. VISUAL DIRECTOR OBBLIGATORIO: definisci gli asset grafici indispensabili (copertina 16:9 senza testo distorto, schede anteprima, mockup chiaro).
+4. CONFEZIONAMENTO COMMERCIALE: prepara Customer Product Pack (per chi compra), Commercial Pack (copy Gumroad, hook, vantaggi) e Quality Passport.
+5. Zero AI Slop: linguaggio denso, perentorio, zero formule generiche da chatbot. Consegna subito il piano d'azione.`;
+        }
+      },
+      {
+        id: 'devils-advocate',
+        badge: 'STRATEGIA & RISK',
+        title: 'Audit Forense & Devil\'s Advocate',
+        desc: 'Sottopone una decisione o un progetto al test più severo e distruttivo, scovando fragilità nascoste prima del lancio.',
+        fields: [
+          { id: 'progetto', label: 'Idea, progetto o decisione da esaminare:', type: 'textarea', placeholder: 'Descrivi la mossa strategica o il progetto da testare...', value: '' },
+          { id: 'ipotesi', label: 'Ipotesi su cui basi il tuo piano:', type: 'textarea', placeholder: 'Es. Gli utenti preferiranno una soluzione offline rispetto a un SaaS ad abbonamento...', value: '' },
+          { id: 'severita', label: 'Livello di Inquisizione:', type: 'select', options: ['Ferrari Test (Critico spietato, zero sconti, focus punti ciechi)', 'Due Diligence Investitore (Fattibilità, rischi economici, scalabilità)', 'Audit Operativo Anti-Frizione (Usabilità, complessità nascosta, manutenzione)'] }
+        ],
+        builder: function(data) {
+          return `Agisci come il Revisore Forense e "Avvocato del Diavolo" più severo, acuto e intransigente.
+MODALITÀ DI AUDIT: ${data.severita}
+
+PROGETTO DA SMONTARE:
+"""
+${data.progetto}
+"""
+
+IPOTESI CHIAVE:
+"""
+${data.ipotesi || 'Nessuna dichiarata. Isola tu le assunzioni implicite non verificate.'}
+"""
+
+PROTOCOLLO DI ANALISI:
+1. I 3 PUNTI PIÙ FRAGILI: dove questo progetto rischia concretamente di fallire o ingolfarsi.
+2. ASSUNZIONI FALSE O INGENUE: cosa sto dando per scontato che la realtà smentirà.
+3. SCENARIO PEGGIORE (Worst-Case): la dinamica del fallimento e i costi residui.
+4. VERDETTO SINCERO BDC: PROCEDI | SEMPLIFICA | VERIFICA PRIMA | NON CONVIENE.
+5. LE 2 AZIONI CORRETTIVE IMMEDIATE per blindare la decisione.`;
+        }
+      }
+    ];
+
+    // --- 2. STATO LOCALE APPLICAZIONE ---
+    let currentPreset = PRESETS[0];
+    let customParsedWorkflow = null;
+    const STORAGE_KEY = 'naked_saved_workflows_v3';
+
+    // Inizializzazione
+    function init() {
+      renderPresetCards();
+      selectPreset(PRESETS[0].id);
+      loadSavedWorkflows();
+    }
+
+    // Switch Tab
+    function switchTab(tabId) {
+      const tabs = ['presets', 'converter', 'saved'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-${t}-btn`);
+        const panel = document.getElementById(`panel-${t}`);
+        const active = (t === tabId);
+        btn.setAttribute('aria-selected', active);
+        panel.hidden = !active;
+      });
+    }
+
+    // Render Preset Cards
+    function renderPresetCards() {
+      const container = document.getElementById('preset-list');
+      container.innerHTML = '';
+      PRESETS.forEach(p => {
+        const card = document.createElement('button');
+        card.className = 'preset-card';
+        card.id = `preset-card-${p.id}`;
+        card.setAttribute('aria-pressed', p.id === currentPreset.id);
+        card.onclick = () => selectPreset(p.id);
+
+        card.innerHTML = `
+          <span class="card-badge">${p.badge}</span>
+          <strong>${p.title}</strong>
+          <small>${p.desc}</small>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Seleziona Preset
+    function selectPreset(id) {
+      currentPreset = PRESETS.find(p => p.id === id) || PRESETS[0];
+      PRESETS.forEach(p => {
+        const el = document.getElementById(`preset-card-${p.id}`);
+        if (el) el.setAttribute('aria-pressed', p.id === currentPreset.id);
+      });
+
+      document.getElementById('preset-title').textContent = currentPreset.title;
+      document.getElementById('preset-desc').textContent = currentPreset.desc;
+
+      const fieldsContainer = document.getElementById('preset-fields');
+      fieldsContainer.innerHTML = '';
+
+      currentPreset.fields.forEach(f => {
+        const group = document.createElement('div');
+        group.className = 'field-group';
+
+        const label = document.createElement('label');
+        label.htmlFor = `fld-${f.id}`;
+        label.textContent = f.label;
+        group.appendChild(label);
+
+        if (f.type === 'select') {
+          const sel = document.createElement('select');
+          sel.id = `fld-${f.id}`;
+          f.options.forEach(opt => {
+            const o = document.createElement('option');
+            o.value = opt;
+            o.textContent = opt;
+            sel.appendChild(o);
+          });
+          group.appendChild(sel);
+        } else if (f.type === 'textarea') {
+          const ta = document.createElement('textarea');
+          ta.id = `fld-${f.id}`;
+          ta.placeholder = f.placeholder || '';
+          ta.value = f.value || '';
+          group.appendChild(ta);
+        } else {
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.id = `fld-${f.id}`;
+          inp.placeholder = f.placeholder || '';
+          inp.value = f.value || '';
+          group.appendChild(inp);
+        }
+
+        fieldsContainer.appendChild(group);
+      });
+    }
+
+    // Genera Comando Preset
+    function buildPresetCommand() {
+      const data = {};
+      currentPreset.fields.forEach(f => {
+        const el = document.getElementById(`fld-${f.id}`);
+        data[f.id] = el ? el.value.trim() : '';
+      });
+
+      const cmd = currentPreset.builder(data);
+      showOutput(cmd);
+    }
+
+    // --- 3. ANALIZZATORE UNIVERSALE PLUGIN / SKILL ---
+    function analyzeRawWorkflow() {
+      const text = document.getElementById('raw-workflow-text').value.trim();
+      if (!text) {
+        alert('Incolla prima il testo delle istruzioni del plugin o della skill!');
+        return;
+      }
+
+      // Riconoscimento intelligente di placeholder tipo [variabile], {variabile}, <variabile>
+      const placeholderRegex = /\[([a-zA-Z0-9_\sÀ-ÿ]{3,35})\]|\{([a-zA-Z0-9_\sÀ-ÿ]{3,35})\}|\<([a-zA-Z0-9_\sÀ-ÿ]{3,35})\>/g;
+      const foundTags = new Set();
+      let match;
+      while ((match = placeholderRegex.exec(text)) !== null) {
+        const tag = (match[1] || match[2] || match[3]).trim();
+        if (tag && tag.length > 2 && !tag.toLowerCase().includes('http')) {
+          foundTags.add(tag);
+        }
+      }
+
+      // Se non trova placeholder espliciti, crea 3 campi universali
+      let fieldsToCreate = [];
+      if (foundTags.size >= 1 && foundTags.size <= 8) {
+        Array.from(foundTags).forEach((tag, idx) => {
+          fieldsToCreate.push({
+            id: `tag_${idx}`,
+            label: `Valore per: "${tag}"`,
+            tag: tag,
+            type: tag.length > 20 || tag.toLowerCase().includes('testo') || tag.toLowerCase().includes('dati') ? 'textarea' : 'input'
+          });
+        });
+      } else {
+        fieldsToCreate = [
+          { id: 'f_topic', label: 'Argomento / Obiettivo specifico:', type: 'input', placeholder: 'Es. Strategia per il lancio del nuovo corso...' },
+          { id: 'f_data', label: 'Dati o Materiale di partenza:', type: 'textarea', placeholder: 'Incolla qui dati, note, trascrizioni o elenco punti...' },
+          { id: 'f_rules', label: 'Vincoli, Tono o Istruzioni speciali (opzionale):', type: 'input', placeholder: 'Es. Massimo 300 parole, no gergo tecnico...' }
+        ];
+      }
+
+      customParsedWorkflow = {
+        raw: text,
+        hasExplicitTags: foundTags.size >= 1 && foundTags.size <= 8,
+        fields: fieldsToCreate
+      };
+
+      // Mostra pannello campi dinamici
+      const container = document.getElementById('custom-dynamic-fields');
+      container.innerHTML = '';
+      document.getElementById('custom-extracted-summary').textContent = 
+        foundTags.size > 0 
+          ? `✓ Rilevati ${foundTags.size} parametri dinamici nel flusso:` 
+          : '✓ Configurazione rapida parametri essenziali:';
+
+      fieldsToCreate.forEach(f => {
+        const group = document.createElement('div');
+        group.className = 'field-group';
+
+        const label = document.createElement('label');
+        label.htmlFor = `custom_${f.id}`;
+        label.textContent = f.label;
+        group.appendChild(label);
+
+        if (f.type === 'textarea') {
+          const ta = document.createElement('textarea');
+          ta.id = `custom_${f.id}`;
+          ta.placeholder = f.placeholder || '';
+          group.appendChild(ta);
+        } else {
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.id = `custom_${f.id}`;
+          inp.placeholder = f.placeholder || '';
+          group.appendChild(inp);
+        }
+        container.appendChild(group);
+      });
+
+      document.getElementById('custom-fields-panel').hidden = false;
+      document.getElementById('custom-fields-panel').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Costruisci Comando Custom
+    function buildCustomCommand() {
+      if (!customParsedWorkflow) return;
+      let finalCommand = '';
+
+      if (customParsedWorkflow.hasExplicitTags) {
+        let compiled = customParsedWorkflow.raw;
+        customParsedWorkflow.fields.forEach(f => {
+          const val = document.getElementById(`custom_${f.id}`).value.trim() || `[${f.tag}]`;
+          const escTag = f.tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const r = new RegExp(`\\[${escTag}\\]|\\{${escTag}\\}|\\<${escTag}\\>`, 'g');
+          compiled = compiled.replace(r, val);
+        });
+        finalCommand = compiled;
+      } else {
+        const topic = document.getElementById('custom_f_topic').value.trim();
+        const data = document.getElementById('custom_f_data').value.trim();
+        const rules = document.getElementById('custom_f_rules').value.trim();
+
+        finalCommand = `${customParsedWorkflow.raw}
+
+---
+PARAMETRI OPERATIVI:
+- OBIETTIVO SPECIFICO: ${topic || 'Esegui il workflow sopra descritto.'}
+${rules ? `- VINCOLI E REGOLE PARTICOLARI: ${rules}\n` : ''}
+DATI / MATERIALE DI INPUT:
+"""
+${data || 'Nessun dato aggiuntivo allegato. Attieniti alle istruzioni del workflow.'}
+"""
+
+Esegui immediatamente l'operazione senza preamboli né spiegazioni meta.`;
+      }
+
+      showOutput(finalCommand);
+    }
+
+    // Salva Workflow Personalizzato
+    function saveCustomWorkflow() {
+      if (!customParsedWorkflow) return;
+      const title = prompt('Dai un nome a questo workflow per ritrovarlo sempre salvato:', 'Mio Flusso ChatGPT');
+      if (!title) return;
+
+      const saved = getStoredWorkflows();
+      saved.unshift({
+        id: 'user_' + Date.now(),
+        title: title,
+        raw: customParsedWorkflow.raw,
+        date: new Date().toLocaleDateString('it-IT')
+      });
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      loadSavedWorkflows();
+      alert(`Workflow "${title}" salvato con successo nei tuoi flussi!`);
+    }
+
+    // --- 4. GESTIONE WORKFLOW SALVATI LOCALI ---
+    function getStoredWorkflows() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function loadSavedWorkflows() {
+      const list = getStoredWorkflows();
+      document.getElementById('saved-count').textContent = list.length;
+      const container = document.getElementById('saved-workflows-container');
+      container.innerHTML = '';
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="empty-state">Non hai ancora salvato nessun workflow personalizzato. Usa il tab "Converti Plugin / Skill" per crearne uno!</div>';
+        return;
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'preset-grid';
+
+      list.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'preset-card';
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="card-badge">SALVATO LOCALE</span>
+            <small style="color:#777;">${item.date}</small>
+          </div>
+          <strong>${item.title}</strong>
+          <small style="max-height: 40px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
+            ${item.raw.substring(0, 100)}...
+          </small>
+          <div style="display:flex; gap:8px; margin-top: auto; padding-top: 10px;">
+            <button class="btn-action accent" style="min-height:40px; padding:6px 12px; font-size:13px; flex:1;" onclick="loadSavedItem('${item.id}')">USA FLUSSO</button>
+            <button class="btn-action outline" style="min-height:40px; padding:6px 12px; font-size:13px; color:#dc2626;" onclick="deleteSavedItem('${item.id}')">ELIMINA</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      container.appendChild(grid);
+    }
+
+    function loadSavedItem(id) {
+      const list = getStoredWorkflows();
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+
+      switchTab('converter');
+      document.getElementById('raw-workflow-text').value = item.raw;
+      analyzeRawWorkflow();
+    }
+
+    function deleteSavedItem(id) {
+      if (!confirm('Sei sicuro di voler eliminare questo workflow salvato?')) return;
+      let list = getStoredWorkflows();
+      list = list.filter(x => x.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      loadSavedWorkflows();
+    }
+
+    // --- 5. VISUALIZZAZIONE & COPIA OUTPUT ---
+    function showOutput(cmdText) {
+      const outSection = document.getElementById('output-section');
+      const outBox = document.getElementById('final-command-output');
+      outBox.textContent = cmdText;
+      document.getElementById('char-count').textContent = `${cmdText.length} caratteri`;
+      outSection.hidden = false;
+      outSection.scrollIntoView({ behavior: 'smooth' });
+
+      // Reset stato bottone copia
+      const btn = document.getElementById('copy-btn');
+      btn.className = 'btn-action success';
+      document.getElementById('copy-icon').textContent = '📋';
+      document.getElementById('copy-text').textContent = 'COPIA COMANDO';
+      document.getElementById('copy-status').textContent = '';
+    }
+
+    async function copyFinalCommand() {
+      const text = document.getElementById('final-command-output').textContent;
+      if (!text) return;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById('copy-btn');
+        btn.className = 'btn-action';
+        btn.style.background = '#15803d';
+        btn.style.color = '#fff';
+        document.getElementById('copy-icon').textContent = '✓';
+        document.getElementById('copy-text').textContent = 'COPIATO NEGLI APPUNTI!';
+        document.getElementById('copy-status').textContent = 'Pronto per essere incollato con Cmd+V in ChatGPT o Claude!';
+      } catch (err) {
+        // Fallback per contesti senza Clipboard API
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        document.getElementById('copy-text').textContent = 'COPIATO!';
+      }
+    }
+
+    function downloadCommandTxt() {
+      const text = document.getElementById('final-command-output').textContent;
+      if (!text) return;
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'comando_chatgpt_' + Date.now() + '.txt';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    // Avvio
+    init();
+  </script>
+</body>
+</html>

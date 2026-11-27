@@ -1,0 +1,12 @@
+# Tool brief
+- Name / slug / version:
+- User problem / desired output:
+- Format and why:
+- Primary workflow and required behavior:
+- Inputs, outputs, storage, permissions, external dependencies:
+- Approved choices vs safe defaults vs unknowns:
+- Accent and visual metaphor:
+- Source references and license:
+- File structure, export contract, activation instructions:
+- Acceptance tests (normal, error, edge, responsive, offline where applicable):
+- Out of scope:
