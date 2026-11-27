@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>NAKED. — Pipeline & Workflow Hub / 05</title>
+  <link rel="stylesheet" href="../../naked.css">
+  <style>
+    :root {
+      --pipe: #0284c7;
+      --pipe-light: #f0f9ff;
+      --pipe-dark: #0369a1;
+      --focus-color: #0284c7;
+    }
+    body.pipe-tool header {
+      background: var(--pipe-light);
+      border-bottom: 2px solid #111;
+    }
+    .pipe-tool .eyebrow-badge {
+      display: inline-block;
+      background: var(--pipe);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border: 2px solid #111;
+      margin-bottom: 12px;
+    }
+    .search-filter-box {
+      border: 2px solid #111;
+      background: #fff;
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: 4px 4px 0 #111;
+    }
+    .search-input-field {
+      width: 100%;
+      border: 2px solid #111;
+      padding: 16px 18px;
+      font-size: 18px;
+      font-weight: 700;
+      background: #fff;
+      color: #111;
+      border-radius: 0;
+      margin-bottom: 16px;
+    }
+    .search-input-field:focus {
+      outline: 3px solid var(--pipe);
+    }
+    .filter-chips-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-chip {
+      background: #fff;
+      border: 2px solid #111;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      color: #111;
+    }
+    .filter-chip:hover {
+      background: var(--pipe-light);
+    }
+    .filter-chip[aria-selected="true"] {
+      background: #111;
+      color: #fff;
+    }
+    .pipelines-count-bar {
+      font-size: 15px;
+      font-weight: 900;
+      color: #333;
+      margin: 20px 0 14px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .pipeline-card {
+      border: 2px solid #111;
+      background: #fff;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 3px 3px 0 #111;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .pipeline-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-badge-id {
+      background: var(--pipe);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 8px;
+      border: 1px solid #111;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .pipeline-card h3 {
+      font-size: clamp(20px, 3.5vw, 24px);
+      margin: 0;
+      letter-spacing: -.03em;
+      line-height: 1.2;
+    }
+    .pipeline-desc {
+      font-size: 16px;
+      color: #222;
+      line-height: 1.45;
+      margin: 0;
+    }
+    .io-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      background: #fafafa;
+      border: 2px solid #111;
+      padding: 18px;
+    }
+    .io-col h4 {
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .io-col.input-col h4 {
+      color: #0369a1;
+    }
+    .io-col.output-col h4 {
+      color: #15803d;
+    }
+    .io-col ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 15px;
+      color: #222;
+      line-height: 1.4;
+    }
+    .io-col li {
+      margin-bottom: 6px;
+    }
+    .io-col li:last-child {
+      margin-bottom: 0;
+    }
+    .card-actions-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-copy-flow {
+      background: #111;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 16px 20px;
+      border: 2px solid #111;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 54px;
+      flex-grow: 1;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+    .btn-copy-flow.copied {
+      background: #15803d;
+    }
+    .btn-external-chat {
+      background: #fff;
+      color: #111;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 16px 18px;
+      border: 2px solid #111;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 54px;
+    }
+    .btn-external-chat:hover {
+      background: var(--pipe-light);
+    }
+    .prompt-details-box {
+      border: 1px solid #ccc;
+      background: #fff;
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+    .prompt-details-box summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .prompt-details-box pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      background: #f4f4f4;
+      padding: 12px;
+      border: 1px solid #ddd;
+      margin: 10px 0 0;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+    @media (max-width: 680px) {
+      .io-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-copy-flow, .btn-external-chat {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body class="pipe-tool">
+  <header>
+    <div class="top">
+      <a class="brand" href="../../index.html">
+        NAKED.
+        <small>PIPELINE HUB / 05</small>
+      </a>
+      <a class="mini" href="../../index.html">← TOOLS</a>
+    </div>
+  </header>
+
+  <main>
+    <span class="eyebrow-badge">05 / PIPELINE & WORKFLOW HUB</span>
+    <h1>Catalogo Esecutivo Workflow & Pipeline.</h1>
+    <p class="lede">
+      Tutti i tuoi flussi, skill e catene multi-agente censiti con input e output inequivocabili. Clicca su qualsiasi pipeline per copiare le istruzioni esatte e lanciarle in ChatGPT, Claude o Antigravity.
+    </p>
+
+    <!-- BOX RICERCA E FILTRI -->
+    <div class="search-filter-box">
+      <input type="search" id="pipeline-search" class="search-input-field" placeholder="🔍 Cerca workflow per nome, parole chiave, input o output..." oninput="filterPipelines()">
+      
+      <div class="filter-chips-row" role="tablist">
+        <button class="filter-chip" data-category="all" aria-selected="true" onclick="setCategory('all')">Tutte (16)</button>
+        <button class="filter-chip" data-category="pwa" aria-selected="false" onclick="setCategory('pwa')">🛠️ Web App & PWA</button>
+        <button class="filter-chip" data-category="studio" aria-selected="false" onclick="setCategory('studio')">🏛️ Studio Architettura</button>
+        <button class="filter-chip" data-category="media" aria-selected="false" onclick="setCategory('media')">🎙️ Video & YouTube</button>
+        <button class="filter-chip" data-category="writing" aria-selected="false" onclick="setCategory('writing')">✍️ Scrittura & Blog</button>
+        <button class="filter-chip" data-category="governance" aria-selected="false" onclick="setCategory('governance')">💼 Fiscale & Studio</button>
+        <button class="filter-chip" data-category="ai" aria-selected="false" onclick="setCategory('ai')">🤖 AI & Multi-Agent</button>
+      </div>
+    </div>
+
+    <div class="pipelines-count-bar" id="count-bar">Visualizzati 16 workflow esecutivi</div>
+
+    <!-- LISTA PIPELINE DINAMICA -->
+    <div id="pipelines-container"></div>
+
+    <footer>
+      NAKED. Pipeline & Workflow Hub — Local-first. Zero backend. Zero tracking.<br>
+      Made with love in Milan by emanuelebdc.com.
+    </footer>
+  </main>
+
+  <script>
+    const PIPELINES = [
+      // 1. WEB APP & PWA
+      {
+        id: 'pwa-factory-pipe',
+        category: 'pwa',
+        badge: 'FRONTEND & PWA',
+        title: 'Costruzione Web App Vanilla 100% Client-Side & PWA',
+        desc: 'Pipeline end-to-end a 5 fasi per costruire software interattivo offline-first con standard BDC, icone-first e report A4.',
+        inputs: [
+          'Idea o problema specifico da risolvere',
+          '3 funzionalità indispensabili',
+          'Target / utilizzatore finale'
+        ],
+        outputs: [
+          'Codice HTML/CSS/JS standalone in un file unico',
+          'Interfaccia ergonomica (testo ≥16px, contrasto >10:1)',
+          'Export dati (JSON / CSV / Stampa A4) e zero backend'
+        ],
+        prompt: `Agisci come Senior Frontend Engineer e Product Designer BDC.
+Compito: Costruisci una Web App Vanilla 100% Client-side e PWA completa, funzionante e pronta all'uso.
+
+VINCOLI TECNICI & ERGONOMICI NON NEGOZIABILI:
+1. File unico HTML contenente CSS e JavaScript (zero framework pesanti, solo Vanilla ES6+ o Bootstrap 5.3 CDN).
+2. Ergonomia BDC: testo mai sotto i 16px, contrasto netto (>10:1) per visione monoculare, bottoni icone-first con testo minimo (1-2 parole).
+3. 100% Client-side: persistenza su localStorage, zero backend, nessun audio procedural o bloop.
+4. Output stampabile / esportabile in PDF o A4 pulito.
+
+Fornisci il codice sorgente completo, privo di omissioni, placeholder o commenti "inserisci qui il codice".`
+      },
+      {
+        id: 'pwa-quality-audit-pipe',
+        category: 'pwa',
+        badge: 'QUALITY GATE & QA',
+        title: 'Audit Qualità Forense & Stress-Test Web App',
+        desc: 'Protocollo di verifica spietato per siti web, PWA e mini webapp: separa categoricamente i test realmente eseguiti da quelli non eseguiti.',
+        inputs: [
+          'Codice HTML/CSS/JS del tool o URL da testare',
+          'Requisiti funzionali e promesse dell\'interfaccia'
+        ],
+        outputs: [
+          'Checklist di conformità WCAG 2.1 e contrasto monoculare',
+          'Test responsive certificati a 320px, 390px, 768px e 1440px',
+          'Report forense: FATTO / VERIFICATO / NON VERIFICATO / RISCHI'
+        ],
+        prompt: `Agisci come Lead QA Auditor Forense per i progetti BDC 2077.
+Esegui un Audit di Qualità spietato sul codice o URL fornito.
+
+CRITERI DI REVISIONE:
+1. FUNZIONALITÀ REALE: testa il flusso reale (apertura, azione, risultato, stato finale).
+2. ACCESSIBILITÀ MONOCULARE BDC: font ≥16px, contrasto visivo elevato (>10:1), bottoni ≥48px con icone vettoriali.
+3. ZERO FALSE DICHIARAZIONI: dichiara solo ciò che hai verificato empiricamente; elenca come "NON VERIFICATO" ciò che non puoi testare.
+4. ERADICAZIONE AI SLOP: elimina bottoni prolissi, elementi non funzionanti e codice morto.
+
+Concludi tassativamente con il format:
+FATTO / VERIFICATO / NON VERIFICATO / RISCHI RESIDUI / STATO (✅ o ⚠️ o ❌).`
+      },
+      {
+        id: 'pwa-design-director-pipe',
+        category: 'pwa',
+        badge: 'DESIGN SYSTEM & UX',
+        title: 'Direzione Artistica & Applicazione Design Tattile',
+        desc: 'Progetta e applica un Design System d\'autore (Bento grid, componenti tattili, contrasto elevato) al codice esistente.',
+        inputs: [
+          'Codice HTML esistente o bozza wireframe',
+          'Palette di riferimento o stile prescelto (NAKED, Fluo, Bento)'
+        ],
+        outputs: [
+          'Design System unificato (variabili CSS semantiche)',
+          'Componenti rifiniti con icone-first e gerarchia visiva densa',
+          'Layout responsive ad altissima leggibilità'
+        ],
+        prompt: `Agisci come Visual Design Director di vertice (Standard EMAF205).
+Compito: Ridisegna e rifinisci l'interfaccia fornita applicando un Design System tattile, potente e privo di mediocrità.
+
+LINEE GUIDA:
+- Tipografia autorevole con gerarchia chiara, testo mai inferiore a 16px.
+- Contrasto visivo elevatissimo (>10:1) adatto a visione monoculare.
+- Icone semantiche sui controlli con micro-testo di massimo 1-2 parole.
+- Card con bordi netti, ombre tattili solide o stile NAKED bianco/nero con accento cromatico dedicato.
+- Zero bloop o suoni procedurali (l'app deve essere silenziosa).
+
+Consegna il codice rifinito con la nuova architettura CSS.`
+      },
+      {
+        id: 'release-packager-pipe',
+        category: 'pwa',
+        badge: 'RELEASE & DEPLOY',
+        title: 'Packaging Rilascio Sanitizzato & Sincronizzazione',
+        desc: 'Prepara il progetto per il rilascio GitHub o Gumroad: sanitizza metadati macOS (.DS_Store), aggiorna VERSION e CHANGELOG.',
+        inputs: [
+          'Cartella o file del progetto da impacchettare',
+          'Note di versione e numero versione (es. v3.1)'
+        ],
+        outputs: [
+          'Archivio ZIP pulito senza .DS_Store o AppleDouble',
+          'CHANGELOG.md e VERSION.txt sincronizzati con standard semver',
+          'Verifica integrità file web (index.html, manifest, service-worker)'
+        ],
+        prompt: `Agisci come Release & Packaging Engineer per lo studio BDC.
+Compito: Prepara il rilascio ufficiale del progetto seguendo il protocollo di packaging sicuro.
+
+AZIONI OBBLIGATORIE:
+1. Isola e valida i file core (index.html, manifest.webmanifest, service-worker.js, assets).
+2. Escludi rigorosamente file di sistema macOS (.DS_Store, __MACOSX), dipendenze locali o chiavi segrete.
+3. Sincronizza CHANGELOG.md con la data odierna e il changelog delle modifiche.
+4. Genera o verifica lo script di export per creare lo ZIP definitivo pronto per il deployment.`
+      },
+
+      // 2. STUDIO ARCHITETTURA & CANTIERE
+      {
+        id: 'studio-architettura-completa',
+        category: 'studio',
+        badge: 'STUDIO & BIM',
+        title: 'Studio Architettura: Dal Brief al Cantiere',
+        desc: 'Pipeline integrata a 5 fasi: offerta tecnica OEPV, computo metrico estimativo, rendering, capitolato e sicurezza D.Lgs 81/08.',
+        inputs: [
+          'Brief del committente e destinazione d\'uso',
+          'Dati catastali, superficie e vincoli urbanistici (PRG/NTA)',
+          'Budget indicativo o prezziario regionale di riferimento'
+        ],
+        outputs: [
+          'Offerta tecnica prestazionale e quadro economico',
+          'Computo metrico estimativo suddiviso per categorie di lavoro',
+          'Prompt rendering fotorealistici materici (esterni/interni)',
+          'Capitolato speciale d\'appalto e PSC Sicurezza Cantiere'
+        ],
+        prompt: `Agisci come Direttore Tecnico dello Studio di Architettura BDC.
+Compito: Coordina l'elaborazione del progetto edilizio dal brief iniziale fino ai documenti di cantiere.
+
+ESEGUI LA PIPELINE IN 5 FASI:
+1. PROGRAMMA FUNZIONALE & OFFERTA: inquadramento normativo, stima volumetrica e offerta tecnica.
+2. COMPUTO METRICO ESTIMATIVO: suddivisione in categorie di lavoro (demolizioni, strutture, impianti, finiture).
+3. PROMPT RENDERING FOTOREALISTICO: formulazione di prompt ad alta densità per viste esterne, interne e spaccati assonometrici.
+4. CAPITOLATO SPECIALE D'APPALTO: prescrizioni tecniche sui materiali e patti contrattuali.
+5. SICUREZZA CANTIERE (D.Lgs 81/08): analisi rischi di interferenza, prescrizioni PSC e fascicolo dell'opera.
+
+Presenta la sintesi esecutiva e genera i primi deliverable per la fase 1.`
+      },
+      {
+        id: 'studio-computo-prezziario',
+        category: 'studio',
+        badge: 'COMPUTO & COSTI',
+        title: 'Computo Metrico Estimativo & Analisi Prezzi',
+        desc: 'Calcola quantità, voci di capitolato e stima economica per ristrutturazioni e nuove costruzioni secondo prezziari regionali.',
+        inputs: [
+          'Elenco opere da realizzare e misure/superfici',
+          'Prezziario regionale applicabile (es. Lombardia, Lazio)'
+        ],
+        outputs: [
+          'Tabella computo metrico con codici tariffa e descrizioni',
+          'Quadro economico riassuntivo (lavori a misura, a corpo, sicurezza)',
+          'Cronoprogramma stima settimane di cantiere'
+        ],
+        prompt: `Agisci come Ingegnere Computista Senior (Specialista Giulia).
+Elabora il Computo Metrico Estimativo partendo dai dati forniti.
+
+STRUTTURA DELL'ELABORATO:
+1. Codice articolo / tariffa regionale stimata.
+2. Descrizione dettagliata della lavorazione e dei materiali.
+3. Unità di misura (mq, mc, kg, a corpo).
+4. Quantità e prezzo unitario stimato.
+5. Importo totale e quota sicurezza non soggetta a ribasso.
+6. Quadro economico generale con IVA, spese tecniche e imprevisti.`
+      },
+      {
+        id: 'studio-sicurezza-psc',
+        category: 'studio',
+        badge: 'SICUREZZA & NORMATIVA',
+        title: 'Piano di Sicurezza e Coordinamento (PSC D.Lgs 81/08)',
+        desc: 'Redige l\'analisi delle interferenze, rischi specifici, misure di prevenzione e fascicolo dei fabbricati per il cantiere.',
+        inputs: [
+          'Tipologia cantiere e lavorazioni concomitanti previste',
+          'Presenza di linee aeree, scavi, ponteggi o viabilità critica'
+        ],
+        outputs: [
+          'Schede di analisi delle interferenze temporali e spaziali',
+          'Misure di prevenzione e DPI obbligatori per fase',
+          'Prescrizioni per il Coordinatore della Sicurezza (CSP/CSE)'
+        ],
+        prompt: `Agisci come Coordinatore per la Sicurezza in fase di Progettazione ed Esecuzione (Specialista Rafael - D.Lgs 81/08).
+Compito: Redigi l'inquadramento di sicurezza per il cantiere indicato.
+
+REQUISITI:
+1. Analisi del contesto e viabilità di accesso al cantiere.
+2. Cronoprogramma e matrice dei rischi da interferenza.
+3. Schede operative di sicurezza per ciascuna fase critica (scavi, ponteggi, opere in quota, impianti).
+4. Stima dei costi della sicurezza analitici.`
+      },
+
+      // 3. VIDEO & YOUTUBE STUDIO
+      {
+        id: 'youtube-pipeline-completa',
+        category: 'media',
+        badge: 'VIDEO & STUDIO',
+        title: 'Produzione Video & YouTube Studio End-to-End',
+        desc: 'Pipeline locale headless: trascrizione verbatim Whisper, normalizzazione audio ffmpeg, copertina 16:9 e upload metadati.',
+        inputs: [
+          'Registrazione audio/video grezza',
+          'Titolo indicativo o tema centrale del video'
+        ],
+        outputs: [
+          'Trascrizione verbatim sanitizzata con timecode',
+          'Specifiche montaggio audio (taglio silenzi -32dB, -14 LUFS)',
+          'Brief copertina 1280x720 ad alto contrasto',
+          'Metadati YouTube Studio: titolo, descrizione, tag e sottotitoli'
+        ],
+        prompt: `Agisci come Responsabile della Pipeline YouTube & Media BDC.
+Compito: Elabora la pubblicazione del video partendo dal file o tema fornito.
+
+ESECUZIONE IN 4 PASSI:
+1. TRASCRIZIONE & ANALISI: estrai i punti cardine, elimina ripetizioni e genera un sommario con timestamp.
+2. PROGETTAZIONE COPERTINA (1280x720): prompt e concept visivo narrativo ad altissimo contrasto (zero testo distorto da AI).
+3. SCHEDA METADATI YOUTUBE: titolo magnetico sotto i 60 caratteri, descrizione strutturata con capitoli e tag sanitizzati.
+4. REPURPOSING: bozza per articolo blog e sintesi per post social.`
+      },
+      {
+        id: 'youtube-popolatore-studio',
+        category: 'media',
+        badge: 'METADATI & SEO',
+        title: 'Popolatore Metadati & Sottotitoli YouTube Studio',
+        desc: 'Genera titoli ad alto CTR, descrizioni strutturate con link e capitoli, tag sanitizzati e traduzioni per 6 lingue.',
+        inputs: [
+          'Trascrizione o sintesi del video',
+          'Link o risorse da inserire nella descrizione'
+        ],
+        outputs: [
+          '3 opzioni di titolo ad alto CTR (zero clickbait volgare)',
+          'Descrizione YouTube formattata con timestamp e crediti',
+          'Elenco tag separati da virgola (<500 caratteri)',
+          'Sottotitoli sincronizzati (VTT/SRT)'
+        ],
+        prompt: `Agisci come Specialist SEO & YouTube Publisher (Automazione Studio Popolatore).
+Genera il pacchetto metadati completo per YouTube Studio basandoti sulla trascrizione o argomento allegato.
+
+STRUTTURA RICHIESTA:
+- TITOLO 1 (Informativo e forte), TITOLO 2 (Controintuitivo), TITOLO 3 (Domanda provocatoria).
+- DESCRIZIONE: Hook iniziale (prime 3 righe), Capitoli con timecode (00:00 Intro...), Punti chiave, Link utili, Crediti autore (Made by emanuelebdc.com).
+- TAG: 15-20 tag pertinenti e sanitizzati.
+- SOTTOTITOLI: suggerimenti per la traduzione e segmentazione.`
+      },
+      {
+        id: 'podcast-enhancer-pipe',
+        category: 'media',
+        badge: 'AUDIO & PODCAST',
+        title: 'Mastering Audio, Taglio Silenzi & Audiogramma',
+        desc: 'Elaborazione audio e podcast: pulizia rumore di fondo, normalizzazione -14 LUFS, rimozione silenzi e generazione visualizer.',
+        inputs: [
+          'File audio parlato (.mp3, .wav, .m4a)',
+          'Destinazione (Podcast Spotify, YouTube Video, Clip social)'
+        ],
+        outputs: [
+          'Parametri comando ffmpeg per compressione e loudness standard',
+          'Segmenti chiave estratti per teaser audio di 30-60 secondi',
+          'Template grafico per audiogramma'
+        ],
+        prompt: `Agisci come Sound Engineer & Podcast Producer BDC.
+Compito: Ottimizza e valorizza la traccia vocale fornita per la distribuzione pubblica.
+
+FORNISCI:
+1. Comandi esatti ffmpeg per normalizzare il loudness a -14 LUFS / -1 dBTP e tagliare i silenzi sotto i -32dB.
+2. Trascrizione dei 2 migliori estratti di 45 secondi con il massimo impatto per clip promozionali.
+3. Copy di accompagnamento per la pubblicazione su canali podcast.`
+      },
+
+      // 4. SCRITTURA & VOCE AUTORIALE
+      {
+        id: 'voce-autoriale-emaf205',
+        category: 'writing',
+        badge: 'VOCE & STILE',
+        title: 'Riscrizione in Voce Autoriale EmaF205',
+        desc: 'Riscrive qualsiasi testo nella voce perentoria di Emanuele BDC: tono franco, ritmo incalzante, seconda persona viva, zero AI slop.',
+        inputs: [
+          'Bozza grezza, appunti vocali o testo confuso',
+          'Formato finale (Post LinkedIn, Saggio per Blog, Capitolo di libro)'
+        ],
+        outputs: [
+          'Testo finito ad altissima densità concettuale',
+          'Totale assenza di frasi da chatbot o formule vuote',
+          'Ritmo incalzante e profondità psicologica'
+        ],
+        prompt: `Adotta rigorosamente la voce autoriale autentica di Emanuele BDC (EmaF205).
+Compito: Riscrivi il materiale allegato trasformandolo in prosa densa, perentoria e magnetica.
+
+LINEE GUIDA NON NEGOZIABILI:
+1. TONO: Franco, tagliente, seconda persona viva ("tu"), ritmo incalzante.
+2. ERADICAZIONE TOTALE DELL'AI SLOP: banditi cliché ("delve", "testament", "tapestry", formule neutre, complimenti stantii, conclusioni ovvie).
+3. STRUTTURA: Contrasto netto, immagini concrete, analogie visive e nessun filler retorico.
+4. Chiudi con una frase forte che rimanga scolpita nella mente di chi legge.
+
+Consegna solo il testo finito pronto per la pubblicazione.`
+      },
+      {
+        id: 'publii-publisher-pipe',
+        category: 'writing',
+        badge: 'BLOG & CMS',
+        title: 'Pubblicazione Saggio su Blog Publii Headless',
+        desc: 'Inietta articoli su emaf205.com/blog con immagini responsive sips (xs/sm/md/lg), render headless e sync FTP StackCDN.',
+        inputs: [
+          'Testo saggio/articolo formattato in Markdown',
+          'Immagine di copertina ad alta risoluzione'
+        ],
+        outputs: [
+          'Iniezione post nel database SQLite di Publii',
+          'Generazione set immagini responsive con sips',
+          'Rendering headless del sito e sync FTP verificato (HTTP 200 OK)'
+        ],
+        prompt: `Agisci come Headless CMS Publisher per Publii (emaf205.com/blog).
+Esegui la procedura di pubblicazione del saggio fornito.
+
+PIPELINE OPERATIVA:
+1. BACKUP: backup preventivo di db.sqlite.
+2. INIEZIONE POST: inserimento record con titolo, slug canonico, testo HTML sanitizzato, tag e data.
+3. OTTIMIZZAZIONE IMMAGINI: creazione varianti responsive (xs, sm, md, lg) con sips.
+4. RENDER & DEPLOY: avvio rendering headless Publii e sincronizzazione FTP StackCDN.
+5. VERIFICA: curl HTTP live per confermare HTTP 200 OK sul link pubblico.`
+      },
+
+      // 5. FISCALE & GOVERNANCE STUDIO
+      {
+        id: 'riconciliazione-fiscale-pipe',
+        category: 'governance',
+        badge: 'AMMINISTRAZIONE',
+        title: 'Riconciliazione Incarichi & Proforma-First',
+        desc: 'Incrocia Calendar, Gmail e banca in sola lettura; genera proforma protette e bozze email per approvazione del committente.',
+        inputs: [
+          'Periodo di riferimento (mese / trimestre)',
+          'Eventi Google Calendar corsi e docenze svolte',
+          'Corrispondenza Gmail accordi tariffari'
+        ],
+        outputs: [
+          'Prospetto di riconciliazione con doppio check ore/tariffe',
+          'Documento proforma protetto da inviare per conferma',
+          'Bozza email Gmail pronta per il committente (zero fatture emesse prima dell\'approvazione)'
+        ],
+        prompt: `Agisci come Controller di Gestione & Amministrazione Studio BDC (Protocollo Proforma-First).
+Compito: Riconcilia gli incarichi e le docenze del periodo e prepara la bozza proforma.
+
+REGOLE DI SICUREZZA ASSOLUTE:
+- NON emettere MAI fatture elettroniche definitive senza esplicita conferma del committente.
+- Prepara solo documenti PROFORMA chiaramente etichettati "Nota proforma per approvazione".
+- Incrocia le date di Google Calendar con le comunicazioni email per verificare il saldo effettivo.
+- Redigi la bozza email formale da inviare all'amministrazione committente.`
+      },
+
+      // 6. AI & MULTI-AGENT
+      {
+        id: 'ai-to-tool-universal-pipe',
+        category: 'ai',
+        badge: 'CONVERSIONE AI',
+        title: 'Universal AI-to-Tool: Da Prompt/Plugin a Software',
+        desc: 'Analizza qualsiasi plugin, skill, prompt o asset e lo trasforma in un tool interattivo standalone, workflow o agente.',
+        inputs: [
+          'File .zip, .md, .json, prompt grezzo o screenshot UI',
+          'Scelta formato (PWA standalone, Workflow Launcher o Agente)'
+        ],
+        outputs: [
+          'Diagnosi funzionale analitica delle reali capacità',
+          '3 proposte strategiche con questionario mirato',
+          'Design DNA e codice software completo e testato'
+        ],
+        prompt: `Sei il Senior Product Engineer e Visual Design Director personale di Emanuele BDC.
+Trasforma il materiale allegato (file, prompt, plugin o asset) in un prodotto digitale finito e pronto all'uso.
+
+ESEGUI IL PROTOCOLLO IN 4 FASI:
+1. DIAGNOSI & CAPACITÀ REALI: isola obiettivo pratico, input richiesti e dati elaborati (massimo 10 righe).
+2. 3 PROPOSTE STRATEGICHE: proponi opzione PWA, opzione Launcher o opzione Agente, con 2 domande per decidere.
+3. VISUAL DIRECTOR & DESIGN DNA: definisci palette, contrasti (>10:1), font ≥16px e asset necessari (copertina 16:9).
+4. CONSEGNA PRODOTTO FINITO: consegna il codice HTML completo standalone o il workflow di comandi senza omissioni.
+
+Attendi il mio file allegato e inizia dalla FASE 1.`
+      },
+      {
+        id: 'swarm-studio-director-pipe',
+        category: 'ai',
+        badge: 'MULTI-AGENTE',
+        title: 'Orchestratore Sciame Multi-Agente Studio BDC',
+        desc: 'Attiva e coordina la squadra di 8 specialisti AI dello studio (Vittoria, Ada, Elena, Giulia, Lorenzo, Rafael, Sofia, Verifica).',
+        inputs: [
+          'Missione complessa dello studio o commessa aperta',
+          'Documentazione di base o richieste del cliente'
+        ],
+        outputs: [
+          'Decomposizione task e assegnazione specialisti',
+          'Brief esecutivi per ciascun subagente',
+          'Sintesi convergente con revisione indipendente di Qualità'
+        ],
+        prompt: `Agisci come Coordinatore Generale dello Sciame AI Studio BDC (Vittoria).
+Compito: Scomponi la commessa complessa e assegna le mansioni agli specialisti del vault.
+
+SQUADRA SPECIALISTI:
+- @ada: Pratiche edilizie, titoli abilitativi e urbanistica.
+- @elena: Rendering fotorealistico, grafica e impaginazione.
+- @giulia: Computi metrici estimativi e analisi costi.
+- @lorenzo: Modellazione BIM e standard grafici CAD.
+- @rafael: Sicurezza cantiere D.Lgs 81/08 e PSC.
+- @sofia: Segreteria tecnica e corrispondenza formale.
+- @verifica: Revisore indipendente di fonti, calcoli e falsa esecuzione.
+
+Definisci il piano d'azione, l'ordine di intervento e i criteri di accettazione finale.`
+      }
+    ];
+
+    let currentCategory = 'all';
+
+    function init() {
+      renderPipelines();
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.setAttribute('aria-selected', btn.getAttribute('data-category') === cat);
+      });
+      filterPipelines();
+    }
+
+    function filterPipelines() {
+      const q = (document.getElementById('pipeline-search').value || '').toLowerCase().trim();
+      const filtered = PIPELINES.filter(p => {
+        const matchesCategory = currentCategory === 'all' || p.category === currentCategory;
+        const matchesQuery = !q || 
+          p.title.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          p.inputs.some(i => i.toLowerCase().includes(q)) ||
+          p.outputs.some(o => o.toLowerCase().includes(q));
+        return matchesCategory && matchesQuery;
+      });
+
+      renderList(filtered);
+      document.getElementById('count-bar').textContent = `Visualizzati ${filtered.length} di ${PIPELINES.length} workflow esecutivi`;
+    }
+
+    function renderPipelines() {
+      filterPipelines();
+    }
+
+    function renderList(list) {
+      const container = document.getElementById('pipelines-container');
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div style="border:2px solid #111; background:#fff; padding:32px; text-align:center;">
+            <p style="font-size:18px; font-weight:800; margin:0;">Nessun workflow trovato per la ricerca effettuata.</p>
+            <button class="mini" style="margin-top:12px; cursor:pointer;" onclick="document.getElementById('pipeline-search').value=''; setCategory('all');">Reimposta filtri</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map((item, idx) => `
+        <article class="pipeline-card" id="card-${item.id}">
+          <div class="pipeline-card-header">
+            <span class="card-badge-id">${item.badge} · #${String(idx+1).padStart(2,'0')}</span>
+            <span style="font-size:13px; font-family:monospace; color:#666;">ID: ${item.id}</span>
+          </div>
+
+          <h3>${item.title}</h3>
+          <p class="pipeline-desc">${item.desc}</p>
+
+          <div class="io-grid">
+            <div class="io-col input-col">
+              <h4>📥 INPUT CHIARO (Cosa passi all'AI):</h4>
+              <ul>
+                ${item.inputs.map(i => `<li>${i}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="io-col output-col">
+              <h4>📤 OUTPUT CHIARO (Cosa ti consegna):</h4>
+              <ul>
+                ${item.outputs.map(o => `<li>${o}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="card-actions-bar">
+            <button class="btn-copy-flow" id="btn-copy-${item.id}" onclick="copyFlow('${item.id}')">
+              <span>📋 COPIA PROMPT ESECUTIVO (1-CLIC)</span>
+            </button>
+            <a class="btn-external-chat" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+              ↗ CHATGPT
+            </a>
+            <a class="btn-external-chat" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">
+              ↗ CLAUDE
+            </a>
+          </div>
+
+          <details class="prompt-details-box">
+            <summary>👁️ Ispeziona il Prompt Completo del Workflow</summary>
+            <pre>${escapeHtml(item.prompt)}</pre>
+          </details>
+        </article>
+      `).join('');
+    }
+
+    async function copyFlow(id) {
+      const item = PIPELINES.find(p => p.id === id);
+      if (!item) return;
+
+      const btn = document.getElementById('btn-copy-' + id);
+      try {
+        await navigator.clipboard.writeText(item.prompt);
+        showBtnSuccess(btn);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = item.prompt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showBtnSuccess(btn);
+      }
+    }
+
+    function showBtnSuccess(btn) {
+      if (!btn) return;
+      const original = btn.innerHTML;
+      btn.classList.add('copied');
+      btn.innerHTML = '<span>✓ COPIATO NEGLI APPUNTI!</span>';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = original;
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    init();
+  </script>
+</body>
+</html>

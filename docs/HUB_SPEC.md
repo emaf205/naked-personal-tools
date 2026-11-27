@@ -8,6 +8,7 @@ Purpose: personal creative/operational workbench that converts ideas and existin
 | Idea Prototype Builder 3.1 | `site/tools/idea-prototype-builder/index.html` | Guided general software prototype kit | Existing streamlined implementation |
 | Flow Launcher 3.1 | `site/tools/flow-launcher/index.html` | 1-Click prompt launcher and workflow converter for ChatGPT | Implemented in portal |
 | AI-to-Tool Engine 1.0 | `site/tools/ai-to-tool/index.html` | Auto-activating master agent instruction protocol to transform plugins, skills, prompts and files into portable tools or workflows | Implemented in portal |
+| Pipeline Hub 1.0 | `site/tools/pipeline-hub/index.html` | Full catalog of studio skills and pipelines with clear inputs, outputs and 1-click prompts | Implemented in portal |
 
 Landing/Asset Builder is a future tool idea. The AI-to-Tool conversion engine is now live both as an operational workbench tool and workspace skill.
 

@@ -10,6 +10,7 @@ A personal, local-first workbench for Emanuele BDC. One installable PWA, indepen
 | [Idea Prototype Builder](site/tools/idea-prototype-builder/index.html) | 3.1 | General-purpose guided software prototype brief and build kit |
 | [Flow Launcher](site/tools/flow-launcher/index.html) | 3.1 | 1-Click prompt launcher and workflow converter for ChatGPT |
 | [AI-to-Tool Engine](site/tools/ai-to-tool/index.html) | 3.1 | Auto-activating agent protocol to transform files, skills & prompts into tools |
+| [Pipeline Hub](site/tools/pipeline-hub/index.html) | 1.0 | Full catalog of studio skills and pipelines with clear inputs, outputs and 1-click prompts |
 
 Idea Prototype Builder is a new streamlined implementation inspired by the original `emaf205/app-prototype-builder` V2 schema; it is not a byte-for-byte migration of the 45-field engine. The original repository remains unchanged. PWA Builder's independent release is preserved under `releases/pwa-builder/`.
 
