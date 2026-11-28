@@ -7,6 +7,9 @@ Purpose: personal creative/operational workbench that converts ideas and existin
 | PWA Builder 3.1 | `site/tools/pwa-builder/index.html` | Guided PWA agentic kit compiler | Active in portal |
 | Idea Prototype Builder 3.1 | `site/tools/idea-prototype-builder/index.html` | Guided general software prototype kit | Active in portal |
 | Instant UX 1.0 | `site/tools/instant-ux/index.html` | Visual reference & mockup to sampled color palette, design DNA & 1-click Master Prompt | Active in portal |
+| Prompt to App Studio 2.0 | `site/tools/prompt-to-app/index.html` | Raw prompt to full agentic build-kit & ZIP compiler | Active in portal |
+| Wireframe & Asset Studio 1.0 | `site/tools/wireframe-studio/index.html` | 10 curated responsive layout wireframes & deterministic asset generator (zero AI) | Active in portal |
+| AI Command Deck 1.0 | `site/tools/command-deck/index.html` | Split-screen AI companion, visual output previews & self-activating skill capsules | Active in portal |
 
 Flow Launcher, AI-to-Tool Engine, and Pipeline Hub have been preserved and archived under `releases/`.
 

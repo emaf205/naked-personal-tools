@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>NAKED. — Prompt to App Studio / 04</title>
+  <link rel="stylesheet" href="../../naked.css">
+  <style>
+    :root {
+      --p2a: #c084fc;
+      --p2a-light: #f5eeff;
+      --ink: #111111;
+      --paper: #ffffff;
+      --focus: #1854df;
+    }
+    body.p2a-tool {
+      background: #ffffff;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.p2a-tool header {
+      position: sticky;
+      top: 0;
+      background: var(--p2a-light);
+      border-bottom: 2px solid var(--ink);
+      z-index: 10;
+    }
+    .top {
+      max-width: 900px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 27px;
+      font-weight: 950;
+      letter-spacing: -0.08em;
+      text-decoration: none;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .brand small {
+      display: block;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      margin-top: 5px;
+    }
+    .mini {
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 850;
+      font-size: 16px;
+      padding: 10px 14px;
+      min-height: 48px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .progress {
+      height: 6px;
+      background: #e9e5f0;
+    }
+    .progress span {
+      height: 100%;
+      background: var(--p2a);
+      display: block;
+      transition: width 0.2s ease;
+    }
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 32px 20px 130px;
+      flex: 1;
+      width: 100%;
+    }
+    .eyebrow {
+      font-size: 16px;
+      letter-spacing: 0.12em;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    #screen > .eyebrow {
+      display: inline-block;
+      background: var(--p2a);
+      padding: 6px 12px;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+    h1 {
+      font-size: clamp(38px, 8vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.065em;
+      margin: 12px 0 20px;
+      font-weight: 950;
+    }
+    h2 {
+      font-size: 24px;
+      letter-spacing: -0.035em;
+      margin: 26px 0 12px;
+      font-weight: 900;
+    }
+    .lede {
+      font-size: 20px;
+      color: #333333;
+      max-width: 680px;
+      line-height: 1.45;
+      margin: 0 0 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .option {
+      min-height: 110px;
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      position: relative;
+      cursor: pointer;
+    }
+    .option[aria-pressed="true"] {
+      background: var(--p2a);
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+    .option[aria-pressed="true"]::after {
+      content: '✓';
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 20px;
+      font-weight: 950;
+    }
+    .option .sym {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      background: #ffffff;
+      border: 1px solid var(--ink);
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .option small {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      color: #444444;
+      line-height: 1.35;
+    }
+    .option-layout {
+      min-height: 156px;
+    }
+    .option-layout svg {
+      width: 100%;
+      height: 52px;
+      background: #f9f9f9;
+      border: 1px solid var(--ink);
+      padding: 3px;
+    }
+    .big {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      border: 2px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      min-height: 64px;
+      padding: 16px;
+      font-size: 20px;
+      font-weight: 900;
+      text-decoration: none;
+      letter-spacing: -0.03em;
+      cursor: pointer;
+    }
+    .big.secondary {
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .big.btn-accent {
+      background: var(--p2a);
+      color: var(--ink);
+    }
+    .big.btn-accent:hover {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .row > * {
+      flex: 1;
+    }
+    .stack {
+      display: grid;
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 18px;
+      font-weight: 900;
+      margin: 20px 0 8px;
+    }
+    input:not([type="file"]), textarea, select {
+      width: 100%;
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      padding: 14px 16px;
+      color: var(--ink);
+      background: #ffffff;
+      min-height: 54px;
+      font-size: 18px;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 180px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+    details {
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      margin-top: 20px;
+      padding: 16px;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 900;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 12px 20px max(12px, env(safe-area-inset-bottom));
+      background: #ffffff;
+      border-top: 2px solid var(--ink);
+      z-index: 10;
+    }
+    .bottom .row {
+      max-width: 900px;
+      margin: auto;
+    }
+    .bottom .back {
+      flex: 0 0 76px;
+      text-align: center;
+    }
+    .status {
+      min-height: 28px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #b00020;
+      margin-top: 14px;
+    }
+    pre {
+      white-space: pre-wrap;
+      word-break: break-all;
+      background: #111111;
+      color: #4ade80;
+      padding: 16px;
+      font-size: 16px;
+      border: 2px solid var(--ink);
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    footer {
+      margin-top: 48px;
+      border-top: 1px solid #cccccc;
+      padding-top: 16px;
+      font-size: 16px;
+      color: #666666;
+      line-height: 1.4;
+    }
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      font-size: 16px;
+      font-weight: 850;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--p2a);
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .ref-card {
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+    .ref-card img {
+      width: 100%;
+      height: 90px;
+      object-fit: cover;
+      border: 1px solid var(--ink);
+    }
+    .ref-card span {
+      font-size: 16px;
+      font-weight: 800;
+      word-break: break-all;
+      text-align: center;
+    }
+    .ref-card button {
+      border: 1px solid #b00020;
+      background: transparent;
+      color: #b00020;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 4px 8px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .char-tag {
+      font-size: 16px;
+      font-weight: 800;
+      color: #555555;
+      margin-top: 6px;
+      display: block;
+    }
+    .bundle-box {
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .bundle-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #eeeeee;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .bundle-item:last-child {
+      border-bottom: none;
+    }
+    .bundle-item span:last-child {
+      color: #666666;
+    }
+  </style>
+</head>
+<body class="p2a-tool">
+  <header>
+    <div class="top">
+      <a class="brand" href="../../index.html">NAKED.<small>PROMPT TO APP / 04</small></a>
+      <a class="mini" href="../../index.html">← TOOLS</a>
+      <span id="count" class="eyebrow">1 / 6</span>
+    </div>
+    <div class="progress"><span id="bar"></span></div>
+  </header>
+
+  <main>
+    <div id="screen"></div>
+    <p id="status" class="status" role="status"></p>
+    <footer>Made with love in Milan by emanuelebdc.com.</footer>
+  </main>
+
+  <nav class="bottom" id="nav">
+    <div class="row">
+      <button id="back" class="big secondary back" aria-label="Previous step">←</button>
+      <button id="next" class="big btn-accent">NEXT →</button>
+    </div>
+  </nav>
+
+  <script>
+    const enc = new TextEncoder();
+    const table = Uint32Array.from({length: 256}, (_, i) => {
+      for (let k = 0; k < 8; k++) i = i & 1 ? 0xedb88320 ^ (i >>> 1) : i >>> 1;
+      return i >>> 0;
+    });
+    function crc(b) {
+      let c = 0xffffffff;
+      for (let x of b) c = table[(c ^ x) & 255] ^ (c >>> 8);
+      return (c ^ 0xffffffff) >>> 0;
+    }
+    function zip(files) {
+      let parts = [], central = [], offset = 0, cs = 0;
+      for (let [name, v] of Object.entries(files)) {
+        let n = enc.encode(name);
+        let b = typeof v === 'string' ? enc.encode(v) : (v instanceof Uint8Array ? v : new Uint8Array(v));
+        let c = crc(b);
+        let l = new Uint8Array(30 + n.length), d = new DataView(l.buffer);
+        d.setUint32(0, 0x04034b50, true); d.setUint16(4, 20, true); d.setUint16(6, 0x800, true);
+        d.setUint32(14, c, true); d.setUint32(18, b.length, true); d.setUint32(22, b.length, true);
+        d.setUint16(26, n.length, true); l.set(n, 30);
+        let h = new Uint8Array(46 + n.length), e = new DataView(h.buffer);
+        e.setUint32(0, 0x02014b50, true); e.setUint16(4, 20, true); e.setUint16(6, 20, true);
+        e.setUint16(8, 0x800, true); e.setUint32(16, c, true); e.setUint32(20, b.length, true);
+        e.setUint32(24, b.length, true); e.setUint16(28, n.length, true); e.setUint32(42, offset, true);
+        h.set(n, 46);
+        parts.push(l, b); central.push(h); offset += l.length + b.length; cs += h.length;
+      }
+      let end = new Uint8Array(22), d = new DataView(end.buffer);
+      d.setUint32(0, 0x06054b50, true); d.setUint16(8, central.length, true);
+      d.setUint16(10, central.length, true); d.setUint32(12, cs, true); d.setUint32(16, offset, true);
+      return new Blob([...parts, ...central, end], {type: 'application/zip'});
+    }
+
+    const $ = s => document.querySelector(s);
+    const credit = 'Made with love in Milan by emanuelebdc.com.';
+    const key = 'naked-prompt-to-app-v2';
+
+    const categories = [
+      ['Utility', '±', 'Small practical tools, converters, calculators', ['Input validation', 'Format conversion', 'Local export', 'History']],
+      ['Productivity', '☑', 'Tasks, notes, workflows, offline workspaces', ['Create & edit items', 'Local persistence', 'Search & filter', 'Checklist']],
+      ['Data / Table', '▤', 'Tables, dashboards, CSV/JSON processing, metrics', ['Import CSV/JSON', 'Column sorting', 'Data charts', 'Export summary']],
+      ['Media Studio', '◉', 'Audio, images, video utilities, creative canvas', ['File upload', 'Visual preview', 'Format rendering', 'Download asset']],
+      ['Document Engine', '▧', 'PDF, markdown, document generators, printable A4', ['Document preview', 'Print styling (A4)', 'Export PDF/MD', 'Templates']],
+      ['Web Application', '◫', 'Interactive apps, dashboards, client-side tools', ['App layout shell', 'Dynamic state', 'Responsive mobile', 'Settings']],
+      ['AI / Agentic Workflow', '⌘', 'Prompt engines, LLM launchers, multi-agent tools', ['Prompt builder', 'Handoff command', 'JSON contract', 'Test checklist']]
+    ];
+
+    const formats = [
+      ['Standalone HTML', '▱', 'Single portable file, opens locally, zero build'],
+      ['Installable PWA', '▣', 'Offline app shell, manifest and installable icon'],
+      ['Modular Web App', '◫', 'Clean client-side HTML, CSS, JS modular architecture'],
+      ['Framework Build', '{ }', 'Vite / React / Node when strictly required']
+    ];
+
+    const networks = [
+      ['100% Offline', '⊘', 'Runs entirely on device with zero external calls'],
+      ['Hybrid', '◉', 'Local-first core with optional web connections'],
+      ['Online allowed', '↗', 'Permits external APIs and cloud connections']
+    ];
+
+    const platforms = [
+      ['Desktop + Mobile', '▦', 'Universal responsive interface (320px to 1440px)'],
+      ['Mobile-first', '▯', 'Single-thumb smartphone navigation and cards'],
+      ['Desktop-first', '▭', 'Rich multi-column keyboard-driven workspace']
+    ];
+
+    const layouts = [
+      ['Landing page', '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="2"/><path d="M4 12H76" stroke="#111" stroke-width="1.5"/><rect x="10" y="16" width="36" height="12" fill="#c084fc"/><rect x="10" y="32" width="16" height="6" fill="#111"/><rect x="50" y="16" width="20" height="22" fill="#eee" stroke="#111"/>', 'Hero banner, features, primary CTA'],
+      ['Studio / Canvas', '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="2"/><path d="M4 12H76M22 12V44" stroke="#111" stroke-width="1.5"/><rect x="8" y="16" width="10" height="6" fill="#c084fc"/><rect x="8" y="26" width="10" height="6" fill="#eee"/><rect x="26" y="16" width="46" height="24" fill="#fff" stroke="#111"/>', 'Top toolbar, tool palette, main canvas'],
+      ['Dashboard', '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="2"/><path d="M4 12H76" stroke="#111" stroke-width="1.5"/><rect x="8" y="16" width="18" height="10" fill="#c084fc"/><rect x="30" y="16" width="18" height="10" fill="#eee" stroke="#111"/><rect x="52" y="16" width="18" height="10" fill="#eee" stroke="#111"/><rect x="8" y="30" width="62" height="10" fill="#fff" stroke="#111"/>', 'Top metric cards, charts & data grid'],
+      ['Step wizard', '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="2"/><path d="M4 12H76M4 36H76" stroke="#111" stroke-width="1.5"/><circle cx="20" cy="8" r="2" fill="#c084fc"/><circle cx="40" cy="8" r="2" fill="#111"/><circle cx="60" cy="8" r="2" fill="#111"/><rect x="14" y="16" width="52" height="16" fill="#fff" stroke="#111"/>', 'Sequential full-screen flow with progress'],
+      ['Split view', '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="2"/><path d="M40 4V44" stroke="#111" stroke-width="2"/><rect x="8" y="8" width="28" height="7" fill="#c084fc"/><rect x="8" y="19" width="28" height="7" fill="#eee"/><rect x="8" y="30" width="28" height="7" fill="#eee"/><rect x="44" y="8" width="28" height="29" fill="#fff" stroke="#111"/>', 'Master list on left, detailed editor on right'],
+      ['Workspace', '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="2"/><path d="M22 4V44M22 14H76" stroke="#111" stroke-width="1.5"/><rect x="8" y="8" width="10" height="28" fill="#eee"/><rect x="28" y="20" width="42" height="18" fill="#c084fc"/>', 'Collapsible navigation sidebar and header'],
+      ['Gallery', '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="2"/><rect x="8" y="8" width="18" height="14" fill="#c084fc"/><rect x="30" y="8" width="18" height="14" fill="#eee" stroke="#111"/><rect x="52" y="8" width="18" height="14" fill="#eee" stroke="#111"/><rect x="8" y="26" width="18" height="14" fill="#eee" stroke="#111"/><rect x="30" y="26" width="18" height="14" fill="#c084fc"/><rect x="52" y="26" width="18" height="14" fill="#eee" stroke="#111"/>', 'Responsive image and card visual collection'],
+      ['Fullscreen', '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="2"/><rect x="8" y="8" width="64" height="32" fill="#f5eeff" stroke="#c084fc" stroke-width="1.5"/><circle cx="66" cy="14" r="3" fill="#111"/>', 'Immersive focused layout, distraction-free']
+    ];
+
+    const efforts = [
+      ['Fast MVP', '⚡', 'Core flow only, minimal viable scope, fast to run'],
+      ['Complete V1.0', '★', 'Finished UI, all features, robust error handling'],
+      ['Advanced', '◈', 'Full production architecture, edge cases & deep tests']
+    ];
+
+    const autonomies = [
+      ['Autonomous build', '◉', 'AI resolves routine technical decisions in one turn'],
+      ['Confirm key decisions', '◎', 'AI presents options and waits for approval on tradeoffs']
+    ];
+
+    const testGates = [
+      'Primary user workflow',
+      'Mobile responsive view (320px, 390px, 768px)',
+      'Local persistence (localStorage / IndexedDB)',
+      'Error handling and empty input validation',
+      'Accessibility, contrast (>10:1) and touch targets',
+      'Offline functionality & asset precaching'
+    ];
+
+    const baseState = () => ({
+      prompt: '',
+      name: '',
+      audience: '',
+      category: 'Utility',
+      features: [...categories[0][3]],
+      input: '',
+      processing: '',
+      output: '',
+      format: 'Standalone HTML',
+      network: '100% Offline',
+      platform: 'Desktop + Mobile',
+      layout: 'Landing page',
+      accent: '#c084fc',
+      aesthetic: 'NAKED Minimal (high contrast)',
+      effort: 'Complete V1.0',
+      autonomy: 'Autonomous build',
+      tests: [...testGates],
+      extra: '',
+      storage: 'Local only (localStorage)',
+      auth: 'No accounts ($0)'
+    });
+
+    let state = baseState();
+    let step = 0;
+    let files = [];
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if (saved && typeof saved.prompt === 'string') state = {...baseState(), ...saved};
+    } catch {}
+
+    function save() {
+      try { localStorage.setItem(key, JSON.stringify(state)); } catch {}
+    }
+
+    function el(tag, txt, cls) {
+      let n = document.createElement(tag);
+      if (txt !== undefined) n.textContent = txt;
+      if (cls) n.className = cls;
+      return n;
+    }
+
+    function field(root, k, label, placeholder = '', area = false) {
+      let l = el('label', label);
+      l.htmlFor = k;
+      let n = el(area ? 'textarea' : 'input');
+      n.id = k;
+      n.value = state[k] || '';
+      n.placeholder = placeholder;
+      n.addEventListener('input', () => {
+        state[k] = n.value;
+        save();
+        if (k === 'prompt') {
+          const tag = $('#prompt-char');
+          if (tag) tag.textContent = n.value.length + ' CHARACTERS';
+        }
+      });
+      root.append(l, n);
+      return n;
+    }
+
+    function btn(text, fn, cls = 'big secondary') {
+      let b = el('button', text, cls);
+      b.type = 'button';
+      b.onclick = fn;
+      return b;
+    }
+
+    function options(root, k, list, multi = false) {
+      let g = el('div', undefined, 'grid');
+      list.forEach(([v, iconOrSvg, desc]) => {
+        let isLayout = iconOrSvg.startsWith('<rect') || iconOrSvg.startsWith('<svg');
+        let b = el('button', undefined, 'option' + (isLayout ? ' option-layout' : ''));
+        b.type = 'button';
+        b.dataset.value = v;
+
+        const isSelected = multi ? state[k].includes(v) : state[k] === v;
+        b.setAttribute('aria-pressed', String(isSelected));
+
+        b.onclick = () => {
+          if (multi) {
+            state[k] = state[k].includes(v) ? state[k].filter(x => x !== v) : [...state[k], v];
+            b.setAttribute('aria-pressed', String(state[k].includes(v)));
+          } else {
+            state[k] = v;
+            if (k === 'category') {
+              const cat = categories.find(t => t[0] === v);
+              if (cat) state.features = [...cat[3]];
+            }
+            g.querySelectorAll('.option').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.value === v)));
+          }
+          save();
+        };
+
+        if (isLayout) {
+          let s = el('div', undefined, 'layout-svg-wrap');
+          s.innerHTML = `<svg viewBox="0 0 80 48" fill="none">${iconOrSvg}</svg>`;
+          b.append(s);
+        } else {
+          let sy = el('span', iconOrSvg || '＋', 'sym');
+          sy.setAttribute('aria-hidden', 'true');
+          b.append(sy);
+        }
+
+        b.append(el('span', v));
+        if (desc) b.append(el('small', desc));
+        g.append(b);
+      });
+      root.append(g);
+    }
+
+    function status(t) {
+      $('#status').textContent = t;
+    }
+
+    function details(root, title) {
+      let d = el('details');
+      d.append(el('summary', title));
+      root.append(d);
+      return d;
+    }
+
+    function dl(blob, name) {
+      const a = el('a'), u = URL.createObjectURL(blob);
+      a.href = u;
+      a.download = name;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 30000);
+    }
+
+    function slug(s) {
+      return (s || 'prompt-project').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'prompt-project';
+    }
+
+    async function copy(t) {
+      try {
+        await navigator.clipboard.writeText(t);
+        status('Prompt copied to clipboard.');
+      } catch {
+        let n = el('textarea');
+        n.value = t;
+        $('#screen').append(n);
+        n.select();
+        try {
+          status(document.execCommand('copy') ? 'Prompt copied.' : 'Select and copy manually.');
+        } catch {
+          status('Select and copy manually.');
+        }
+        n.remove();
+      }
+    }
+
+    function buildSpec(c) {
+      return `# PROJECT SPECIFICATION — ${c.name}
+
+## 1. Core Vision & Prompt
+\`\`\`
+${c.prompt.trim()}
+\`\`\`
+
+## 2. Classification & Scope
+- **Category:** ${c.category}
+- **Format:** ${c.format}
+- **Network Mode:** ${c.network}
+- **Platform:** ${c.platform}
+- **Target Audience:** ${c.audience || 'General user'}
+
+## 3. Workflow & Data Contract
+- **Input:** ${c.input || 'User parameters, files or text entries'}
+- **Processing:** ${c.processing || 'Client-side transformation, validation and formatting'}
+- **Output:** ${c.output || 'Interactive results, file downloads and visual previews'}
+
+## 4. Key Functional Features
+${c.features.map(f => `- ${f}`).join('\n')}
+
+## 5. Architectural Rules
+- **Storage:** ${c.storage}
+- **Accounts:** ${c.auth}
+- **Dependencies:** Zero external dependencies or CDN libraries unless strictly necessary.
+- **Privacy:** Local-first by default; no tracking or telemetry.
+`;
+    }
+
+    function buildDesign(c) {
+      return `# DESIGN SYSTEM & LAYOUT SPECIFICATION
+
+## 1. Layout Archetype: ${c.layout}
+- The interface must follow the **${c.layout}** structural wireframe pattern.
+- High-contrast visual foundation: #ffffff background, #111111 ink.
+- Primary Accent: \`${c.accent}\`.
+- Spacing: generous 16-24px gutters, crisp 2px solid square borders.
+
+## 2. Typography & Ergonomics (emaf205 Accessibility)
+- **Zero Microscopic Text:** Body copy must be ≥16px (prefer 18-20px). Labels must never fall below 16px.
+- **Huge Touch Targets:** Action buttons and controls must be ≥48px (prefer 60-70px).
+- **Concise Actions:** Button labels must be ultra-short (1-2 words).
+- **High Contrast:** All text must exceed 10:1 or 7:1 contrast ratio against its background.
+
+## 3. Reference Artwork
+${files.length ? files.map(f => `- references/${f.name}`).join('\n') : '- No external reference images attached.'}
+`;
+    }
+
+    function buildTests(c) {
+      return `# ACCEPTANCE TEST GATES
+
+Before declaring the implementation complete, verify and truthfully document:
+${c.tests.map(t => `- [ ] **${t}**: Must execute and pass with actual test evidence.`).join('\n')}
+- [ ] **Empty States**: Verify behavior with blank inputs and error recovery.
+- [ ] **Responsive Test**: Inspect at 320px, 390px, 768px, and 1440px widths.
+`;
+    }
+
+    function buildMaster(c) {
+      return `# START — ${c.name}
+
+> EXECUTION CONTRACT: You are a senior product engineer and design director. Read all specifications in this PROJECT_BUNDLE.
+> Build a fully functional, usable V1.0 application now. Do not stop after planning.
+> ${credit}
+
+## 1. Verbatim Original Prompt
+\`\`\`
+${c.prompt.trim()}
+\`\`\`
+
+## 2. Technical & Architecture Blueprint
+- **Format:** ${c.format}
+- **Network Mode:** ${c.network}
+- **Layout Archetype:** ${c.layout}
+- **Production Depth:** ${c.effort}
+- **Agent Autonomy:** ${c.autonomy}
+
+## 3. Functional Features
+${c.features.map(f => `- ${f}`).join('\n')}
+
+## 4. Input → Process → Output
+- **Input:** ${c.input || 'User entries'}
+- **Process:** ${c.processing || 'Local transformation'}
+- **Output:** ${c.output || 'Usable software output'}
+
+## 5. Design & Accessibility Rules
+- White/black foundation, square controls, touch targets ≥48px.
+- **Strictly zero text below 16px.** All typography must be crystal clear for visual accessibility.
+- Primary Accent: \`${c.accent}\`.
+
+## 6. Acceptance Criteria
+${c.tests.map(t => `- Demonstrate ${t} with real execution evidence.`).join('\n')}
+
+${c.extra ? `## 7. Additional Directives\n${c.extra}\n` : ''}
+
+**FINAL COMMAND: Implement the complete application now.**
+`;
+    }
+
+    function compileKit(c) {
+      const master = buildMaster(c);
+      const spec = buildSpec(c);
+      const design = buildDesign(c);
+      const tests = buildTests(c);
+
+      return {
+        'PROJECT_MASTER.md': master,
+        '00_START_HERE.md': `# Welcome to ${c.name}\n\nUpload this PROJECT_BUNDLE.zip to an AI coding assistant (ChatGPT, Claude, Codex, or Antigravity).\nInstruct the model to execute **PROJECT_MASTER.md**.\n\n${credit}\n`,
+        '01_ORIGINAL_PROMPT.md': `# Original Prompt (Verbatim)\n\n\`\`\`\n${c.prompt.trim()}\n\`\`\`\n`,
+        '02_APP_SPEC.md': spec,
+        '03_TECH_ARCHITECTURE.md': `# TECHNICAL ARCHITECTURE\n\n- Format: ${c.format}\n- Network: ${c.network}\n- Platform: ${c.platform}\n- Storage: ${c.storage}\n- Auth: ${c.auth}\n\n${credit}\n`,
+        '04_DESIGN_SYSTEM.md': design,
+        '05_ASSET_GENERATION.md': `# ASSET GENERATION GUIDE\n\n1. App Icon: 512x512 PNG, 192x192 PNG, maskable.\n2. Favicon: 32x32 SVG or PNG.\n3. Theme Color: ${c.accent}.\n4. High-contrast vectorial SVG symbols.\n\n${credit}\n`,
+        '06_ACCEPTANCE_TESTS.md': tests,
+        '07_TARGET_FILE_TREE.md': `# TARGET DIRECTORY TREE\n\n\`\`\`\n${slug(c.name)}/\n├── index.html\n├── styles.css\n├── app.js\n├── manifest.webmanifest\n├── icons/\n└── README.md\n\`\`\`\n`,
+        '08_HANDOFF_MESSAGE.txt': `Build this complete application using the specifications in PROJECT_BUNDLE.zip. Execute PROJECT_MASTER.md now.`,
+        'PROJECT_CONFIG.json': JSON.stringify(c, null, 2),
+        'README.md': `# ${c.name}\n\nGenerated by NAKED. Prompt to App Studio.\n${credit}\n`
+      };
+    }
+
+    async function downloadBundle() {
+      const c = {...state, name: state.name.trim() || 'Prompt App V1'};
+      if (!c.prompt.trim()) {
+        status('Please enter a prompt before downloading.');
+        return;
+      }
+      try {
+        const bundle = compileKit(c);
+        const dir = slug(c.name);
+        const zipMap = {};
+
+        for (const [name, content] of Object.entries(bundle)) {
+          zipMap[dir + '/' + name] = content;
+        }
+
+        for (let i = 0; i < files.length; i++) {
+          const f = files[i];
+          zipMap[dir + '/references/' + f.name] = new Uint8Array(await f.arrayBuffer());
+        }
+
+        const archive = zip(zipMap);
+        dl(archive, dir + '-PROJECT_BUNDLE.zip');
+        status('PROJECT_BUNDLE.zip downloaded successfully.');
+      } catch (err) {
+        status('Error compiling kit: ' + err.message);
+      }
+    }
+
+    function render() {
+      const root = $('#screen');
+      root.replaceChildren();
+
+      $('#count').textContent = (step + 1) + ' / 6';
+      $('#bar').style.width = ((step + 1) / 6 * 100) + '%';
+      $('#back').disabled = step === 0;
+      $('#nav').hidden = step === 5;
+      $('#next').textContent = step === 4 ? 'REVIEW →' : 'NEXT →';
+      status('');
+
+      const stepTitles = [
+        'Paste your prompt.',
+        'Define rules & workflow.',
+        'Stack & constraints.',
+        'Layout & references.',
+        'Agent production & tests.',
+        'Build kit ready.'
+      ];
+
+      root.append(
+        el('p', String(step + 1).padStart(2, '0') + ' / ' + ['PROMPT', 'RULES', 'TECH', 'DESIGN', 'AGENT', 'BUILD KIT'][step], 'eyebrow'),
+        el('h1', stepTitles[step])
+      );
+
+      // STEP 0: PROMPT
+      if (step === 0) {
+        root.append(el('p', 'Full verbatim prompt. No summaries or technical assumptions.', 'lede'));
+        let t = field(root, 'prompt', 'Your raw prompt', 'Paste the full prompt or idea you want to turn into working software...', true);
+
+        let charTag = el('span', (state.prompt.length) + ' CHARACTERS', 'char-tag');
+        charTag.id = 'prompt-char';
+        root.append(charTag);
+
+        let row = el('div', undefined, 'row');
+        row.append(
+          btn('IMPORT FILE ↑', () => $('#import-file').click()),
+          btn('CLEAR ×', () => { state.prompt = ''; t.value = ''; charTag.textContent = '0 CHARACTERS'; save(); })
+        );
+        root.append(row);
+
+        let imp = el('input');
+        imp.type = 'file';
+        imp.accept = '.txt,.md,.json,text/plain,application/json';
+        imp.id = 'import-file';
+        imp.hidden = true;
+        imp.onchange = async () => {
+          try {
+            const f = imp.files[0];
+            if (!f) return;
+            if (f.name.endsWith('.json')) {
+              const loaded = JSON.parse(await f.text());
+              state = {...baseState(), ...(loaded.project || loaded)};
+              save();
+              render();
+              status('Configuration imported.');
+            } else {
+              const text = await f.text();
+              state.prompt = text;
+              t.value = text;
+              charTag.textContent = text.length + ' CHARACTERS';
+              save();
+              status('Prompt file loaded.');
+            }
+          } catch (e) {
+            status('Invalid file.');
+          }
+        };
+        root.append(imp);
+
+        field(root, 'name', 'Project name', 'e.g. Audio Studio Pro');
+        field(root, 'audience', 'Target audience', 'e.g. Solo creators, architects, educators');
+      }
+
+      // STEP 1: RULES
+      if (step === 1) {
+        root.append(el('p', 'Specify what matters for real utility.', 'lede'));
+        root.append(el('h2', 'What kind of app?'));
+        options(root, 'category', categories);
+
+        root.append(el('h2', 'Features checklist'));
+        let wrap = el('div', undefined, 'chips-wrap');
+        const cat = categories.find(c => c[0] === state.category);
+        const defaults = cat ? cat[3] : [];
+        const all = [...new Set([...defaults, ...state.features])];
+
+        all.forEach(feat => {
+          let c = el('button', feat, 'chip');
+          c.type = 'button';
+          c.setAttribute('aria-pressed', String(state.features.includes(feat)));
+          c.onclick = () => {
+            state.features = state.features.includes(feat) ? state.features.filter(x => x !== feat) : [...state.features, feat];
+            c.setAttribute('aria-pressed', String(state.features.includes(feat)));
+            save();
+          };
+          wrap.append(c);
+        });
+        root.append(wrap);
+
+        let addRow = el('div', undefined, 'row');
+        let newInp = el('input');
+        newInp.placeholder = 'Add custom feature...';
+        addRow.append(newInp);
+        addRow.append(btn('+ ADD', () => {
+          const val = newInp.value.trim();
+          if (val && !state.features.includes(val)) {
+            state.features.push(val);
+            save();
+            render();
+          }
+        }, 'big secondary'));
+        root.append(addRow);
+
+        let d = details(root, 'Input → Processing → Output contract');
+        field(d, 'input', 'Input data', 'What does the user insert or upload?', true);
+        field(d, 'processing', 'Processing logic', 'What transformations or formulas happen?', true);
+        field(d, 'output', 'Output result', 'What does the user view or download?', true);
+      }
+
+      // STEP 2: TECH
+      if (step === 2) {
+        root.append(el('p', 'Realistic architecture. No impossible promises.', 'lede'));
+        root.append(el('h2', 'Development format'));
+        options(root, 'format', formats);
+
+        root.append(el('h2', 'Network mode'));
+        options(root, 'network', networks);
+
+        root.append(el('h2', 'Platform target'));
+        options(root, 'platform', platforms);
+
+        let d = details(root, 'Storage & account rules');
+        select(d, 'storage', 'Data persistence', ['Local only (localStorage)', 'No persistence', 'File export only', 'Server / database']);
+        select(d, 'auth', 'User authentication', ['No accounts ($0)', 'Optional login', 'Required authentication']);
+      }
+
+      // STEP 3: DESIGN
+      if (step === 3) {
+        root.append(el('p', '8 layout wireframe archetypes and visual references.', 'lede'));
+        root.append(el('h2', 'Application layout'));
+        options(root, 'layout', layouts);
+
+        root.append(el('h2', 'Visual direction & accent'));
+        select(root, 'aesthetic', 'Aesthetic style', ['NAKED Minimal (high contrast)', 'Dense Dashboard', 'Playful / Bold', 'Match Reference']);
+
+        let colWrap = el('div');
+        let colLabel = el('label', 'Theme accent color');
+        let colInp = el('input');
+        colInp.type = 'color';
+        colInp.value = state.accent || '#c084fc';
+        colInp.oninput = () => { state.accent = colInp.value; save(); };
+        colWrap.append(colLabel, colInp);
+        root.append(colWrap);
+
+        root.append(el('h2', 'Visual reference images'));
+        root.append(el('p', 'Attach mockups, wireframes, color references or diagrams (PNG/JPG/WebP).', 'softnote'));
+
+        let fInput = el('input');
+        fInput.type = 'file';
+        fInput.accept = 'image/png,image/jpeg,image/webp,image/gif';
+        fInput.multiple = true;
+        fInput.onchange = () => {
+          let incoming = [...fInput.files];
+          for (let x of incoming) {
+            if (files.length >= 8 || x.size > 8 * 1024 * 1024) continue;
+            files.push(x);
+          }
+          fInput.value = '';
+          renderRefCards();
+        };
+        root.append(fInput);
+
+        let grid = el('div', undefined, 'ref-grid');
+        grid.id = 'ref-display';
+        root.append(grid);
+
+        function renderRefCards() {
+          grid.replaceChildren();
+          if (!files.length) {
+            grid.append(el('p', 'No references attached.', 'softnote'));
+            return;
+          }
+          files.forEach((f, idx) => {
+            let card = el('div', undefined, 'ref-card');
+            let img = el('img');
+            img.src = URL.createObjectURL(f);
+            card.append(img, el('span', f.name));
+            let del = el('button', 'Remove');
+            del.onclick = () => { files.splice(idx, 1); renderRefCards(); };
+            card.append(del);
+            grid.append(card);
+          });
+        }
+        renderRefCards();
+      }
+
+      // STEP 4: AGENT
+      if (step === 4) {
+        root.append(el('p', 'Define how your coding AI implements the project.', 'lede'));
+        root.append(el('h2', 'Production depth'));
+        options(root, 'effort', efforts);
+
+        root.append(el('h2', 'Agent autonomy'));
+        options(root, 'autonomy', autonomies);
+
+        root.append(el('h2', 'Acceptance test gates'));
+        let testWrap = el('div', undefined, 'chips-wrap');
+        testGates.forEach(t => {
+          let c = el('button', t, 'chip');
+          c.type = 'button';
+          c.setAttribute('aria-pressed', String(state.tests.includes(t)));
+          c.onclick = () => {
+            state.tests = state.tests.includes(t) ? state.tests.filter(x => x !== t) : [...state.tests, t];
+            c.setAttribute('aria-pressed', String(state.tests.includes(t)));
+            save();
+          };
+          testWrap.append(c);
+        });
+        root.append(testWrap);
+
+        field(root, 'extra', 'Extra instructions for the AI', 'Specific technical boundaries, constraints or preferences...', true);
+      }
+
+      // STEP 5: BUILD KIT
+      if (step === 5) {
+        const c = {...state, name: state.name.trim() || 'Prompt App V1'};
+        root.append(el('p', c.name + ' · ' + c.category + ' · ' + c.format + ' · ' + c.layout, 'lede'));
+
+        let bBox = el('div', undefined, 'bundle-box');
+        bBox.append(
+          el('div', 'PROJECT_BUNDLE.zip (12 specifications + ' + files.length + ' references)', 'bundle-item'),
+          el('div', 'PROJECT_MASTER.md — Full agent blueprint', 'bundle-item'),
+          el('div', '01_ORIGINAL_PROMPT.md — Verbatim prompt', 'bundle-item'),
+          el('div', '02_APP_SPEC.md — Functional rules & I/O', 'bundle-item'),
+          el('div', '03_TECH_ARCHITECTURE.md — Architecture & constraints', 'bundle-item'),
+          el('div', '04_DESIGN_SYSTEM.md — ' + c.layout + ' wireframe rules', 'bundle-item'),
+          el('div', '06_ACCEPTANCE_TESTS.md — Quality validation checklist', 'bundle-item'),
+          el('div', '08_HANDOFF_MESSAGE.txt — 1-click execution command', 'bundle-item')
+        );
+        root.append(bBox);
+
+        let g = el('div', undefined, 'stack');
+        g.append(
+          btn('↓ DOWNLOAD BUILD KIT (.ZIP)', downloadBundle, 'big btn-accent'),
+          btn('↗ COPY AGENT PROMPT', () => copy(buildMaster(c))),
+          btn('↓ DOWNLOAD MASTER (.MD)', () => dl(new Blob([buildMaster(c)], {type: 'text/markdown'}), slug(c.name) + '-MASTER.md')),
+          btn('↓ SAVE CONFIG (.JSON)', () => dl(new Blob([JSON.stringify(c, null, 2)], {type: 'application/json'}), slug(c.name) + '.json')),
+          btn('← EDIT PROJECT', () => { step = 0; render(); })
+        );
+        root.append(g);
+
+        let d = details(root, 'Preview Master Instructions');
+        d.append(el('pre', buildMaster(c)));
+
+        root.append(el('p', 'The ZIP contains a complete agentic build kit with architecture, layout wireframes, test checklist and original prompt. Attach to any coding AI.', 'softnote'));
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    function select(root, k, label, values) {
+      const l = el('label', label);
+      l.htmlFor = k;
+      const n = el('select');
+      n.id = k;
+      values.forEach(v => {
+        let o = el('option', v);
+        o.value = v;
+        n.append(o);
+      });
+      n.value = state[k] || values[0];
+      n.onchange = () => { state[k] = n.value; save(); };
+      root.append(l, n);
+    }
+
+    $('#back').onclick = () => {
+      if (step > 0) { step--; render(); }
+    };
+
+    $('#next').onclick = () => {
+      if (step === 0 && !state.prompt.trim()) {
+        status('Please enter or paste a prompt to continue.');
+        $('#prompt')?.focus();
+        return;
+      }
+      if (step < 5) { step++; render(); }
+    };
+
+    render();
+  </script>
+</body>
+</html>

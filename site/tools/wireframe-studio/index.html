@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>NAKED. — Wireframe & Asset Studio / 05</title>
+  <link rel="stylesheet" href="../../naked.css">
+  <style>
+    :root {
+      --engine: #4ade80;
+      --engine-light: #f0fdf4;
+      --ink: #111111;
+      --paper: #ffffff;
+      --focus: #1854df;
+    }
+    body.wire-tool {
+      background: #ffffff;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.wire-tool header {
+      position: sticky;
+      top: 0;
+      background: var(--engine-light);
+      border-bottom: 2px solid var(--ink);
+      z-index: 10;
+    }
+    .top {
+      max-width: 960px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 27px;
+      font-weight: 950;
+      letter-spacing: -0.08em;
+      text-decoration: none;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .brand small {
+      display: block;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      margin-top: 5px;
+      color: #166534;
+    }
+    .mini {
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 850;
+      font-size: 16px;
+      padding: 10px 14px;
+      min-height: 48px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .tabnav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 2px solid var(--ink);
+      background: #ffffff;
+      max-width: 960px;
+      margin: auto;
+      width: 100%;
+    }
+    .tabnav button {
+      border: 0;
+      border-right: 2px solid var(--ink);
+      background: transparent;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+      min-height: 56px;
+    }
+    .tabnav button:last-child {
+      border-right: 0;
+    }
+    .tabnav button.active {
+      background: var(--engine);
+      color: var(--ink);
+    }
+    main {
+      max-width: 960px;
+      margin: auto;
+      padding: 28px 20px 80px;
+      flex: 1;
+      width: 100%;
+    }
+    .eyebrow {
+      font-size: 16px;
+      letter-spacing: 0.12em;
+      font-weight: 900;
+      text-transform: uppercase;
+      display: inline-block;
+      background: var(--engine);
+      padding: 6px 12px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(36px, 7vw, 68px);
+      line-height: 0.95;
+      letter-spacing: -0.065em;
+      margin: 8px 0 16px;
+      font-weight: 950;
+    }
+    h2 {
+      font-size: 24px;
+      letter-spacing: -0.035em;
+      margin: 24px 0 12px;
+      font-weight: 900;
+    }
+    .lede {
+      font-size: 20px;
+      color: #333333;
+      max-width: 720px;
+      line-height: 1.45;
+      margin: 0 0 24px;
+    }
+    .wire-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 640px) {
+      .wire-grid {
+        grid-template-columns: 1fr;
+      }
+      .tabnav {
+        grid-template-columns: 1fr;
+      }
+      .tabnav button {
+        border-right: 0;
+        border-bottom: 2px solid var(--ink);
+      }
+    }
+    .wire-card {
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+    }
+    .wire-card[aria-pressed="true"] {
+      background: var(--engine-light);
+      border-color: #166534;
+      box-shadow: inset 0 0 0 2px #166534;
+    }
+    .wire-card[aria-pressed="true"]::after {
+      content: '✓ SELECTED';
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      font-size: 16px;
+      font-weight: 950;
+      background: var(--engine);
+      padding: 4px 8px;
+      border: 1px solid var(--ink);
+    }
+    .wire-preview {
+      width: 100%;
+      height: 120px;
+      background: #f9f9f9;
+      border: 1px solid var(--ink);
+      display: grid;
+      place-items: center;
+      padding: 6px;
+    }
+    .wire-preview svg {
+      width: 100%;
+      height: 100%;
+    }
+    .wire-info strong {
+      font-size: 20px;
+      font-weight: 950;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .wire-info p {
+      font-size: 16px;
+      color: #555555;
+      margin: 0;
+      line-height: 1.35;
+    }
+    /* RESPONSIVE PREVIEW CONTAINER */
+    .viewport-controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .viewport-controls button {
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      padding: 8px 16px;
+      font-size: 16px;
+      font-weight: 850;
+      cursor: pointer;
+    }
+    .viewport-controls button.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .preview-box {
+      border: 2px solid var(--ink);
+      background: #f0f0f0;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+    .preview-frame {
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      width: 100%;
+      min-height: 480px;
+      transition: width 0.25s ease;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    .preview-frame.mobile {
+      max-width: 390px;
+    }
+    .preview-frame.tablet {
+      max-width: 768px;
+    }
+    .preview-frame.desktop {
+      max-width: 100%;
+    }
+    /* ASSET STUDIO */
+    .palette-strip {
+      display: flex;
+      gap: 12px;
+      margin: 12px 0 20px;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      flex: 1 1 120px;
+      border: 2px solid var(--ink);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 8px;
+    }
+    .assets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .asset-card {
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .asset-card canvas, .asset-card img, .asset-card .pattern-box {
+      width: 100%;
+      height: 120px;
+      border: 1px solid var(--ink);
+      object-fit: cover;
+      background: #f4f4f4;
+    }
+    .asset-card strong {
+      font-size: 16px;
+      font-weight: 950;
+    }
+    .asset-card span {
+      font-size: 16px;
+      color: #555555;
+    }
+    .asset-card button {
+      margin-top: auto;
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      padding: 8px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .asset-card button:hover {
+      background: var(--engine);
+    }
+    .big {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      border: 2px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      min-height: 64px;
+      padding: 16px;
+      font-size: 20px;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .big.btn-engine {
+      background: var(--engine);
+      color: var(--ink);
+    }
+    .big.btn-engine:hover {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .big.secondary {
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .stack {
+      display: grid;
+      gap: 12px;
+    }
+    pre {
+      white-space: pre-wrap;
+      word-break: break-all;
+      background: #111111;
+      color: #4ade80;
+      padding: 16px;
+      font-size: 16px;
+      border: 2px solid var(--ink);
+      max-height: 380px;
+      overflow-y: auto;
+    }
+    details {
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      margin-top: 18px;
+      padding: 16px;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 900;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .status {
+      min-height: 28px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #166534;
+      margin-top: 14px;
+    }
+    footer {
+      margin-top: 48px;
+      border-top: 1px solid #cccccc;
+      padding-top: 16px;
+      font-size: 16px;
+      color: #666666;
+    }
+  </style>
+</head>
+<body class="wire-tool">
+  <header>
+    <div class="top">
+      <a class="brand" href="../../index.html">NAKED.<small>WIREFRAME STUDIO / 05</small></a>
+      <a class="mini" href="../../index.html">← TOOLS</a>
+      <span class="eyebrow" id="top-badge">ARCHETYPES & ASSETS</span>
+    </div>
+  </header>
+
+  <nav class="tabnav" aria-label="Tool Sections">
+    <button type="button" class="active" id="tab-0" onclick="showTab(0)">01. WIREFRAME ARCHETYPES</button>
+    <button type="button" id="tab-1" onclick="showTab(1)">02. REFERENCE & ASSET STUDIO</button>
+    <button type="button" id="tab-2" onclick="showTab(2)">03. EXPORT & AI BLUEPRINT</button>
+  </nav>
+
+  <main>
+    <!-- TAB 0: WIREFRAME SELECTION -->
+    <section id="pane-0">
+      <p class="eyebrow">10 CURATED SKELETONS</p>
+      <h1>Select a responsive wireframe.</h1>
+      <p class="lede">Tested, production-grade responsive website and app architectures. Hand-crafted with modern CSS Grid and Flexbox. Zero AI slop.</p>
+
+      <div class="wire-grid" id="archetypes-list"></div>
+
+      <h2>Live Responsive Viewport</h2>
+      <div class="viewport-controls">
+        <button type="button" id="vp-mobile" onclick="setViewport('mobile')">📱 MOBILE (390px)</button>
+        <button type="button" id="vp-tablet" onclick="setViewport('tablet')">💻 TABLET (768px)</button>
+        <button type="button" id="vp-desktop" class="active" onclick="setViewport('desktop')">🖥️ DESKTOP (100%)</button>
+      </div>
+
+      <div class="preview-box">
+        <iframe id="preview-frame" class="preview-frame desktop" title="Live Wireframe Preview"></iframe>
+      </div>
+
+      <div class="stack">
+        <button type="button" class="big btn-engine" onclick="showTab(1)">CONTINUE TO ASSET STUDIO →</button>
+      </div>
+    </section>
+
+    <!-- TAB 1: ASSET STUDIO -->
+    <section id="pane-1" hidden>
+      <p class="eyebrow">DETERMINISTIC GRAPHIC GENERATION (ZERO AI)</p>
+      <h1>Generate coordinated assets.</h1>
+      <p class="lede">Upload an image reference to extract colors, or customize the palette. Real SVG and high-resolution Canvas graphics generated client-side.</p>
+
+      <h2>Visual Reference Image (Optional)</h2>
+      <input type="file" id="ref-uploader" accept="image/png,image/jpeg,image/webp,image/gif" onchange="handleReference(this.files[0])">
+      <p class="lede" style="font-size:16px; margin-top:6px;" id="ref-status">Upload a photo, logo, or design mockup to sample dominant colors.</p>
+
+      <h2>Color Tokens & Palette</h2>
+      <div class="palette-strip" id="palette-display"></div>
+
+      <h2>Generated Asset Inventory</h2>
+      <div class="assets-grid" id="assets-grid"></div>
+
+      <div class="stack" style="margin-top:24px;">
+        <button type="button" class="big btn-engine" onclick="showTab(2)">REVIEW & EXPORT BUNDLE →</button>
+        <button type="button" class="big secondary" onclick="showTab(0)">← BACK TO WIREFRAMES</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: EXPORT & AI BLUEPRINT -->
+    <section id="pane-2" hidden>
+      <p class="eyebrow">FINAL DELIVERY</p>
+      <h1>Export your website kit.</h1>
+      <p class="lede">Download the ready-to-run responsive code, all generated graphics in an assets folder, and the strict layout blueprint prompt for your coding AI.</p>
+
+      <div class="stack">
+        <button type="button" class="big btn-engine" onclick="downloadZip()">↓ DOWNLOAD FULL BUNDLE (.ZIP)</button>
+        <button type="button" class="big secondary" onclick="copyBlueprint()">↗ COPY AI BLUEPRINT PROMPT</button>
+        <button type="button" class="big secondary" onclick="downloadHtml()">↓ DOWNLOAD STANDALONE HTML</button>
+      </div>
+
+      <p id="export-status" class="status" role="status"></p>
+
+      <details open>
+        <summary>AI Blueprint Specification Prompt</summary>
+        <pre id="blueprint-preview"></pre>
+      </details>
+    </section>
+
+    <footer>Made with love in Milan by emanuelebdc.com. 100% Client-side.</footer>
+  </main>
+
+  <script>
+    const enc = new TextEncoder();
+    const table = Uint32Array.from({length: 256}, (_, i) => {
+      for (let k = 0; k < 8; k++) i = i & 1 ? 0xedb88320 ^ (i >>> 1) : i >>> 1;
+      return i >>> 0;
+    });
+    function crc(b) {
+      let c = 0xffffffff;
+      for (let x of b) c = table[(c ^ x) & 255] ^ (c >>> 8);
+      return (c ^ 0xffffffff) >>> 0;
+    }
+    function zip(files) {
+      let parts = [], central = [], offset = 0, cs = 0;
+      for (let [name, v] of Object.entries(files)) {
+        let n = enc.encode(name);
+        let b = typeof v === 'string' ? enc.encode(v) : (v instanceof Uint8Array ? v : new Uint8Array(v));
+        let c = crc(b);
+        let l = new Uint8Array(30 + n.length), d = new DataView(l.buffer);
+        d.setUint32(0, 0x04034b50, true); d.setUint16(4, 20, true); d.setUint16(6, 0x800, true);
+        d.setUint32(14, c, true); d.setUint32(18, b.length, true); d.setUint32(22, b.length, true);
+        d.setUint16(26, n.length, true); l.set(n, 30);
+        let h = new Uint8Array(46 + n.length), e = new DataView(h.buffer);
+        e.setUint32(0, 0x02014b50, true); e.setUint16(4, 20, true); e.setUint16(6, 20, true);
+        e.setUint16(8, 0x800, true); e.setUint32(16, c, true); e.setUint32(20, b.length, true);
+        e.setUint32(24, b.length, true); e.setUint16(28, n.length, true); e.setUint32(42, offset, true);
+        h.set(n, 46);
+        parts.push(l, b); central.push(h); offset += l.length + b.length; cs += h.length;
+      }
+      let end = new Uint8Array(22), d = new DataView(end.buffer);
+      d.setUint32(0, 0x06054b50, true); d.setUint16(8, central.length, true);
+      d.setUint16(10, central.length, true); d.setUint32(12, cs, true); d.setUint32(16, offset, true);
+      return new Blob([...parts, ...central, end], {type: 'application/zip'});
+    }
+
+    const $ = s => document.querySelector(s);
+    const credit = 'Made with love in Milan by emanuelebdc.com.';
+
+    // 10 CURATED RESPONSIVE WIREFRAME ARCHETYPES
+    const archetypes = [
+      {
+        id: 'saas-bento',
+        name: 'SaaS Hero & Bento Features',
+        desc: 'Sticky nav, bold typography, 2 CTAs, asymmetric 3-column bento features, pricing cards, and footer.',
+        svg: '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M4 11H76" stroke="#111" stroke-width="1"/><rect x="8" y="15" width="36" height="10" fill="#4ade80"/><rect x="8" y="28" width="18" height="12" fill="#eee" stroke="#111"/><rect x="29" y="28" width="18" height="12" fill="#eee" stroke="#111"/><rect x="50" y="15" width="22" height="25" fill="#111"/>',
+        html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SaaS Bento Wireframe</title><style>*{box-sizing:border-box}body{margin:0;font-family:sans-serif;color:#111;background:#fff;line-height:1.4}header{position:sticky;top:0;background:#fff;border-bottom:2px solid #111;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;z-index:10}.brand{font-size:22px;font-weight:950;letter-spacing:-.05em}.btn{padding:12px 20px;background:#111;color:#fff;border:2px solid #111;font-weight:900;text-decoration:none;cursor:pointer;display:inline-block}.btn.sec{background:#fff;color:#111}.hero{max-width:1100px;margin:auto;padding:64px 24px;text-align:center}.hero h1{font-size:clamp(40px,7vw,72px);font-weight:950;line-height:.95;margin:0 0 20px;letter-spacing:-.05em}.hero p{font-size:20px;color:#555;max-width:640px;margin:0 auto 28px}.bento{max-width:1100px;margin:auto;padding:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:768px){.bento{grid-template-columns:1fr}}.card{border:2px solid #111;padding:24px;background:#fafafa}.card.wide{grid-column:span 2}@media(max-width:768px){.card.wide{grid-column:span 1}}.card strong{font-size:22px;display:block;margin-bottom:8px}footer{border-top:2px solid #111;padding:32px 24px;text-align:center;font-size:16px;color:#666}</style></head><body><header><div class="brand">SaaS.PRO</div><a class="btn" href="#">GET STARTED →</a></header><main><section class="hero"><span style="background:#4ade80;padding:6px 12px;font-weight:900;border:1px solid #111;font-size:16px;">VERSION 2.0 LIVE</span><h1>Build software with zero friction.</h1><p>A rigorous, battle-tested architecture designed for high-conversion product landing pages.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;"><a class="btn" href="#">START FREE TRIAL</a><a class="btn sec" href="#">EXPLORE DOCS</a></div></section><section class="bento"><div class="card wide"><strong>01 / High Performance Engine</strong><p>Ultra-fast client-side execution with zero external runtime overhead.</p></div><div class="card"><strong>02 / Local Privacy</strong><p>100% on-device data processing.</p></div><div class="card"><strong>03 / Instant Sync</strong><p>Bi-directional offline cache.</p></div><div class="card wide"><strong>04 / Modular Architecture</strong><p>Drop-in components built on clean HTML5 and modern CSS grid.</p></div></section></main><footer>Made with love in Milan by emanuelebdc.com.</footer></body></html>`
+      },
+      {
+        id: 'bento-studio',
+        name: 'Modern Bento Grid Studio',
+        desc: 'Asymmetric 5-card layout highlighting 1 primary hero block, 2 metric cards, and 2 media modules.',
+        svg: '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="8" y="8" width="36" height="20" fill="#4ade80" stroke="#111"/><rect x="48" y="8" width="24" height="9" fill="#eee" stroke="#111"/><rect x="48" y="19" width="24" height="9" fill="#eee" stroke="#111"/><rect x="8" y="30" width="30" height="10" fill="#111"/><rect x="42" y="30" width="30" height="10" fill="#eee" stroke="#111"/>',
+        html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bento Studio</title><style>*{box-sizing:border-box}body{margin:0;font-family:sans-serif;color:#111;padding:24px;background:#fafafa}.container{max-width:1100px;margin:auto}.title{font-size:clamp(32px,6vw,56px);font-weight:950;margin:0 0 24px;letter-spacing:-.05em}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.b-card{border:2px solid #111;padding:28px;background:#fff}.c-hero{grid-column:span 8;background:#4ade80}.c-side{grid-column:span 4}.c-half{grid-column:span 6}@media(max-width:768px){.c-hero,.c-side,.c-half{grid-column:span 12}}h2{font-size:28px;font-weight:950;margin:0 0 12px}</style></head><body><div class="container"><h1 class="title">Studio Showcase.</h1><div class="grid"><div class="b-card c-hero"><h2>Lead Creative Showcase</h2><p style="font-size:20px;max-width:540px;">Featured master project demonstrating asymmetric bento grid architecture and fluid typography.</p></div><div class="b-card c-side"><h2>Metrics</h2><p style="font-size:42px;font-weight:950;margin:12px 0;">+148%</p><p>Growth in user engagement.</p></div><div class="b-card c-half"><h2>Interactive Lab</h2><p>Zero-dependency experiments.</p></div><div class="b-card c-half"><h2>Design Tokens</h2><p>Accessible contrast and fluid clamps.</p></div></div></div></body></html>`
+      },
+      {
+        id: 'editorial-mag',
+        name: 'Editorial Magazine / Longform',
+        desc: 'Centered 720px reading container, drop-caps, pull-quote callouts, full-bleed media breaks, and author badge.',
+        svg: '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="24" y="8" width="32" height="6" fill="#111"/><rect x="20" y="18" width="40" height="2" fill="#555"/><rect x="20" y="23" width="40" height="2" fill="#555"/><rect x="14" y="28" width="52" height="12" fill="#4ade80" stroke="#111"/>',
+        html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Editorial Longform</title><style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:#111;background:#fff;line-height:1.6;padding:40px 20px}.article{max-width:720px;margin:auto}.kicker{font-family:sans-serif;font-size:16px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#166534}h1{font-family:sans-serif;font-size:clamp(36px,6vw,60px);line-height:1;font-weight:950;margin:12px 0 24px;letter-spacing:-.04em}.dropcap::first-letter{font-size:68px;float:left;line-height:.8;margin-right:12px;font-weight:900}.pullquote{font-size:28px;font-style:italic;border-left:4px solid #4ade80;padding:12px 24px;margin:32px 0;line-height:1.3}</style></head><body><article class="article"><span class="kicker">ESSAY & ANALYSIS</span><h1>The Architecture of Quiet Digital Tools.</h1><p class="dropcap">In an era saturated with noisy notifications and bloated interfaces, creating silent, deterministic software has become an act of profound design discipline.</p><div class="pullquote">“Simplicity is not the absence of clutter, that's a consequence of simplicity. Simplicity is somehow essentially describing the purpose.”</div><p>Every line of code and every visual anchor must justify its existence against the test of genuine human utility.</p></article></body></html>`
+      },
+      {
+        id: 'portfolio-showcase',
+        name: 'Portfolio & Creative Showcase',
+        desc: 'Masonry image grid, project title overlays, client index list, and floating contact action.',
+        svg: '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="8" y="8" width="26" height="16" fill="#eee" stroke="#111"/><rect x="38" y="8" width="30" height="24" fill="#4ade80" stroke="#111"/><rect x="8" y="28" width="26" height="12" fill="#111"/>',
+        html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creative Showcase</title><style>*{box-sizing:border-box}body{margin:0;font-family:sans-serif;padding:32px 24px;background:#fff}.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:36px}h1{font-size:clamp(32px,5vw,52px);font-weight:950;margin:0;letter-spacing:-.05em}.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}@media(max-width:640px){.gallery{grid-template-columns:1fr}}.item{border:2px solid #111;padding:16px;background:#fafafa}.item img,.item .img-box{width:100%;height:280px;background:#4ade80;border:1px solid #111;margin-bottom:12px;display:grid;place-items:center;font-weight:950;font-size:24px}.item h2{font-size:22px;margin:0 0 6px}</style></head><body><div class="top"><h1>Selected Works</h1><span>2024 — 2026</span></div><div class="gallery"><div class="item"><div class="img-box">WORK 01</div><h2>Autonomous Architecture</h2><p>Web Platform & PWA</p></div><div class="item"><div class="img-box" style="background:#eee;">WORK 02</div><h2>Editorial Design Engine</h2><p>Design System & Typography</p></div></div></body></html>`
+      },
+      {
+        id: 'analytics-dashboard',
+        name: 'Analytics & Web App Dashboard',
+        desc: 'Metric KPI cards strip, responsive chart canvas, data table with filter chips, and activity log.',
+        svg: '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="8" y="8" width="16" height="8" fill="#4ade80" stroke="#111"/><rect x="28" y="8" width="16" height="8" fill="#eee" stroke="#111"/><rect x="48" y="8" width="16" height="8" fill="#eee" stroke="#111"/><rect x="8" y="20" width="56" height="20" fill="#fff" stroke="#111"/><path d="M12 36L24 28L36 32L48 24L60 26" stroke="#111" stroke-width="2"/>',
+        html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analytics Dashboard</title><style>*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#f5f5f5;padding:24px}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}@media(max-width:640px){.kpis{grid-template-columns:1fr}}.kpi{border:2px solid #111;background:#fff;padding:20px}.kpi span{font-size:16px;font-weight:900;text-transform:uppercase;color:#666}.kpi strong{font-size:36px;font-weight:950;display:block;margin-top:6px}.main-card{border:2px solid #111;background:#fff;padding:24px}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border-bottom:1px solid #ddd;padding:12px;text-align:left}th{background:#4ade80;font-weight:900}</style></head><body><div class="kpis"><div class="kpi"><span>Daily Operations</span><strong>1,420</strong></div><div class="kpi"><span>Active Hub Tools</span><strong>05</strong></div><div class="kpi"><span>Zero Fail Rate</span><strong>100%</strong></div></div><div class="main-card"><h2>Operational Activity Log</h2><table><thead><tr><th>Timestamp</th><th>Process</th><th>Status</th></tr></thead><tbody><tr><td>10:42:12</td><td>Client-side compilation</td><td>PASS</td></tr><tr><td>11:05:30</td><td>SVG Asset Rendering</td><td>PASS</td></tr></tbody></table></div></body></html>`
+      },
+      {
+        id: 'split-screen',
+        name: 'Split-Screen 50/50 Workspace',
+        desc: '50% fixed branding and value proposition on left, interactive scrollable form or reader on right.',
+        svg: '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M40 4V44" stroke="#111" stroke-width="2"/><rect x="8" y="8" width="26" height="28" fill="#4ade80"/><rect x="46" y="10" width="22" height="6" fill="#111"/><rect x="46" y="20" width="22" height="6" fill="#eee"/><rect x="46" y="30" width="22" height="6" fill="#eee"/>',
+        html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Split View</title><style>*{box-sizing:border-box}body{margin:0;font-family:sans-serif;display:flex;min-height:100vh}@media(max-width:768px){body{flex-direction:column}}.left{flex:1;background:#4ade80;padding:48px 36px;border-right:2px solid #111;display:flex;flex-direction:column;justify-content:space-between}.right{flex:1;background:#fff;padding:48px 36px;overflow-y:auto}h1{font-size:clamp(36px,5vw,56px);font-weight:950;line-height:1;margin:0;letter-spacing:-.04em}</style></head><body><div class="left"><div><span style="font-weight:900;letter-spacing:.1em;">SPLIT 50/50</span><h1>Distinct Brand Authority.</h1></div><p style="font-size:18px;font-weight:700;">Fixed visual balance on desktop, sequential stack on mobile.</p></div><div class="right"><h2>Interactive Panel</h2><p style="font-size:18px;line-height:1.5;">Right column contains the action form, interactive workflow, or reader content.</p></div></body></html>`
+      },
+      {
+        id: 'directory-hub',
+        name: 'Directory & Resource Hub',
+        desc: 'Search bar, category filter pills, card directory with tag badges, and pagination controls.',
+        svg: '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="8" y="8" width="56" height="6" fill="#eee" stroke="#111"/><rect x="8" y="18" width="16" height="22" fill="#fff" stroke="#111"/><rect x="28" y="18" width="16" height="22" fill="#4ade80" stroke="#111"/><rect x="48" y="18" width="16" height="22" fill="#fff" stroke="#111"/>',
+        html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Directory Hub</title><style>*{box-sizing:border-box}body{margin:0;font-family:sans-serif;padding:32px 20px;background:#fff}.wrap{max-width:960px;margin:auto}input{width:100%;border:2px solid #111;padding:14px;font-size:18px;margin-bottom:16px}.chips{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}.chip{border:2px solid #111;padding:8px 14px;font-weight:900;background:#fff;cursor:pointer}.chip.on{background:#4ade80}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:768px){.grid{grid-template-columns:1fr}}.card{border:2px solid #111;padding:18px;background:#fafafa}.card strong{font-size:20px;display:block;margin-bottom:6px}</style></head><body><div class="wrap"><h1>Resource Directory.</h1><input placeholder="Search resources or tools..."><div class="chips"><span class="chip on">ALL</span><span class="chip">UTILITIES</span><span class="chip">FRAMEWORKS</span><span class="chip">AUDIO</span></div><div class="grid"><div class="card"><strong>Tool Alpha</strong><p>Deterministic SVG compiler.</p></div><div class="card"><strong>Tool Beta</strong><p>PWA manifest engine.</p></div><div class="card"><strong>Tool Gamma</strong><p>Local-first storage vault.</p></div></div></div></body></html>`
+      },
+      {
+        id: 'docs-kb',
+        name: 'Documentation & Knowledge Base',
+        desc: 'Sticky left navigation sidebar, centered content reader with anchors, and right on-this-page TOC.',
+        svg: '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M22 4V44M58 4V44" stroke="#111" stroke-width="1.5"/><rect x="8" y="8" width="10" height="28" fill="#eee"/><rect x="26" y="8" width="28" height="6" fill="#4ade80"/><rect x="62" y="8" width="10" height="16" fill="#eee"/>',
+        html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Docs KB</title><style>*{box-sizing:border-box}body{margin:0;font-family:sans-serif;display:flex;min-height:100vh}@media(max-width:768px){body{flex-direction:column}}nav{width:240px;border-right:2px solid #111;padding:24px;background:#fafafa}main{flex:1;padding:36px;max-width:800px}aside{width:200px;border-left:2px solid #111;padding:24px;background:#fff}@media(max-width:960px){aside{display:none}}a{display:block;color:#111;text-decoration:none;font-weight:700;margin-bottom:8px}a.active{color:#166534;font-weight:950}</style></head><body><nav><h2 style="font-size:18px;">API Guide</h2><a href="#" class="active">Overview</a><a href="#">Authentication</a><a href="#">Endpoints</a></nav><main><h1>Documentation Blueprint</h1><p style="font-size:18px;line-height:1.6;">A strict 3-column documentation architecture. Left sidebar for topic hierarchy, center body for Markdown reader, right sidebar for contextual anchors.</p></main><aside><strong>ON THIS PAGE</strong><p style="font-size:16px;color:#666;">Introduction<br>Prerequisites<br>Core methods</p></aside></body></html>`
+      },
+      {
+        id: 'product-landing',
+        name: 'Product E-Commerce Landing',
+        desc: 'Product gallery preview, sticky pricing drawer, feature bullet points, and verified review cards.',
+        svg: '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="8" y="8" width="28" height="28" fill="#4ade80" stroke="#111"/><rect x="42" y="10" width="26" height="6" fill="#111"/><rect x="42" y="20" width="26" height="4" fill="#eee"/><rect x="42" y="28" width="26" height="8" fill="#111"/>',
+        html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product Landing</title><style>*{box-sizing:border-box}body{margin:0;font-family:sans-serif;padding:32px 20px;background:#fff}.container{max-width:980px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:36px}@media(max-width:680px){.container{grid-template-columns:1fr}}.media{border:2px solid #111;height:360px;background:#4ade80;display:grid;place-items:center;font-size:28px;font-weight:950}.details h1{font-size:38px;font-weight:950;margin:0 0 12px}.price{font-size:32px;font-weight:950;margin-bottom:16px}.buy{width:100%;padding:16px;background:#111;color:#fff;border:2px solid #111;font-size:18px;font-weight:900;cursor:pointer}</style></head><body><div class="container"><div class="media">PRODUCT HERO</div><div class="details"><h1>Studio Hardware V1</h1><div class="price">€249.00</div><p>Minimalist tactile control console engineered for zero latency audio and visual manipulation.</p><button class="buy">PURCHASE NOW →</button></div></div></body></html>`
+      },
+      {
+        id: 'mini-app',
+        name: 'Mini Web App Utility Shell',
+        desc: 'Header toolbar, central interactive card, input/output panels, and local settings drawer.',
+        svg: '<rect x="4" y="4" width="72" height="40" fill="#fff" stroke="#111" stroke-width="1.5"/><path d="M4 12H76M4 36H76" stroke="#111" stroke-width="1"/><rect x="18" y="16" width="44" height="16" fill="#4ade80" stroke="#111"/>',
+        html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mini Web App</title><style>*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#fafafa;min-height:100vh;display:flex;flex-direction:column}header{background:#fff;border-bottom:2px solid #111;padding:14px 20px;font-weight:950;font-size:20px}main{flex:1;max-width:600px;margin:40px auto;width:100%;padding:0 20px}.card{border:2px solid #111;background:#fff;padding:24px}textarea{width:100%;border:2px solid #111;padding:12px;font-size:16px;min-height:120px;margin-bottom:12px}.btn{width:100%;padding:14px;background:#4ade80;border:2px solid #111;font-weight:900;font-size:18px;cursor:pointer}</style></head><body><header>Mini App Shell</header><main><div class="card"><h2>Format Converter</h2><textarea placeholder="Paste text input here..."></textarea><button class="btn">TRANSFORM DATA ↓</button></div></main></body></html>`
+      }
+    ];
+
+    let currentArchetype = archetypes[0];
+    let palette = {
+      primary: '#111111',
+      secondary: '#4ade80',
+      accent: '#166534',
+      surface: '#ffffff'
+    };
+
+    function showTab(n) {
+      document.querySelectorAll('.tabnav button').forEach((b, i) => b.classList.toggle('active', i === n));
+      document.querySelectorAll('main > section').forEach((s, i) => s.hidden = (i !== n));
+      if (n === 2) updateBlueprint();
+      window.scrollTo(0, 0);
+    }
+
+    function renderArchetypes() {
+      const container = $('#archetypes-list');
+      container.replaceChildren();
+
+      archetypes.forEach(arc => {
+        const card = document.createElement('div');
+        card.className = 'wire-card';
+        card.setAttribute('aria-pressed', String(arc.id === currentArchetype.id));
+        card.onclick = () => selectArchetype(arc);
+
+        card.innerHTML = `
+          <div class="wire-preview"><svg viewBox="0 0 80 48" fill="none">${arc.svg}</svg></div>
+          <div class="wire-info">
+            <strong>${arc.name}</strong>
+            <p>${arc.desc}</p>
+          </div>
+        `;
+        container.append(card);
+      });
+      loadPreview();
+    }
+
+    function selectArchetype(arc) {
+      currentArchetype = arc;
+      document.querySelectorAll('.wire-card').forEach(c => {
+        c.setAttribute('aria-pressed', String(c.querySelector('strong').textContent === arc.name));
+      });
+      loadPreview();
+      renderAssets();
+    }
+
+    function setViewport(vp) {
+      const frame = $('#preview-frame');
+      frame.className = 'preview-frame ' + vp;
+      document.querySelectorAll('.viewport-controls button').forEach(b => b.classList.remove('active'));
+      $('#vp-' + vp).classList.add('active');
+    }
+
+    function loadPreview() {
+      const frame = $('#preview-frame');
+      const blob = new Blob([currentArchetype.html], {type: 'text/html'});
+      frame.src = URL.createObjectURL(blob);
+    }
+
+    // PALETTE & REFERENCE SAMPLING
+    function handleReference(file) {
+      if (!file) return;
+      $('#ref-status').textContent = 'Analyzing reference: ' + file.name + '...';
+      const img = new Image();
+      img.onload = () => {
+        const cvs = document.createElement('canvas');
+        cvs.width = 100;
+        cvs.height = 100;
+        const ctx = cvs.getContext('2d');
+        ctx.drawImage(img, 0, 0, 100, 100);
+        const data = ctx.getImageData(0, 0, 100, 100).data;
+
+        let r = 0, g = 0, b = 0, count = 0;
+        for (let i = 0; i < data.length; i += 16) {
+          r += data[i];
+          g += data[i + 1];
+          b += data[i + 2];
+          count++;
+        }
+        r = Math.round(r / count);
+        g = Math.round(g / count);
+        b = Math.round(b / count);
+
+        const hex = '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        palette.secondary = hex;
+        $('#ref-status').textContent = 'Sampled dominant color ' + hex + ' from ' + file.name;
+        renderPalette();
+        renderAssets();
+      };
+      img.src = URL.createObjectURL(file);
+    }
+
+    function renderPalette() {
+      const p = $('#palette-display');
+      p.innerHTML = `
+        <div class="swatch" style="background:${palette.primary};color:#fff;">Primary: ${palette.primary}</div>
+        <div class="swatch" style="background:${palette.secondary};color:#000;">Accent: ${palette.secondary}</div>
+        <div class="swatch" style="background:${palette.accent};color:#fff;">Shade: ${palette.accent}</div>
+        <div class="swatch" style="background:${palette.surface};color:#000;">Surface: ${palette.surface}</div>
+      `;
+    }
+
+    // ASSET GENERATION (CANVAS + SVG, ZERO AI)
+    function renderAssets() {
+      const grid = $('#assets-grid');
+      grid.replaceChildren();
+
+      // 1. Hero 16:9 Canvas
+      const heroCard = createAssetCard('Hero Banner 16:9', 'PNG (1920x1080)', () => generateHeroBlob());
+      const heroCvs = document.createElement('canvas');
+      heroCvs.width = 320;
+      heroCvs.height = 180;
+      drawHeroCanvas(heroCvs, 320, 180);
+      heroCard.prepend(heroCvs);
+      grid.append(heroCard);
+
+      // 2. Card Media 4:3 Canvas
+      const cardCard = createAssetCard('Media Card 4:3', 'PNG (1200x900)', () => generateCardBlob());
+      const cardCvs = document.createElement('canvas');
+      cardCvs.width = 320;
+      cardCvs.height = 240;
+      drawCardCanvas(cardCvs, 320, 240);
+      cardCard.prepend(cardCvs);
+      grid.append(cardCard);
+
+      // 3. OG Social Share Card (1200x630)
+      const ogCard = createAssetCard('OG Share Image', 'PNG (1200x630)', () => generateOgBlob());
+      const ogCvs = document.createElement('canvas');
+      ogCvs.width = 320;
+      ogCvs.height = 168;
+      drawOgCanvas(ogCvs, 320, 168);
+      ogCard.prepend(ogCvs);
+      grid.append(ogCard);
+
+      // 4. Favicon & Web Icons (SVG)
+      const svgCard = createAssetCard('Vector Favicon', 'SVG (32x32)', () => generateFaviconBlob());
+      const svgBox = document.createElement('div');
+      svgBox.className = 'pattern-box';
+      svgBox.innerHTML = generateFaviconSvg(120);
+      svgCard.prepend(svgBox);
+      grid.append(svgCard);
+
+      // 5. Blueprint Pattern (SVG)
+      const patCard = createAssetCard('Blueprint Pattern', 'SVG Pattern', () => generatePatternBlob());
+      const patBox = document.createElement('div');
+      patBox.className = 'pattern-box';
+      patBox.innerHTML = generatePatternSvg();
+      patCard.prepend(patBox);
+      grid.append(patCard);
+    }
+
+    function createAssetCard(title, subtitle, downloadFn) {
+      const card = document.createElement('div');
+      card.className = 'asset-card';
+      card.innerHTML = `
+        <strong>${title}</strong>
+        <span>${subtitle}</span>
+      `;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = 'DOWNLOAD ASSET ↓';
+      btn.onclick = async () => {
+        const blob = await downloadFn();
+        const ext = subtitle.includes('SVG') ? '.svg' : '.png';
+        dl(blob, title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + ext);
+      };
+      card.append(btn);
+      return card;
+    }
+
+    function drawHeroCanvas(cvs, w, h) {
+      const ctx = cvs.getContext('2d');
+      ctx.fillStyle = palette.surface;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = palette.secondary;
+      ctx.fillRect(w * 0.1, h * 0.2, w * 0.8, h * 0.6);
+
+      ctx.strokeStyle = palette.primary;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(w * 0.1, h * 0.2, w * 0.8, h * 0.6);
+
+      ctx.beginPath();
+      ctx.moveTo(w * 0.1, h * 0.2);
+      ctx.lineTo(w * 0.9, h * 0.8);
+      ctx.moveTo(w * 0.9, h * 0.2);
+      ctx.lineTo(w * 0.1, h * 0.8);
+      ctx.stroke();
+
+      ctx.fillStyle = palette.primary;
+      ctx.font = 'bold ' + Math.round(h * 0.1) + 'px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('16:9 HERO BANNER', w / 2, h / 2);
+    }
+
+    function drawCardCanvas(cvs, w, h) {
+      const ctx = cvs.getContext('2d');
+      ctx.fillStyle = palette.surface;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = palette.primary;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(w * 0.08, h * 0.08, w * 0.84, h * 0.84);
+
+      ctx.fillStyle = palette.secondary;
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, h * 0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = palette.primary;
+      ctx.font = 'bold ' + Math.round(h * 0.08) + 'px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('4:3 CARD COMPOSITION', w / 2, h * 0.85);
+    }
+
+    function drawOgCanvas(cvs, w, h) {
+      const ctx = cvs.getContext('2d');
+      ctx.fillStyle = palette.primary;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = palette.secondary;
+      ctx.fillRect(16, 16, w - 32, h - 32);
+
+      ctx.fillStyle = palette.primary;
+      ctx.font = 'bold ' + Math.round(h * 0.12) + 'px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('OG SOCIAL BANNER', 36, h * 0.45);
+      ctx.font = 'bold ' + Math.round(h * 0.07) + 'px sans-serif';
+      ctx.fillText(currentArchetype.name.toUpperCase(), 36, h * 0.65);
+    }
+
+    function generateFaviconSvg(size = 32) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="32" height="32" rx="4" fill="${palette.primary}"/>
+        <rect x="6" y="6" width="20" height="20" fill="${palette.secondary}"/>
+        <path d="M10 16L14 20L22 12" stroke="${palette.primary}" stroke-width="3" stroke-linecap="square"/>
+      </svg>`;
+    }
+
+    function generatePatternSvg() {
+      return `<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="${palette.secondary}" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="${palette.surface}"/>
+        <rect width="100%" height="100%" fill="url(#grid)" opacity="0.4"/>
+      </svg>`;
+    }
+
+    async function generateHeroBlob() {
+      const c = document.createElement('canvas');
+      c.width = 1920; c.height = 1080;
+      drawHeroCanvas(c, 1920, 1080);
+      return new Promise(res => c.toBlob(res, 'image/png'));
+    }
+
+    async function generateCardBlob() {
+      const c = document.createElement('canvas');
+      c.width = 1200; c.height = 900;
+      drawCardCanvas(c, 1200, 900);
+      return new Promise(res => c.toBlob(res, 'image/png'));
+    }
+
+    async function generateOgBlob() {
+      const c = document.createElement('canvas');
+      c.width = 1200; c.height = 630;
+      drawOgCanvas(c, 1200, 630);
+      return new Promise(res => c.toBlob(res, 'image/png'));
+    }
+
+    function generateFaviconBlob() {
+      return new Blob([generateFaviconSvg(32)], {type: 'image/svg+xml'});
+    }
+
+    function generatePatternBlob() {
+      return new Blob([generatePatternSvg()], {type: 'image/svg+xml'});
+    }
+
+    function dl(blob, name) {
+      const a = document.createElement('a');
+      const u = URL.createObjectURL(blob);
+      a.href = u;
+      a.download = name;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 30000);
+    }
+
+    // TAB 2: EXPORT & AI BLUEPRINT
+    function buildBlueprintPrompt() {
+      return `# AI WIREFRAME BLUEPRINT & EXECUTION DIRECTIVE
+
+> ROLE: You are an expert front-end architect and senior design director.
+> MANDATE: Implement the following website or web app conforming STRICTLY to the specified responsive layout archetype and design tokens.
+> DO NOT invent alternative layouts, random gradients, or generic templates. Follow this structural wireframe.
+
+## 1. Selected Structural Archetype
+- **Layout Name:** ${currentArchetype.name}
+- **Archetype ID:** ${currentArchetype.id}
+- **Structural Concept:** ${currentArchetype.desc}
+- **Workspace Skill:** \`/naked-wireframe-studio\`
+
+## 2. Design Tokens & Palette
+- **Primary Ink:** \`${palette.primary}\`
+- **Secondary Accent:** \`${palette.secondary}\`
+- **Accent Shade:** \`${palette.accent}\`
+- **Surface Background:** \`${palette.surface}\`
+
+## 3. Responsive Breakpoint Rules
+- **Mobile (320px - 480px):** Single-column vertical flow, tap targets ≥ 48px, horizontal scroll strictly prohibited.
+- **Tablet (768px):** 2-column adaptive grid, preserved hierarchy.
+- **Desktop (1024px - 1440px+):** Full multi-column CSS Grid and Flexbox composition as specified.
+
+## 4. Typography & Accessibility
+- **Zero Microscopic Text:** Body copy must be ≥16px (prefer 18-20px). Labels must never fall below 16px.
+- **High Contrast:** All text must exceed a 10:1 or 7:1 contrast ratio against its background.
+- **Buttons:** Short, punchy labels (1-2 words).
+
+## 5. Working Reference Skeleton
+\`\`\`html
+${currentArchetype.html}
+\`\`\`
+
+**FINAL COMMAND: Implement this exact layout now.**
+`;
+    }
+
+    function updateBlueprint() {
+      $('#blueprint-preview').textContent = buildBlueprintPrompt();
+    }
+
+    async function copyBlueprint() {
+      try {
+        await navigator.clipboard.writeText(buildBlueprintPrompt());
+        $('#export-status').textContent = 'AI Blueprint prompt copied to clipboard.';
+      } catch {
+        $('#export-status').textContent = 'Please select and copy the prompt text manually.';
+      }
+    }
+
+    function downloadHtml() {
+      const blob = new Blob([currentArchetype.html], {type: 'text/html;charset=utf-8'});
+      dl(blob, currentArchetype.id + '-wireframe.html');
+      $('#export-status').textContent = 'Downloaded ' + currentArchetype.id + '-wireframe.html';
+    }
+
+    async function downloadZip() {
+      $('#export-status').textContent = 'Compiling ZIP bundle with responsive code and assets...';
+      try {
+        const heroBlob = await generateHeroBlob();
+        const cardBlob = await generateCardBlob();
+        const ogBlob = await generateOgBlob();
+
+        const heroBuf = new Uint8Array(await heroBlob.arrayBuffer());
+        const cardBuf = new Uint8Array(await cardBlob.arrayBuffer());
+        const ogBuf = new Uint8Array(await ogBlob.arrayBuffer());
+
+        const zipFiles = {
+          'index.html': currentArchetype.html,
+          'WIRE_BLUEPRINT.md': buildBlueprintPrompt(),
+          'README.md': `# ${currentArchetype.name}\n\nResponsive Wireframe & Asset Kit generated by NAKED. Wireframe Studio.\n${credit}\n`,
+          'assets/hero-16x9.png': heroBuf,
+          'assets/card-4x3.png': cardBuf,
+          'assets/og-social-card.png': ogBuf,
+          'assets/favicon.svg': generateFaviconSvg(32),
+          'assets/pattern-blueprint.svg': generatePatternSvg()
+        };
+
+        const archive = zip(zipFiles);
+        dl(archive, currentArchetype.id + '-bundle.zip');
+        $('#export-status').textContent = 'Downloaded ' + currentArchetype.id + '-bundle.zip (Code + Assets).';
+      } catch (err) {
+        $('#export-status').textContent = 'Error compiling bundle: ' + err.message;
+      }
+    }
+
+    // Init
+    renderArchetypes();
+    renderPalette();
+    renderAssets();
+  </script>
+</body>
+</html>
