@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>NAKED. — Site Template Builder / 07</title>
+  <link rel="stylesheet" href="../../naked.css">
+  <style>
+    :root {
+      --builder-coral: #f43f5e;
+      --builder-light: #fff1f2;
+      --builder-border: #111111;
+      --ink: #111111;
+      --paper: #ffffff;
+      --radius: 8px;
+    }
+
+    body.site-builder-tool {
+      background: #f8fafc;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    /* Top Sticky Header */
+    header.tool-header {
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      border-bottom: 2.5px solid var(--builder-border);
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .top-bar {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand {
+      font-size: 26px;
+      font-weight: 950;
+      letter-spacing: -0.06em;
+      text-decoration: none;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .brand small {
+      display: block;
+      font-size: 13.5px;
+      color: var(--builder-coral);
+      font-weight: 850;
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+    }
+
+    .nav-link-btn {
+      border: 2px solid var(--builder-border);
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 850;
+      font-size: 14.5px;
+      padding: 8px 14px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .nav-link-btn:hover {
+      background: var(--builder-light);
+      border-color: var(--builder-coral);
+    }
+
+    /* Shell & Layout */
+    .builder-shell {
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .hero-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 950;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin: 0;
+    }
+
+    .hero-banner p {
+      font-size: 18px;
+      color: #4b5563;
+      margin: 0;
+      max-width: 720px;
+    }
+
+    /* Two Columns Configurator Grid */
+    .config-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 840px) {
+      .config-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-card {
+      background: #ffffff;
+      border: 2.5px solid var(--builder-border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 12px;
+    }
+
+    .panel-head h2 {
+      font-size: 20px;
+      font-weight: 900;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-badge {
+      background: var(--builder-light);
+      border: 1.5px solid var(--builder-coral);
+      color: var(--builder-coral);
+      font-size: 12px;
+      font-weight: 850;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Block Selection Checklist */
+    .block-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .block-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 2px solid #e5e7eb;
+      padding: 12px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+      background: #ffffff;
+    }
+
+    .block-row:hover {
+      border-color: var(--builder-coral);
+      background: #fffafa;
+    }
+
+    .block-row.selected {
+      border-color: var(--builder-border);
+      background: #fdf2f4;
+      font-weight: 900;
+    }
+
+    .block-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .block-name {
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .block-desc {
+      font-size: 13.5px;
+      color: #6b7280;
+    }
+
+    .block-check {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--builder-border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      flex: none;
+    }
+
+    .block-row.selected .block-check {
+      background: var(--builder-coral);
+      border-color: var(--builder-coral);
+      color: #ffffff;
+    }
+
+    /* Visual Reference Upload & Palette */
+    .drop-zone {
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drop-zone:hover {
+      border-color: var(--builder-coral);
+      background: #fff9fa;
+    }
+
+    .drop-zone input[type="file"] {
+      display: none;
+    }
+
+    .palette-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .swatch {
+      height: 48px;
+      border-radius: 6px;
+      border: 2px solid var(--builder-border);
+      display: flex;
+      align-items: flex-end;
+      padding: 4px 6px;
+      font-size: 11px;
+      font-family: monospace;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+
+    .preset-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .btn-preset {
+      border: 1.5px solid #d1d5db;
+      background: #ffffff;
+      font-size: 13.5px;
+      font-weight: 850;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-preset:hover {
+      border-color: var(--builder-coral);
+      background: var(--builder-light);
+    }
+
+    /* Live Preview Section */
+    .preview-section {
+      background: #ffffff;
+      border: 2.5px solid var(--builder-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .viewport-toggle {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-view {
+      border: 2px solid var(--builder-border);
+      background: #ffffff;
+      font-size: 13.5px;
+      font-weight: 850;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-view.active {
+      background: var(--builder-border);
+      color: #ffffff;
+    }
+
+    .preview-stage {
+      background: #111827;
+      border: 2px solid var(--builder-border);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      min-height: 440px;
+      overflow: hidden;
+    }
+
+    .preview-frame {
+      background: #ffffff;
+      border: 2px solid #000000;
+      border-radius: 6px;
+      width: 100%;
+      height: 480px;
+      transition: width 0.25s ease;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Live Preview Internal Layout Elements */
+    .pv-nav {
+      background: #ffffff;
+      border-bottom: 2px solid #111111;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .pv-hero {
+      padding: 36px 24px;
+      text-align: center;
+      border-bottom: 2px solid #e5e7eb;
+      background: radial-gradient(circle at 50% 30%, var(--prev-light, #fff1f2) 0%, #ffffff 80%);
+    }
+
+    .pv-bento {
+      padding: 28px 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .pv-bento-card {
+      background: #f8fafc;
+      border: 1.5px solid #111111;
+      padding: 14px;
+      border-radius: 6px;
+    }
+
+    .pv-kpi {
+      padding: 24px 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: #111827;
+      color: #ffffff;
+      text-align: center;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .pv-contact {
+      padding: 28px 20px;
+      background: #ffffff;
+      text-align: center;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .pv-footer {
+      padding: 16px;
+      background: #f8fafc;
+      border-top: 2px solid #111111;
+      text-align: center;
+      font-size: 13px;
+      margin-top: auto;
+    }
+
+    /* Actions Panel */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .actions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-action-big {
+      border: 2.5px solid var(--builder-border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 900;
+      padding: 16px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      transition: all 0.15s ease;
+      min-height: 84px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .btn-action-big:hover {
+      background: var(--builder-light);
+      border-color: var(--builder-coral);
+      transform: translateY(-2px);
+    }
+
+    .btn-action-big.btn-primary {
+      background: var(--builder-coral);
+      color: #ffffff;
+      border-color: var(--builder-coral);
+    }
+
+    .btn-action-big.btn-primary:hover {
+      background: #e11d48;
+      border-color: #e11d48;
+    }
+
+    .btn-sub {
+      font-size: 13px;
+      font-weight: normal;
+      opacity: 0.9;
+    }
+
+    /* Toast Notification */
+    .toast-pill {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #111111;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 15px;
+      font-weight: 900;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s cubic-bezier(0.1, 1, 0.1, 1), opacity 0.25s ease;
+    }
+
+    .toast-pill.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer.app-footer {
+      border-top: 2px solid var(--builder-border);
+      background: #ffffff;
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 14.5px;
+      color: #64748b;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body class="site-builder-tool">
+
+  <!-- Top Navigation Header -->
+  <header class="tool-header">
+    <div class="top-bar">
+      <div class="brand-group">
+        <a class="brand" href="../../index.html">
+          NAKED.
+          <small>SITE TEMPLATE BUILDER / 07</small>
+        </a>
+      </div>
+      <a class="nav-link-btn" href="../../index.html">← TUTTI I TOOL</a>
+    </div>
+  </header>
+
+  <!-- Main Work Area -->
+  <main class="builder-shell">
+    
+    <div class="hero-banner">
+      <h1>Componi il Tuo Template Web</h1>
+      <p>Scegli i blocchi, campiona la tua palette grafica e genera in un click l'HTML pronto e il kit AI da dare in pasto a ChatGPT o Claude.</p>
+    </div>
+
+    <!-- 2 Columns: Blocks & Styling -->
+    <div class="config-grid">
+      
+      <!-- Panel 1: Struttura dei Blocchi -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <h2>1. Blocchi della Pagina</h2>
+          <span class="panel-badge" id="block-counter">4 SELEZIONATI</span>
+        </div>
+
+        <div class="block-list" id="block-list">
+          <div class="block-row selected" data-block="nav">
+            <div class="block-info">
+              <span class="block-name">Navbar Fissa Sticky</span>
+              <span class="block-desc">Logo, link alle sezioni e pulsante CTA primario</span>
+            </div>
+            <div class="block-check">✓</div>
+          </div>
+
+          <div class="block-row selected" data-block="hero">
+            <div class="block-info">
+              <span class="block-name">Hero Section ad Alto Impatto</span>
+              <span class="block-desc">Titolo cubitale, sottotitolo persuasivo e 2 bottoni d'azione</span>
+            </div>
+            <div class="block-check">✓</div>
+          </div>
+
+          <div class="block-row selected" data-block="bento">
+            <div class="block-info">
+              <span class="block-name">Griglia Bento Features (3 Tessere)</span>
+              <span class="block-desc">Tessere asimmetriche con contrasto elevato e icone</span>
+            </div>
+            <div class="block-check">✓</div>
+          </div>
+
+          <div class="block-row" data-block="kpi">
+            <div class="block-info">
+              <span class="block-name">Numeri & Metriche Forensi</span>
+              <span class="block-desc">Statistiche chiave ingrandite (>48px) per prova d'autorità</span>
+            </div>
+            <div class="block-check">✓</div>
+          </div>
+
+          <div class="block-row" data-block="contact">
+            <div class="block-info">
+              <span class="block-name">Modulo Contatti Funzionante</span>
+              <span class="block-desc">Campi input ampi touch-first e feedback visivo</span>
+            </div>
+            <div class="block-check">✓</div>
+          </div>
+
+          <div class="block-row selected" data-block="footer">
+            <div class="block-info">
+              <span class="block-name">Footer Editoriale Essenziale</span>
+              <span class="block-desc">Copyright, crediti e navigazione rapida</span>
+            </div>
+            <div class="block-check">✓</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 2: Stile, Colori & Reference Image -->
+      <section class="panel-card">
+        <div class="panel-head">
+          <h2>2. Stile Visivo & Reference</h2>
+          <span class="panel-badge">CANVAS SAMPLER</span>
+        </div>
+
+        <div class="drop-zone" id="drop-zone">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span style="font-weight:900; font-size:15px;">Trascina un'immagine di riferimento</span>
+          <span style="font-size:13.5px; color:#64748b;">oppure clicca per campionare i colori reali</span>
+          <input type="file" id="image-file" accept="image/*">
+        </div>
+
+        <div>
+          <span style="font-size:13px; font-weight:850; text-transform:uppercase; color:#64748b; letter-spacing:0.04em;">Palette Attiva (Estratta o Scelta)</span>
+          <div class="palette-row" id="palette-swatches">
+            <div class="swatch" id="swatch-accent" style="background:#f43f5e;">#f43f5e</div>
+            <div class="swatch" id="swatch-ink" style="background:#111111;">#111111</div>
+            <div class="swatch" id="swatch-light" style="background:#fff1f2; color:#111; text-shadow:none;">#fff1f2</div>
+            <div class="swatch" id="swatch-bg" style="background:#ffffff; color:#111; text-shadow:none;">#ffffff</div>
+          </div>
+        </div>
+
+        <div>
+          <span style="font-size:13px; font-weight:850; text-transform:uppercase; color:#64748b; letter-spacing:0.04em;">Palette Veloci NAKED:</span>
+          <div class="preset-chips">
+            <button class="btn-preset" data-colors="#f43f5e,#111111,#fff1f2,#ffffff">Coral Energetic</button>
+            <button class="btn-preset" data-colors="#245ee6,#111111,#eff4ff,#ffffff">BDC Royal Blue</button>
+            <button class="btn-preset" data-colors="#52e5cf,#0b111e,#e0fbf7,#ffffff">Neon Mint</button>
+            <button class="btn-preset" data-colors="#ffb36b,#111111,#fff7ed,#ffffff">Warm Amber</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Live Preview Interactive Section -->
+    <section class="preview-section">
+      <div class="preview-header">
+        <div>
+          <h2 style="margin:0; font-size:20px; font-weight:900;">3. Anteprima Reale del Template Composto</h2>
+          <span style="font-size:14px; color:#64748b;">Si aggiorna istantaneamente in base ai blocchi e colori scelti</span>
+        </div>
+        <div class="viewport-toggle">
+          <button class="btn-view" data-width="390px">📱 MOBILE</button>
+          <button class="btn-view" data-width="768px">💻 TABLET</button>
+          <button class="btn-view active" data-width="100%">🖥️ DESKTOP</button>
+        </div>
+      </div>
+
+      <div class="preview-stage">
+        <div class="preview-frame" id="preview-frame">
+          <!-- Live generated HTML preview elements -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Export Actions -->
+    <section class="actions-grid">
+      <button class="btn-action-big btn-primary" id="btn-download-html">
+        <span>⬇️ SCARICA TEMPLATE HTML</span>
+        <span class="btn-sub">Singolo file autonomo, pronto da aprire</span>
+      </button>
+
+      <button class="btn-action-big" id="btn-download-zip">
+        <span>📦 SCARICA KIT ZIP PER AI</span>
+        <span class="btn-sub">Codice + Blueprint + Specifica pronta</span>
+      </button>
+
+      <button class="btn-action-big" id="btn-copy-prompt">
+        <span>📋 COPIA PROMPT AUTO-ATTIVANTE</span>
+        <span class="btn-sub">Incolla in ChatGPT o Claude per riempire i testi</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Floating Toast Notification -->
+  <div class="toast-pill" id="toast-pill" role="status" aria-live="polite">
+    Prompt per l'AI copiato negli appunti!
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    Local-first. Standalone. Zero-tracking.<br>
+    Made with love in Milan by emanuelebdc.com. Personal-use license; all rights reserved.
+  </footer>
+
+  <script>
+    /* ====================================================================
+       1. PURE JS STANDARD PKZIP GENERATOR ENGINE (ZERO DEPENDENCIES)
+       ==================================================================== */
+    const enc = new TextEncoder();
+    const table = Uint32Array.from({length: 256}, (_, i) => {
+      for (let k = 0; k < 8; k++) i = i & 1 ? 0xedb88320 ^ (i >>> 1) : i >>> 1;
+      return i >>> 0;
+    });
+
+    function crc(b) {
+      let c = 0xffffffff;
+      for (let x of b) c = table[(c ^ x) & 255] ^ (c >>> 8);
+      return (c ^ 0xffffffff) >>> 0;
+    }
+
+    function createZip(files) {
+      let parts = [], central = [], offset = 0, cs = 0;
+      for (let [name, v] of Object.entries(files)) {
+        let n = enc.encode(name);
+        let b = typeof v === 'string' ? enc.encode(v) : (v instanceof Uint8Array ? v : new Uint8Array(v));
+        let c = crc(b);
+        let l = new Uint8Array(30 + n.length), d = new DataView(l.buffer);
+        d.setUint32(0, 0x04034b50, true);
+        d.setUint16(4, 20, true);
+        d.setUint16(6, 0x800, true);
+        d.setUint16(14, c, true);
+        d.setUint16(18, b.length, true);
+        d.setUint16(22, b.length, true);
+        d.setUint16(26, n.length, true);
+        l.set(n, 30);
+
+        let h = new Uint8Array(46 + n.length), e = new DataView(h.buffer);
+        e.setUint32(0, 0x02014b50, true);
+        e.setUint16(4, 20, true);
+        e.setUint16(6, 20, true);
+        e.setUint16(8, 0x800, true);
+        e.setUint32(16, c, true);
+        e.setUint32(20, b.length, true);
+        e.setUint32(24, b.length, true);
+        e.setUint16(28, n.length, true);
+        e.setUint32(42, offset, true);
+        h.set(n, 46);
+
+        parts.push(l, b);
+        central.push(h);
+        offset += l.length + b.length;
+        cs += h.length;
+      }
+      let end = new Uint8Array(22), d = new DataView(end.buffer);
+      d.setUint32(0, 0x06054b50, true);
+      d.setUint16(8, central.length, true);
+      d.setUint16(10, central.length, true);
+      d.setUint32(12, cs, true);
+      d.setUint32(16, offset, true);
+      return new Blob([...parts, ...central, end], {type: 'application/zip'});
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 200);
+    }
+
+    /* ====================================================================
+       2. STATE: BLOCKS, COLORS & LIVE RENDERING
+       ==================================================================== */
+    const state = {
+      blocks: {
+        nav: true,
+        hero: true,
+        bento: true,
+        kpi: false,
+        contact: false,
+        footer: true
+      },
+      colors: {
+        accent: '#f43f5e',
+        ink: '#111111',
+        light: '#fff1f2',
+        bg: '#ffffff'
+      }
+    };
+
+    const blockList = document.getElementById('block-list');
+    const blockCounter = document.getElementById('block-counter');
+    const previewFrame = document.getElementById('preview-frame');
+    const toast = document.getElementById('toast-pill');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function updatePreview() {
+      const b = state.blocks;
+      const c = state.colors;
+
+      const activeCount = Object.values(b).filter(Boolean).length;
+      blockCounter.textContent = `${activeCount} SELEZIONATI`;
+
+      let html = '';
+
+      if (b.nav) {
+        html += `
+          <div class="pv-nav" style="border-bottom-color:${c.ink};">
+            <strong style="font-size:17px; letter-spacing:-0.03em;">BRAND.</strong>
+            <div style="display:flex; gap:12px; font-size:13px; font-weight:800;">
+              <span>Servizi</span>
+              <span>Progetti</span>
+              <span style="background:${c.accent}; color:#fff; padding:3px 8px; border-radius:4px;">Contatti</span>
+            </div>
+          </div>
+        `;
+      }
+
+      if (b.hero) {
+        html += `
+          <div class="pv-hero" style="background: radial-gradient(circle at 50% 30%, ${c.light} 0%, ${c.bg} 85%);">
+            <span style="font-size:12px; font-weight:900; color:${c.accent}; letter-spacing:0.08em;">✦ LA TUA VISIONE DIGITALE</span>
+            <h1 style="font-size:26px; font-weight:950; margin:10px 0 8px; color:${c.ink}; line-height:1.15;">
+              Costruiamo il Tuo Prossimo Progetto.
+            </h1>
+            <p style="font-size:14px; color:#4b5563; margin:0 auto 16px; max-width:440px;">
+              Un'interfaccia elegante, responsive e ad alto contrasto concepita per massimizzare l'impatto.
+            </p>
+            <div style="display:flex; justify-content:center; gap:8px;">
+              <button style="background:${c.accent}; color:#fff; border:none; padding:8px 16px; font-weight:900; border-radius:4px; font-size:13px;">INIZIA ORA ➔</button>
+              <button style="background:#fff; border:1.5px solid ${c.ink}; color:${c.ink}; padding:8px 14px; font-weight:900; border-radius:4px; font-size:13px;">SCOPRI DI PIÙ</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (b.bento) {
+        html += `
+          <div class="pv-bento">
+            <div class="pv-bento-card" style="border-color:${c.ink};">
+              <span style="font-size:11px; font-weight:900; color:${c.accent};">01 / ARCHITETTURA</span>
+              <h3 style="font-size:15px; margin:4px 0 6px; font-weight:900; color:${c.ink};">Zero Backend</h3>
+              <p style="font-size:12px; margin:0; color:#555;">Tutto eseguito direttamente nel browser senza server.</p>
+            </div>
+            <div class="pv-bento-card" style="border-color:${c.ink}; background:${c.light};">
+              <span style="font-size:11px; font-weight:900; color:${c.accent};">02 / ERGONOMIA</span>
+              <h3 style="font-size:15px; margin:4px 0 6px; font-weight:900; color:${c.ink};">Alto Contrasto</h3>
+              <p style="font-size:12px; margin:0; color:#555;">Rapporto >10:1 e testi mai sotto i 16px.</p>
+            </div>
+            <div class="pv-bento-card" style="border-color:${c.ink};">
+              <span style="font-size:11px; font-weight:900; color:${c.accent};">03 / VELOCITÀ</span>
+              <h3 style="font-size:15px; margin:4px 0 6px; font-weight:900; color:${c.ink};">1 File Unico</h3>
+              <p style="font-size:12px; margin:0; color:#555;">Nessuna dipendenza pesante: apri e funziona.</p>
+            </div>
+          </div>
+        `;
+      }
+
+      if (b.kpi) {
+        html += `
+          <div class="pv-kpi" style="background:#111827;">
+            <div>
+              <div style="font-size:24px; font-weight:950; color:${c.accent};">>12:1</div>
+              <div style="font-size:11px; text-transform:uppercase;">Contrasto Visivo</div>
+            </div>
+            <div>
+              <div style="font-size:24px; font-weight:950; color:#ffffff;">100%</div>
+              <div style="font-size:11px; text-transform:uppercase;">Client-Side</div>
+            </div>
+            <div>
+              <div style="font-size:24px; font-weight:950; color:${c.accent};">0 ms</div>
+              <div style="font-size:11px; text-transform:uppercase;">Latenza Server</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (b.contact) {
+        html += `
+          <div class="pv-contact">
+            <h3 style="font-size:18px; font-weight:950; margin:0 0 6px; color:${c.ink};">Parliamo del Tuo Progetto</h3>
+            <p style="font-size:13px; color:#555; margin:0 0 14px;">Compila il form per richiedere informazioni immediate.</p>
+            <div style="max-width:320px; margin:auto; display:flex; flex-direction:column; gap:8px;">
+              <input type="text" placeholder="Nome completo" style="padding:8px 10px; border:1.5px solid ${c.ink}; font-size:13px; border-radius:4px;" readonly>
+              <input type="email" placeholder="La tua email" style="padding:8px 10px; border:1.5px solid ${c.ink}; font-size:13px; border-radius:4px;" readonly>
+              <button style="background:${c.ink}; color:#fff; border:none; padding:10px; font-weight:900; border-radius:4px; font-size:13px;">INVIA RICHIESTA ➔</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (b.footer) {
+        html += `
+          <div class="pv-footer" style="border-top-color:${c.ink};">
+            Made with love in Milan by emanuelebdc.com. All rights reserved.
+          </div>
+        `;
+      }
+
+      previewFrame.innerHTML = html;
+    }
+
+    // Block row click toggles
+    blockList.addEventListener('click', (e) => {
+      const row = e.target.closest('.block-row');
+      if (!row) return;
+      const key = row.getAttribute('data-block');
+      state.blocks[key] = !state.blocks[key];
+      row.classList.toggle('selected', state.blocks[key]);
+      updatePreview();
+    });
+
+    // Viewport Toggle
+    document.querySelectorAll('.btn-view').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.btn-view').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        previewFrame.style.width = btn.getAttribute('data-width');
+      });
+    });
+
+    // Color Swatch updates
+    function setPalette(accent, ink, light, bg) {
+      state.colors = { accent, ink, light, bg };
+      document.getElementById('swatch-accent').style.background = accent;
+      document.getElementById('swatch-accent').textContent = accent;
+      document.getElementById('swatch-ink').style.background = ink;
+      document.getElementById('swatch-ink').textContent = ink;
+      document.getElementById('swatch-light').style.background = light;
+      document.getElementById('swatch-light').textContent = light;
+      document.getElementById('swatch-bg').style.background = bg;
+      document.getElementById('swatch-bg').textContent = bg;
+      updatePreview();
+    }
+
+    document.querySelectorAll('.btn-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [accent, ink, light, bg] = btn.getAttribute('data-colors').split(',');
+        setPalette(accent, ink, light, bg);
+        showToast(`Palette impostata: ${btn.textContent}`);
+      });
+    });
+
+    // Canvas image color extraction
+    const dropZone = document.getElementById('drop-zone');
+    const imageInput = document.getElementById('image-file');
+
+    dropZone.addEventListener('click', () => imageInput.click());
+
+    imageInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      sampleImageColors(file);
+    });
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.style.borderColor = '#f43f5e';
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.style.borderColor = '#cbd5e1';
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.style.borderColor = '#cbd5e1';
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        sampleImageColors(file);
+      }
+    });
+
+    function sampleImageColors(file) {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 100;
+        canvas.height = 100;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, 100, 100);
+        const data = ctx.getImageData(0, 0, 100, 100).data;
+
+        // Sample dominant color
+        let r = 0, g = 0, b = 0, count = 0;
+        for (let i = 0; i < data.length; i += 16) {
+          r += data[i];
+          g += data[i + 1];
+          b += data[i + 2];
+          count++;
+        }
+        r = Math.round(r / count);
+        g = Math.round(g / count);
+        b = Math.round(b / count);
+
+        const hex = "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        setPalette(hex, '#111111', '#f8fafc', '#ffffff');
+        showToast(`Colore estratto con successo: ${hex}`);
+      };
+      img.src = URL.createObjectURL(file);
+    }
+
+    /* ====================================================================
+       3. GENERAZIONE TEMPLATE HTML & PROMPT EXPORT
+       ==================================================================== */
+    function buildFullTemplateHtml() {
+      const b = state.blocks;
+      const c = state.colors;
+
+      return `<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Mio Nuovo Sito Web</title>
+  <style>
+    :root {
+      --accent: ${c.accent};
+      --ink: ${c.ink};
+      --light: ${c.light};
+      --bg: ${c.bg};
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    header.site-nav {
+      position: sticky; top: 0; background: #ffffff;
+      border-bottom: 2px solid var(--ink);
+      padding: 14px 24px; display: flex; align-items: center; justify-content: space-between;
+      z-index: 50;
+    }
+    .hero {
+      padding: 70px 24px; text-align: center;
+      background: radial-gradient(circle at 50% 30%, var(--light) 0%, var(--bg) 85%);
+      border-bottom: 2px solid var(--ink);
+    }
+    .hero h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 950; letter-spacing: -0.04em; margin: 12px 0 14px; }
+    .hero p { font-size: 18px; color: #4b5563; max-width: 640px; margin: 0 auto 24px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 12px 24px; font-weight: 900; font-size: 15px; border-radius: 4px; text-decoration: none; cursor: pointer; }
+    .btn-primary { background: var(--accent); color: #fff; border: none; }
+    .btn-secondary { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+    .bento-section { max-width: 1040px; margin: 50px auto; padding: 0 20px; }
+    .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .bento-card { background: #f8fafc; border: 2px solid var(--ink); border-radius: 8px; padding: 24px; }
+    .kpi-section { background: #111827; color: #fff; padding: 50px 24px; border-bottom: 2px solid var(--ink); }
+    .kpi-grid { max-width: 900px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; text-align: center; }
+    .kpi-val { font-size: 44px; font-weight: 950; color: var(--accent); }
+    .contact-section { max-width: 500px; margin: 60px auto; padding: 0 20px; text-align: center; }
+    .form-group { margin-bottom: 12px; }
+    .form-group input { width: 100%; padding: 12px; border: 2px solid var(--ink); border-radius: 4px; font-size: 16px; }
+    footer { border-top: 2px solid var(--ink); background: #f8fafc; padding: 24px 20px; text-align: center; font-size: 14px; }
+  </style>
+</head>
+<body>
+  ${b.nav ? `
+  <header class="site-nav">
+    <strong>BRAND.</strong>
+    <nav style="display:flex; gap:16px; align-items:center;">
+      <a href="#features" style="color:inherit; text-decoration:none; font-weight:800;">Servizi</a>
+      <a href="#contact" class="btn btn-primary" style="padding:6px 14px; font-size:13px;">Contatti</a>
+    </nav>
+  </header>` : ''}
+
+  ${b.hero ? `
+  <section class="hero">
+    <span style="font-size:13px; font-weight:900; color:var(--accent); letter-spacing:0.08em; text-transform:uppercase;">✦ LA TUA NUOVA PIATTAFORMA</span>
+    <h1>Costruiamo il Tuo Prossimo Progetto.</h1>
+    <p>Un'architettura moderna, responsive ed essenziale, con contrasto elevato e zero dipendenze esterne.</p>
+    <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+      <a href="#contact" class="btn btn-primary">INIZIA ORA ➔</a>
+      <a href="#features" class="btn btn-secondary">SCOPRI DI PIÙ</a>
+    </div>
+  </section>` : ''}
+
+  ${b.bento ? `
+  <section class="bento-section" id="features">
+    <div class="bento-grid">
+      <div class="bento-card">
+        <span style="font-size:12px; font-weight:900; color:var(--accent);">01 / ARCHITETTURA</span>
+        <h3 style="font-size:20px; margin:6px 0 8px; font-weight:900;">Zero Backend</h3>
+        <p>Funziona al 100% in memoria e offline nel browser senza bisogno di database o server complessi.</p>
+      </div>
+      <div class="bento-card" style="background:var(--light);">
+        <span style="font-size:12px; font-weight:900; color:var(--accent);">02 / ERGONOMIA</span>
+        <h3 style="font-size:20px; margin:6px 0 8px; font-weight:900;">Accessibilità >10:1</h3>
+        <p>Progettato per la visione monoculare con testi grandi (>16px) e altissima leggibilità garantita.</p>
+      </div>
+      <div class="bento-card">
+        <span style="font-size:12px; font-weight:900; color:var(--accent);">03 / VELOCITÀ</span>
+        <h3 style="font-size:20px; margin:6px 0 8px; font-weight:900;">Singolo File</h3>
+        <p>Nessun build step: un solo file HTML pronto da deployare ovunque con un click.</p>
+      </div>
+    </div>
+  </section>` : ''}
+
+  ${b.kpi ? `
+  <section class="kpi-section">
+    <div class="kpi-grid">
+      <div>
+        <div class="kpi-val">>12:1</div>
+        <div style="font-weight:850; text-transform:uppercase; font-size:14px; margin-top:4px;">Contrasto Visivo</div>
+      </div>
+      <div>
+        <div class="kpi-val" style="color:#ffffff;">100%</div>
+        <div style="font-weight:850; text-transform:uppercase; font-size:14px; margin-top:4px;">Client-Side</div>
+      </div>
+      <div>
+        <div class="kpi-val">0 ms</div>
+        <div style="font-weight:850; text-transform:uppercase; font-size:14px; margin-top:4px;">Latenza Server</div>
+      </div>
+    </div>
+  </section>` : ''}
+
+  ${b.contact ? `
+  <section class="contact-section" id="contact">
+    <h2 style="font-size:28px; font-weight:950; margin-bottom:8px;">Parliamo del Tuo Progetto</h2>
+    <p style="color:#4b5563; margin-bottom:24px;">Compila il modulo per iniziare a collaborare.</p>
+    <form onsubmit="event.preventDefault(); alert('Messaggio ricevuto!');">
+      <div class="form-group">
+        <input type="text" placeholder="Nome completo" required>
+      </div>
+      <div class="form-group">
+        <input type="email" placeholder="La tua email" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">INVIA RICHIESTA ➔</button>
+    </form>
+  </section>` : ''}
+
+  ${b.footer ? `
+  <footer>
+    Made with love in Milan by emanuelebdc.com. All rights reserved.
+  </footer>` : ''}
+</body>
+</html>`;
+    }
+
+    function buildAiHandoffPrompt() {
+      const activeBlocks = Object.entries(state.blocks).filter(([_, v]) => v).map(([k]) => k).join(', ');
+      return `Agisci come Master Frontend Architect e Web Designer per Emanuele BDC.
+OBIETTIVO: Compila e perfeziona questo sito web responsive generato con il Site Template Builder di NAKED.
+
+BLOCCHI SELEZIONATI: [${activeBlocks}]
+PALETTE COLORI:
+- Primario/Accento: ${state.colors.accent}
+- Testo/Bordi: ${state.colors.ink}
+- Sfondo Chiaro: ${state.colors.light}
+- Sfondo Pagina: ${state.colors.bg}
+
+REQUISITI RIGIDI:
+1. Mantieni rigorosamente il layout a blocchi HTML e le classi fornite.
+2. Sostituisci i testi segnaposto adattandoli al seguente tema/argomento:
+   [INCOLLA QUI IL TUO TESTO O IL TEMA DEL SITO]
+3. Rispetta gli standard di accessibilità: contrasto elevatissimo (>10:1), caratteri base mai sotto 16px.
+4. Consegna subito il codice completo in un unico file HTML senza omissioni.`;
+    }
+
+    // Export Buttons Click Handlers
+    document.getElementById('btn-download-html').addEventListener('click', () => {
+      const html = buildFullTemplateHtml();
+      const blob = new Blob([html], { type: 'text/html' });
+      downloadBlob(blob, 'mio-template-sito.html');
+      showToast('Template HTML scaricato con successo!');
+    });
+
+    document.getElementById('btn-download-zip').addEventListener('click', () => {
+      const html = buildFullTemplateHtml();
+      const promptText = buildAiHandoffPrompt();
+      const readme = `# NAKED SITE TEMPLATE KIT\n\nQuesto kit contiene il template HTML pronto e le istruzioni AI.\n\n## COME USARLO:\n1. Apri index.html per visualizzare il sito.\n2. Trascina questo file o incolla AI_PROMPT.txt in ChatGPT/Claude per generare i contenuti definitivi.\n\nMade with love in Milan by emanuelebdc.com.`;
+
+      const files = {
+        'index.html': html,
+        'AI_PROMPT.txt': promptText,
+        'README.md': readme
+      };
+
+      const zipBlob = createZip(files);
+      downloadBlob(zipBlob, 'NAKED-SITE-BUILD-KIT.zip');
+      showToast('Pacchetto ZIP scaricato con successo!');
+    });
+
+    document.getElementById('btn-copy-prompt').addEventListener('click', () => {
+      const promptText = buildAiHandoffPrompt();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(promptText).then(() => {
+          showToast('Prompt AI copiato! Incollalo in ChatGPT o Claude.');
+        }).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = promptText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Prompt AI copiato! Incollalo in ChatGPT o Claude.');
+        });
+      }
+    });
+
+    // Initial render
+    updatePreview();
+  </script>
+</body>
+</html>

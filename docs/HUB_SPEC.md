@@ -9,7 +9,7 @@ Purpose: personal creative/operational workbench that converts ideas and existin
 | Instant UX 1.0 | `site/tools/instant-ux/index.html` | Visual reference & mockup to sampled color palette, design DNA & 1-click Master Prompt | Active in portal |
 | Prompt to App Studio 2.0 | `site/tools/prompt-to-app/index.html` | Raw prompt to full agentic build-kit & ZIP compiler | Active in portal |
 | Wireframe & Asset Studio 1.0 | `site/tools/wireframe-studio/index.html` | 10 curated responsive layout wireframes & deterministic asset generator (zero AI) | Active in portal |
-| AI Command Deck 1.0 | `site/tools/command-deck/index.html` | Split-screen AI companion, visual output previews & self-activating skill capsules | Active in portal |
+| Site Template Builder 1.0 | `site/tools/site-template-builder/index.html` | Modular block composer, palette sampler & AI website build-kit generator | Active in portal |
 
 Flow Launcher, AI-to-Tool Engine, and Pipeline Hub have been preserved and archived under `releases/`.
 
