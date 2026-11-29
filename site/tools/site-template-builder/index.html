@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <title>NAKED. — Site Template Builder / 07</title>
+  <title>NAKED. — Site Template Builder / 06</title>
   <link rel="stylesheet" href="../../naked.css">
   <style>
     :root {
       --builder-coral: #f43f5e;
+      --builder-coral-hover: #e11d48;
       --builder-light: #fff1f2;
       --builder-border: #111111;
       --ink: #111111;
@@ -39,7 +40,7 @@
     }
 
     .top-bar {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
@@ -91,13 +92,13 @@
 
     /* Shell & Layout */
     .builder-shell {
-      max-width: 1080px;
+      max-width: 1120px;
       width: 100%;
       margin: 0 auto;
       padding: 24px 20px 80px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 24px;
     }
 
     .hero-banner {
@@ -107,28 +108,161 @@
     }
 
     .hero-banner h1 {
-      font-size: clamp(32px, 5vw, 48px);
+      font-size: clamp(30px, 4.5vw, 44px);
       font-weight: 950;
       letter-spacing: -0.04em;
-      line-height: 1.05;
+      line-height: 1.1;
       margin: 0;
     }
 
     .hero-banner p {
-      font-size: 18px;
-      color: #4b5563;
+      font-size: 17.5px;
+      color: #374151;
       margin: 0;
-      max-width: 720px;
+      max-width: 800px;
+    }
+
+    /* Quick Archetypes Bar */
+    .archetype-section {
+      background: #ffffff;
+      border: 2.5px solid var(--builder-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .archetype-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .archetype-title {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .archetypes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .btn-archetype {
+      border: 2px solid #d1d5db;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 850;
+      padding: 12px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .btn-archetype:hover {
+      border-color: var(--builder-coral);
+      background: var(--builder-light);
+    }
+
+    .btn-archetype.active {
+      border-color: var(--builder-coral);
+      background: #fff1f2;
+      box-shadow: inset 0 0 0 1px var(--builder-coral);
+    }
+
+    .btn-archetype .arch-icon {
+      font-size: 20px;
+    }
+
+    /* Topic / Goal Input */
+    .topic-card {
+      background: #ffffff;
+      border: 2.5px solid var(--builder-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .topic-label {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topic-input-wrapper {
+      display: flex;
+      gap: 10px;
+    }
+
+    .topic-input {
+      flex: 1;
+      padding: 12px 16px;
+      font-size: 16px;
+      border: 2px solid var(--builder-border);
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .topic-input:focus {
+      border-color: var(--builder-coral);
+      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.15);
+    }
+
+    .topic-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-topic-chip {
+      border: 1.5px solid #d1d5db;
+      background: #f8fafc;
+      font-size: 13.5px;
+      font-weight: 850;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      color: #374151;
+      transition: all 0.12s ease;
+    }
+
+    .btn-topic-chip:hover {
+      border-color: var(--builder-coral);
+      background: var(--builder-light);
+      color: var(--builder-coral);
     }
 
     /* Two Columns Configurator Grid */
     .config-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
+      gap: 20px;
     }
 
-    @media (max-width: 840px) {
+    @media (max-width: 860px) {
       .config-grid {
         grid-template-columns: 1fr;
       }
@@ -138,10 +272,10 @@
       background: #ffffff;
       border: 2.5px solid var(--builder-border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
     }
 
@@ -150,11 +284,11 @@
       align-items: center;
       justify-content: space-between;
       border-bottom: 2px solid #e5e7eb;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
     }
 
     .panel-head h2 {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
       margin: 0;
       letter-spacing: -0.02em;
@@ -175,7 +309,7 @@
     .block-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .block-row {
@@ -183,7 +317,7 @@
       align-items: center;
       justify-content: space-between;
       border: 2px solid #e5e7eb;
-      padding: 12px 14px;
+      padding: 10px 14px;
       border-radius: 6px;
       cursor: pointer;
       user-select: none;
@@ -209,12 +343,12 @@
     }
 
     .block-name {
-      font-size: 16px;
+      font-size: 15.5px;
       color: var(--ink);
     }
 
     .block-desc {
-      font-size: 13.5px;
+      font-size: 13px;
       color: #6b7280;
     }
 
@@ -228,6 +362,8 @@
       justify-content: center;
       background: #ffffff;
       flex: none;
+      font-size: 13px;
+      font-weight: 900;
     }
 
     .block-row.selected .block-check {
@@ -241,14 +377,14 @@
       border: 2px dashed #cbd5e1;
       background: #f8fafc;
       border-radius: 8px;
-      padding: 24px 16px;
+      padding: 18px 14px;
       text-align: center;
       cursor: pointer;
       transition: all 0.15s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .drop-zone:hover {
@@ -268,7 +404,7 @@
     }
 
     .swatch {
-      height: 48px;
+      height: 44px;
       border-radius: 6px;
       border: 2px solid var(--builder-border);
       display: flex;
@@ -283,7 +419,7 @@
 
     .preset-chips {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       margin-top: 4px;
     }
@@ -291,9 +427,9 @@
     .btn-preset {
       border: 1.5px solid #d1d5db;
       background: #ffffff;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 850;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 4px;
       cursor: pointer;
     }
@@ -311,7 +447,7 @@
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
     }
 
@@ -343,11 +479,24 @@
       color: #ffffff;
     }
 
+    .preview-hint {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 14px;
+      color: #1e40af;
+      font-weight: 800;
+    }
+
     .preview-stage {
       background: #111827;
       border: 2px solid var(--builder-border);
       border-radius: 8px;
-      padding: 20px;
+      padding: 16px;
       display: flex;
       justify-content: center;
       min-height: 440px;
@@ -366,7 +515,7 @@
       flex-direction: column;
     }
 
-    /* Live Preview Internal Layout Elements */
+    /* Live Preview Internal Elements */
     .pv-nav {
       background: #ffffff;
       border-bottom: 2px solid #111111;
@@ -386,10 +535,27 @@
       background: radial-gradient(circle at 50% 30%, var(--prev-light, #fff1f2) 0%, #ffffff 80%);
     }
 
+    .pv-editable {
+      outline: none;
+      border-radius: 3px;
+      padding: 2px 4px;
+      transition: background 0.15s ease;
+    }
+
+    .pv-editable:hover {
+      background: rgba(244, 63, 94, 0.08);
+      cursor: text;
+    }
+
+    .pv-editable:focus {
+      background: #ffffff;
+      box-shadow: 0 0 0 2px var(--builder-coral);
+    }
+
     .pv-bento {
-      padding: 28px 20px;
+      padding: 24px 18px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
       border-bottom: 2px solid #e5e7eb;
     }
@@ -413,7 +579,7 @@
     }
 
     .pv-contact {
-      padding: 28px 20px;
+      padding: 26px 20px;
       background: #ffffff;
       text-align: center;
       border-bottom: 2px solid #e5e7eb;
@@ -432,7 +598,7 @@
     .actions-grid {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
-      gap: 16px;
+      gap: 14px;
     }
 
     @media (max-width: 768px) {
@@ -474,8 +640,8 @@
     }
 
     .btn-action-big.btn-primary:hover {
-      background: #e11d48;
-      border-color: #e11d48;
+      background: var(--builder-coral-hover);
+      border-color: var(--builder-coral-hover);
     }
 
     .btn-sub {
@@ -529,7 +695,7 @@
       <div class="brand-group">
         <a class="brand" href="../../index.html">
           NAKED.
-          <small>SITE TEMPLATE BUILDER / 07</small>
+          <small>SITE TEMPLATE BUILDER / 06</small>
         </a>
       </div>
       <a class="nav-link-btn" href="../../index.html">← TUTTI I TOOL</a>
@@ -540,9 +706,66 @@
   <main class="builder-shell">
     
     <div class="hero-banner">
-      <h1>Componi il Tuo Template Web</h1>
-      <p>Scegli i blocchi, campiona la tua palette grafica e genera in un click l'HTML pronto e il kit AI da dare in pasto a ChatGPT o Claude.</p>
+      <h1>Componi il Tuo Template Web per l'AI</h1>
+      <p>Scegli l'archetipo in un click, campiona la tua palette grafica e genera il template e il prompt blindato per ChatGPT o Claude.</p>
     </div>
+
+    <!-- 0. Quick Archetypes Selection -->
+    <section class="archetype-section">
+      <div class="archetype-head">
+        <span class="archetype-title">⚡ Scegli un Archetipo Rapido (1 Click)</span>
+        <span class="panel-badge">IMPOSTAZIONE AUTOMATICA</span>
+      </div>
+      <div class="archetypes-grid">
+        <button class="btn-archetype active" data-arch="saas">
+          <span class="arch-icon">🚀</span>
+          <div>
+            <strong>SaaS & Web App</strong><br>
+            <small style="color:#6b7280; font-size:12px;">Hero + Bento + KPI + CTA</small>
+          </div>
+        </button>
+        <button class="btn-archetype" data-arch="studio">
+          <span class="arch-icon">🎨</span>
+          <div>
+            <strong>Studio & Portfolio</strong><br>
+            <small style="color:#6b7280; font-size:12px;">Hero autoriale + Lavori + Contatti</small>
+          </div>
+        </button>
+        <button class="btn-archetype" data-arch="course">
+          <span class="arch-icon">🎓</span>
+          <div>
+            <strong>Masterclass & Corso</strong><br>
+            <small style="color:#6b7280; font-size:12px;">Programma + Metriche + Iscrizione</small>
+          </div>
+        </button>
+        <button class="btn-archetype" data-arch="minimal">
+          <span class="arch-icon">📄</span>
+          <div>
+            <strong>One-Page Essenziale</strong><br>
+            <small style="color:#6b7280; font-size:12px;">Hero impatto + Punti chiave</small>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Goal / Topic of the Site -->
+    <section class="topic-card">
+      <div class="topic-label">
+        <span>🎯 Di cosa parla il tuo sito web?</span>
+        <span style="font-size:13px; font-weight:normal; color:#6b7280;">Aggiorna all'istante anteprima e prompt AI</span>
+      </div>
+      <div class="topic-input-wrapper">
+        <input type="text" id="topic-input" class="topic-input" placeholder="Es. Studio legale AI per startup, App per tracciare le spese, Corso di montaggio video..." value="Piattaforma SaaS di Produttività Personale">
+      </div>
+      <div class="topic-chips">
+        <span style="font-size:13px; font-weight:800; color:#64748b; align-self:center;">Esempi veloci:</span>
+        <button class="btn-topic-chip" data-topic="Piattaforma SaaS di Finanza Personale">SaaS FinTech</button>
+        <button class="btn-topic-chip" data-topic="Studio di Architettura e Design a Milano">Studio Architettura</button>
+        <button class="btn-topic-chip" data-topic="Consulenza Forense e Compliance EU AI Act">Consulenza AI & Legale</button>
+        <button class="btn-topic-chip" data-topic="Masterclass di Produzione Video Headless">Masterclass Video</button>
+        <button class="btn-topic-chip" data-topic="Tool Client-Side per Creator e Sviluppatori">Tool per Creator</button>
+      </div>
+    </section>
 
     <!-- 2 Columns: Blocks & Styling -->
     <div class="config-grid">
@@ -551,14 +774,14 @@
       <section class="panel-card">
         <div class="panel-head">
           <h2>1. Blocchi della Pagina</h2>
-          <span class="panel-badge" id="block-counter">4 SELEZIONATI</span>
+          <span class="panel-badge" id="block-counter">5 SELEZIONATI</span>
         </div>
 
         <div class="block-list" id="block-list">
           <div class="block-row selected" data-block="nav">
             <div class="block-info">
               <span class="block-name">Navbar Fissa Sticky</span>
-              <span class="block-desc">Logo, link alle sezioni e pulsante CTA primario</span>
+              <span class="block-desc">Logo, navigazione sezioni e pulsante CTA</span>
             </div>
             <div class="block-check">✓</div>
           </div>
@@ -579,10 +802,10 @@
             <div class="block-check">✓</div>
           </div>
 
-          <div class="block-row" data-block="kpi">
+          <div class="block-row selected" data-block="kpi">
             <div class="block-info">
               <span class="block-name">Numeri & Metriche Forensi</span>
-              <span class="block-desc">Statistiche chiave ingrandite (>48px) per prova d'autorità</span>
+              <span class="block-desc">Statistiche chiave ingrandite (>44px) per prova d'autorità</span>
             </div>
             <div class="block-check">✓</div>
           </div>
@@ -613,13 +836,13 @@
         </div>
 
         <div class="drop-zone" id="drop-zone">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2">
             <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
             <circle cx="8.5" cy="8.5" r="1.5"></circle>
             <polyline points="21 15 16 10 5 21"></polyline>
           </svg>
           <span style="font-weight:900; font-size:15px;">Trascina un'immagine di riferimento</span>
-          <span style="font-size:13.5px; color:#64748b;">oppure clicca per campionare i colori reali</span>
+          <span style="font-size:13px; color:#64748b;">oppure clicca per campionare i colori reali</span>
           <input type="file" id="image-file" accept="image/*">
         </div>
 
@@ -638,8 +861,9 @@
           <div class="preset-chips">
             <button class="btn-preset" data-colors="#f43f5e,#111111,#fff1f2,#ffffff">Coral Energetic</button>
             <button class="btn-preset" data-colors="#245ee6,#111111,#eff4ff,#ffffff">BDC Royal Blue</button>
-            <button class="btn-preset" data-colors="#52e5cf,#0b111e,#e0fbf7,#ffffff">Neon Mint</button>
+            <button class="btn-preset" data-colors="#059669,#111111,#ecfdf5,#ffffff">Emerald Pro</button>
             <button class="btn-preset" data-colors="#ffb36b,#111111,#fff7ed,#ffffff">Warm Amber</button>
+            <button class="btn-preset" data-colors="#6366f1,#0f172a,#eef2ff,#ffffff">Indigo Studio</button>
           </div>
         </div>
       </section>
@@ -650,14 +874,19 @@
     <section class="preview-section">
       <div class="preview-header">
         <div>
-          <h2 style="margin:0; font-size:20px; font-weight:900;">3. Anteprima Reale del Template Composto</h2>
-          <span style="font-size:14px; color:#64748b;">Si aggiorna istantaneamente in base ai blocchi e colori scelti</span>
+          <h2 style="margin:0; font-size:19px; font-weight:900;">3. Anteprima Reale & Modifica Testi al Volo</h2>
+          <span style="font-size:14px; color:#64748b;">Si aggiorna istantaneamente con blocchi, colori e argomento</span>
         </div>
         <div class="viewport-toggle">
           <button class="btn-view" data-width="390px">📱 MOBILE</button>
           <button class="btn-view" data-width="768px">💻 TABLET</button>
           <button class="btn-view active" data-width="100%">🖥️ DESKTOP</button>
         </div>
+      </div>
+
+      <div class="preview-hint">
+        <span>💡</span>
+        <span>I testi evidenziati sono modificabili: clicca direttamente sulle parole nell'anteprima per riscriverle prima di esportare!</span>
       </div>
 
       <div class="preview-stage">
@@ -670,18 +899,18 @@
     <!-- 4. Export Actions -->
     <section class="actions-grid">
       <button class="btn-action-big btn-primary" id="btn-download-html">
-        <span>⬇️ SCARICA TEMPLATE HTML</span>
-        <span class="btn-sub">Singolo file autonomo, pronto da aprire</span>
+        <span>⬇️ SCARICA TEMPLATE HTML PER AI</span>
+        <span class="btn-sub">Singolo file autonomo con istruzioni integrate</span>
       </button>
 
       <button class="btn-action-big" id="btn-download-zip">
-        <span>📦 SCARICA KIT ZIP PER AI</span>
-        <span class="btn-sub">Codice + Blueprint + Specifica pronta</span>
+        <span>📦 SCARICA KIT ZIP COMPLETO</span>
+        <span class="btn-sub">HTML + Prompt Auto-Attivante + Specifica</span>
       </button>
 
       <button class="btn-action-big" id="btn-copy-prompt">
         <span>📋 COPIA PROMPT AUTO-ATTIVANTE</span>
-        <span class="btn-sub">Incolla in ChatGPT o Claude per riempire i testi</span>
+        <span class="btn-sub">Incolla in ChatGPT o Claude per il sito finito</span>
       </button>
     </section>
 
@@ -770,14 +999,18 @@
     }
 
     /* ====================================================================
-       2. STATE: BLOCKS, COLORS & LIVE RENDERING
+       2. STATE: ARCHETYPES, BLOCKS, COLORS & LIVE RENDERING
        ==================================================================== */
     const state = {
+      archetype: 'saas',
+      topic: 'Piattaforma SaaS di Produttività Personale',
+      heroHeadline: 'Costruisci la Tua Piattaforma Digitale.',
+      heroSub: "Un'interfaccia elegante, responsive e ad alto contrasto concepita per massimizzare l'impatto.",
       blocks: {
         nav: true,
         hero: true,
         bento: true,
-        kpi: false,
+        kpi: true,
         contact: false,
         footer: true
       },
@@ -789,10 +1022,30 @@
       }
     };
 
+    const archetypesConfig = {
+      saas: {
+        blocks: { nav: true, hero: true, bento: true, kpi: true, contact: false, footer: true },
+        colors: { accent: '#f43f5e', ink: '#111111', light: '#fff1f2', bg: '#ffffff' }
+      },
+      studio: {
+        blocks: { nav: true, hero: true, bento: true, kpi: false, contact: true, footer: true },
+        colors: { accent: '#245ee6', ink: '#111111', light: '#eff4ff', bg: '#ffffff' }
+      },
+      course: {
+        blocks: { nav: true, hero: true, bento: true, kpi: true, contact: true, footer: true },
+        colors: { accent: '#059669', ink: '#111111', light: '#ecfdf5', bg: '#ffffff' }
+      },
+      minimal: {
+        blocks: { nav: true, hero: true, bento: true, kpi: false, contact: false, footer: true },
+        colors: { accent: '#111111', ink: '#111111', light: '#f3f4f6', bg: '#ffffff' }
+      }
+    };
+
     const blockList = document.getElementById('block-list');
     const blockCounter = document.getElementById('block-counter');
     const previewFrame = document.getElementById('preview-frame');
     const toast = document.getElementById('toast-pill');
+    const topicInput = document.getElementById('topic-input');
 
     function showToast(msg) {
       toast.textContent = msg;
@@ -800,23 +1053,32 @@
       setTimeout(() => toast.classList.remove('show'), 2600);
     }
 
+    function syncBlockRows() {
+      const rows = document.querySelectorAll('.block-row');
+      rows.forEach(row => {
+        const key = row.getAttribute('data-block');
+        row.classList.toggle('selected', !!state.blocks[key]);
+      });
+      const activeCount = Object.values(state.blocks).filter(Boolean).length;
+      blockCounter.textContent = `${activeCount} SELEZIONATI`;
+    }
+
     function updatePreview() {
       const b = state.blocks;
       const c = state.colors;
 
-      const activeCount = Object.values(b).filter(Boolean).length;
-      blockCounter.textContent = `${activeCount} SELEZIONATI`;
+      syncBlockRows();
 
       let html = '';
 
       if (b.nav) {
         html += `
           <div class="pv-nav" style="border-bottom-color:${c.ink};">
-            <strong style="font-size:17px; letter-spacing:-0.03em;">BRAND.</strong>
-            <div style="display:flex; gap:12px; font-size:13px; font-weight:800;">
-              <span>Servizi</span>
-              <span>Progetti</span>
-              <span style="background:${c.accent}; color:#fff; padding:3px 8px; border-radius:4px;">Contatti</span>
+            <strong class="pv-editable" contenteditable="true" style="font-size:17px; letter-spacing:-0.03em;">BRAND.</strong>
+            <div style="display:flex; gap:12px; font-size:13px; font-weight:800; align-items:center;">
+              <span class="pv-editable" contenteditable="true">Servizi</span>
+              <span class="pv-editable" contenteditable="true">Caratteristiche</span>
+              <span class="pv-editable" contenteditable="true" style="background:${c.accent}; color:#fff; padding:4px 10px; border-radius:4px;">Inizia Ora</span>
             </div>
           </div>
         `;
@@ -825,16 +1087,16 @@
       if (b.hero) {
         html += `
           <div class="pv-hero" style="background: radial-gradient(circle at 50% 30%, ${c.light} 0%, ${c.bg} 85%);">
-            <span style="font-size:12px; font-weight:900; color:${c.accent}; letter-spacing:0.08em;">✦ LA TUA VISIONE DIGITALE</span>
-            <h1 style="font-size:26px; font-weight:950; margin:10px 0 8px; color:${c.ink}; line-height:1.15;">
-              Costruiamo il Tuo Prossimo Progetto.
+            <span class="pv-editable" contenteditable="true" style="font-size:12px; font-weight:900; color:${c.accent}; letter-spacing:0.08em; text-transform:uppercase;">✦ ${state.topic.toUpperCase()}</span>
+            <h1 class="pv-editable" id="pv-hero-title" contenteditable="true" style="font-size:26px; font-weight:950; margin:10px 0 8px; color:${c.ink}; line-height:1.15;">
+              ${state.heroHeadline}
             </h1>
-            <p style="font-size:14px; color:#4b5563; margin:0 auto 16px; max-width:440px;">
-              Un'interfaccia elegante, responsive e ad alto contrasto concepita per massimizzare l'impatto.
+            <p class="pv-editable" id="pv-hero-sub" contenteditable="true" style="font-size:14px; color:#4b5563; margin:0 auto 16px; max-width:460px;">
+              ${state.heroSub}
             </p>
             <div style="display:flex; justify-content:center; gap:8px;">
-              <button style="background:${c.accent}; color:#fff; border:none; padding:8px 16px; font-weight:900; border-radius:4px; font-size:13px;">INIZIA ORA ➔</button>
-              <button style="background:#fff; border:1.5px solid ${c.ink}; color:${c.ink}; padding:8px 14px; font-weight:900; border-radius:4px; font-size:13px;">SCOPRI DI PIÙ</button>
+              <button class="pv-editable" contenteditable="true" style="background:${c.accent}; color:#fff; border:none; padding:8px 16px; font-weight:900; border-radius:4px; font-size:13px;">INIZIA ORA ➔</button>
+              <button class="pv-editable" contenteditable="true" style="background:#fff; border:1.5px solid ${c.ink}; color:${c.ink}; padding:8px 14px; font-weight:900; border-radius:4px; font-size:13px;">SCOPRI DI PIÙ</button>
             </div>
           </div>
         `;
@@ -845,18 +1107,18 @@
           <div class="pv-bento">
             <div class="pv-bento-card" style="border-color:${c.ink};">
               <span style="font-size:11px; font-weight:900; color:${c.accent};">01 / ARCHITETTURA</span>
-              <h3 style="font-size:15px; margin:4px 0 6px; font-weight:900; color:${c.ink};">Zero Backend</h3>
-              <p style="font-size:12px; margin:0; color:#555;">Tutto eseguito direttamente nel browser senza server.</p>
+              <h3 class="pv-editable" contenteditable="true" style="font-size:15px; margin:4px 0 6px; font-weight:900; color:${c.ink};">Zero Backend</h3>
+              <p class="pv-editable" contenteditable="true" style="font-size:12px; margin:0; color:#555;">Tutto eseguito direttamente nel browser senza server né latenza.</p>
             </div>
             <div class="pv-bento-card" style="border-color:${c.ink}; background:${c.light};">
               <span style="font-size:11px; font-weight:900; color:${c.accent};">02 / ERGONOMIA</span>
-              <h3 style="font-size:15px; margin:4px 0 6px; font-weight:900; color:${c.ink};">Alto Contrasto</h3>
-              <p style="font-size:12px; margin:0; color:#555;">Rapporto >10:1 e testi mai sotto i 16px.</p>
+              <h3 class="pv-editable" contenteditable="true" style="font-size:15px; margin:4px 0 6px; font-weight:900; color:${c.ink};">Alto Contrasto</h3>
+              <p class="pv-editable" contenteditable="true" style="font-size:12px; margin:0; color:#555;">Rapporto >10:1 e testi mai sotto i 16px per lettura perfetta.</p>
             </div>
             <div class="pv-bento-card" style="border-color:${c.ink};">
               <span style="font-size:11px; font-weight:900; color:${c.accent};">03 / VELOCITÀ</span>
-              <h3 style="font-size:15px; margin:4px 0 6px; font-weight:900; color:${c.ink};">1 File Unico</h3>
-              <p style="font-size:12px; margin:0; color:#555;">Nessuna dipendenza pesante: apri e funziona.</p>
+              <h3 class="pv-editable" contenteditable="true" style="font-size:15px; margin:4px 0 6px; font-weight:900; color:${c.ink};">1 File Autonomo</h3>
+              <p class="pv-editable" contenteditable="true" style="font-size:12px; margin:0; color:#555;">Nessuna dipendenza esterna: apri e funziona ovunque.</p>
             </div>
           </div>
         `;
@@ -866,16 +1128,16 @@
         html += `
           <div class="pv-kpi" style="background:#111827;">
             <div>
-              <div style="font-size:24px; font-weight:950; color:${c.accent};">>12:1</div>
-              <div style="font-size:11px; text-transform:uppercase;">Contrasto Visivo</div>
+              <div class="pv-editable" contenteditable="true" style="font-size:24px; font-weight:950; color:${c.accent};">>12:1</div>
+              <div class="pv-editable" contenteditable="true" style="font-size:11px; text-transform:uppercase;">Contrasto Visivo</div>
             </div>
             <div>
-              <div style="font-size:24px; font-weight:950; color:#ffffff;">100%</div>
-              <div style="font-size:11px; text-transform:uppercase;">Client-Side</div>
+              <div class="pv-editable" contenteditable="true" style="font-size:24px; font-weight:950; color:#ffffff;">100%</div>
+              <div class="pv-editable" contenteditable="true" style="font-size:11px; text-transform:uppercase;">Client-Side</div>
             </div>
             <div>
-              <div style="font-size:24px; font-weight:950; color:${c.accent};">0 ms</div>
-              <div style="font-size:11px; text-transform:uppercase;">Latenza Server</div>
+              <div class="pv-editable" contenteditable="true" style="font-size:24px; font-weight:950; color:${c.accent};">0 ms</div>
+              <div class="pv-editable" contenteditable="true" style="font-size:11px; text-transform:uppercase;">Latenza Server</div>
             </div>
           </div>
         `;
@@ -884,8 +1146,8 @@
       if (b.contact) {
         html += `
           <div class="pv-contact">
-            <h3 style="font-size:18px; font-weight:950; margin:0 0 6px; color:${c.ink};">Parliamo del Tuo Progetto</h3>
-            <p style="font-size:13px; color:#555; margin:0 0 14px;">Compila il form per richiedere informazioni immediate.</p>
+            <h3 class="pv-editable" contenteditable="true" style="font-size:18px; font-weight:950; margin:0 0 6px; color:${c.ink};">Parliamo del Tuo Progetto</h3>
+            <p class="pv-editable" contenteditable="true" style="font-size:13px; color:#555; margin:0 0 14px;">Compila il form per richiedere informazioni immediate.</p>
             <div style="max-width:320px; margin:auto; display:flex; flex-direction:column; gap:8px;">
               <input type="text" placeholder="Nome completo" style="padding:8px 10px; border:1.5px solid ${c.ink}; font-size:13px; border-radius:4px;" readonly>
               <input type="email" placeholder="La tua email" style="padding:8px 10px; border:1.5px solid ${c.ink}; font-size:13px; border-radius:4px;" readonly>
@@ -904,7 +1166,57 @@
       }
 
       previewFrame.innerHTML = html;
+
+      // Listen for inline edits
+      const titleEl = document.getElementById('pv-hero-title');
+      if (titleEl) {
+        titleEl.addEventListener('input', () => {
+          state.heroHeadline = titleEl.innerText.trim();
+        });
+      }
+      const subEl = document.getElementById('pv-hero-sub');
+      if (subEl) {
+        subEl.addEventListener('input', () => {
+          state.heroSub = subEl.innerText.trim();
+        });
+      }
     }
+
+    // Archetype Selection Handler
+    document.querySelectorAll('.btn-archetype').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.btn-archetype').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const key = btn.getAttribute('data-arch');
+        state.archetype = key;
+        const config = archetypesConfig[key];
+        if (config) {
+          state.blocks = { ...config.blocks };
+          state.colors = { ...config.colors };
+          setPalette(config.colors.accent, config.colors.ink, config.colors.light, config.colors.bg);
+          showToast(`Archetipo applicato: ${btn.querySelector('strong').textContent}`);
+        }
+      });
+    });
+
+    // Topic Input Change Handler
+    topicInput.addEventListener('input', (e) => {
+      state.topic = e.target.value.trim() || 'Il Mio Sito Web';
+      state.heroHeadline = `Costruisci il Tuo Progetto: ${state.topic}.`;
+      updatePreview();
+    });
+
+    // Quick Topic Chips
+    document.querySelectorAll('.btn-topic-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const val = chip.getAttribute('data-topic');
+        topicInput.value = val;
+        state.topic = val;
+        state.heroHeadline = `Costruisci il Tuo Progetto: ${val}.`;
+        updatePreview();
+        showToast(`Argomento impostato: ${val}`);
+      });
+    });
 
     // Block row click toggles
     blockList.addEventListener('click', (e) => {
@@ -912,7 +1224,6 @@
       if (!row) return;
       const key = row.getAttribute('data-block');
       state.blocks[key] = !state.blocks[key];
-      row.classList.toggle('selected', state.blocks[key]);
       updatePreview();
     });
 
@@ -1012,13 +1323,20 @@
     function buildFullTemplateHtml() {
       const b = state.blocks;
       const c = state.colors;
+      const t = state.topic;
+      const h1 = state.heroHeadline;
+      const sub = state.heroSub;
 
       return `<!doctype html>
 <html lang="it">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Mio Nuovo Sito Web</title>
+  <title>${t}</title>
+  <!-- NAKED SITE BLUEPRINT FOR AI EXECUTION
+       ARGOMENTO: ${t}
+       PALETTE: Primary=${c.accent}, Ink=${c.ink}, Light=${c.light}, Bg=${c.bg}
+  -->
   <style>
     :root {
       --accent: ${c.accent};
@@ -1065,7 +1383,7 @@
 <body>
   ${b.nav ? `
   <header class="site-nav">
-    <strong>BRAND.</strong>
+    <strong>${t.toUpperCase().slice(0, 16)}.</strong>
     <nav style="display:flex; gap:16px; align-items:center;">
       <a href="#features" style="color:inherit; text-decoration:none; font-weight:800;">Servizi</a>
       <a href="#contact" class="btn btn-primary" style="padding:6px 14px; font-size:13px;">Contatti</a>
@@ -1074,9 +1392,9 @@
 
   ${b.hero ? `
   <section class="hero">
-    <span style="font-size:13px; font-weight:900; color:var(--accent); letter-spacing:0.08em; text-transform:uppercase;">✦ LA TUA NUOVA PIATTAFORMA</span>
-    <h1>Costruiamo il Tuo Prossimo Progetto.</h1>
-    <p>Un'architettura moderna, responsive ed essenziale, con contrasto elevato e zero dipendenze esterne.</p>
+    <span style="font-size:13px; font-weight:900; color:var(--accent); letter-spacing:0.08em; text-transform:uppercase;">✦ ${t}</span>
+    <h1>${h1}</h1>
+    <p>${sub}</p>
     <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
       <a href="#contact" class="btn btn-primary">INIZIA ORA ➔</a>
       <a href="#features" class="btn btn-secondary">SCOPRI DI PIÙ</a>
@@ -1094,7 +1412,7 @@
       <div class="bento-card" style="background:var(--light);">
         <span style="font-size:12px; font-weight:900; color:var(--accent);">02 / ERGONOMIA</span>
         <h3 style="font-size:20px; margin:6px 0 8px; font-weight:900;">Accessibilità >10:1</h3>
-        <p>Progettato per la visione monoculare con testi grandi (>16px) e altissima leggibilità garantita.</p>
+        <p>Progettato per visione confortevole con testi grandi (>16px) e altissima leggibilità garantita.</p>
       </div>
       <div class="bento-card">
         <span style="font-size:12px; font-weight:900; color:var(--accent);">03 / VELOCITÀ</span>
@@ -1147,22 +1465,29 @@
 
     function buildAiHandoffPrompt() {
       const activeBlocks = Object.entries(state.blocks).filter(([_, v]) => v).map(([k]) => k).join(', ');
-      return `Agisci come Master Frontend Architect e Web Designer per Emanuele BDC.
-OBIETTIVO: Compila e perfeziona questo sito web responsive generato con il Site Template Builder di NAKED.
+      return `Agisci come Master Frontend Architect e Web Designer di vertice per Emanuele BDC.
 
-BLOCCHI SELEZIONATI: [${activeBlocks}]
-PALETTE COLORI:
-- Primario/Accento: ${state.colors.accent}
-- Testo/Bordi: ${state.colors.ink}
-- Sfondo Chiaro: ${state.colors.light}
+OBIETTIVO DI PRODUZIONE:
+Genera il codice HTML5/CSS/JS completo, definitivo, rifinito e funzionante per questo sito web:
+- TEMA / SETTORE: "${state.topic}"
+- TITOLO PRINCIPALE: "${state.heroHeadline}"
+- SOTTOTITOLO: "${state.heroSub}"
+- ARCHETIPO SCELTO: ${state.archetype.toUpperCase()}
+- BLOCCHI STRUTTURALI ATTIVI: [${activeBlocks}]
+
+DESIGN TOKENS & PALETTE CROMATICA:
+- Colore Primario / Accento: ${state.colors.accent}
+- Testo e Bordi Forti (Ink): ${state.colors.ink}
+- Sfondo Tessere / Accento Chiaro: ${state.colors.light}
 - Sfondo Pagina: ${state.colors.bg}
 
-REQUISITI RIGIDI:
-1. Mantieni rigorosamente il layout a blocchi HTML e le classi fornite.
-2. Sostituisci i testi segnaposto adattandoli al seguente tema/argomento:
-   [INCOLLA QUI IL TUO TESTO O IL TEMA DEL SITO]
-3. Rispetta gli standard di accessibilità: contrasto elevatissimo (>10:1), caratteri base mai sotto 16px.
-4. Consegna subito il codice completo in un unico file HTML senza omissioni.`;
+REQUISITI TECNICI RIGIDI:
+1. Singolo file HTML5 autonomo: CSS in <style> e JS in <script>, zero librerie esterne o framework pesanti.
+2. Accessibilità visiva monoculare assoluta: testo base mai inferiore a 16px, contrasto netto (>10:1), pulsanti touch ampi (min 48px).
+3. Copywriting specifico: Scrivi testi persuasivi, autorevoli e concreti dedicati al tema "${state.topic}", eliminando ogni formula generica da chatbot o AI slop.
+4. Nativamente silenzioso: nessun suono, chime o Web Audio bloop.
+5. Icone e Pulsanti: icone semantiche SVG o CSS, testo nei pulsanti minimo ed essenziale (1-2 parole: es. "Inizia Ora", "Scopri", "Contatti").
+6. FORMATO OUTPUT: Restituisci DIRETTAMENTE l'intero codice HTML racchiuso in un unico blocco \`\`\`html ... \`\`\` pronto da salvare come index.html e aprire nel browser.`;
     }
 
     // Export Buttons Click Handlers
@@ -1170,30 +1495,30 @@ REQUISITI RIGIDI:
       const html = buildFullTemplateHtml();
       const blob = new Blob([html], { type: 'text/html' });
       downloadBlob(blob, 'mio-template-sito.html');
-      showToast('Template HTML scaricato con successo!');
+      showToast('Template HTML per AI scaricato!');
     });
 
     document.getElementById('btn-download-zip').addEventListener('click', () => {
       const html = buildFullTemplateHtml();
       const promptText = buildAiHandoffPrompt();
-      const readme = `# NAKED SITE TEMPLATE KIT\n\nQuesto kit contiene il template HTML pronto e le istruzioni AI.\n\n## COME USARLO:\n1. Apri index.html per visualizzare il sito.\n2. Trascina questo file o incolla AI_PROMPT.txt in ChatGPT/Claude per generare i contenuti definitivi.\n\nMade with love in Milan by emanuelebdc.com.`;
+      const readme = `# NAKED SITE TEMPLATE KIT\n\nArgomento: ${state.topic}\nArchetipo: ${state.archetype}\n\n## COME USARLO CON L'AI:\n1. Apri index.html per visualizzare lo scheletro nel browser.\n2. Incolla il testo di AI_PROMPT.txt in ChatGPT, Claude o Antigravity (oppure trascina direttamente index.html).\n3. L'AI genererà il sito completo e definitivo in un unico file senza farti domande!\n\nMade with love in Milan by emanuelebdc.com.`;
 
       const files = {
         'index.html': html,
-        'AI_PROMPT.txt': promptText,
+        'PROMPT_PER_CHATGPT.txt': promptText,
         'README.md': readme
       };
 
       const zipBlob = createZip(files);
       downloadBlob(zipBlob, 'NAKED-SITE-BUILD-KIT.zip');
-      showToast('Pacchetto ZIP scaricato con successo!');
+      showToast('Pacchetto ZIP per AI scaricato!');
     });
 
     document.getElementById('btn-copy-prompt').addEventListener('click', () => {
       const promptText = buildAiHandoffPrompt();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(promptText).then(() => {
-          showToast('Prompt AI copiato! Incollalo in ChatGPT o Claude.');
+          showToast('Prompt AI copiato negli appunti!');
         }).catch(() => {
           const ta = document.createElement('textarea');
           ta.value = promptText;
@@ -1201,7 +1526,7 @@ REQUISITI RIGIDI:
           ta.select();
           document.execCommand('copy');
           document.body.removeChild(ta);
-          showToast('Prompt AI copiato! Incollalo in ChatGPT o Claude.');
+          showToast('Prompt AI copiato negli appunti!');
         });
       }
     });
