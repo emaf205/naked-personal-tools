@@ -80,3 +80,40 @@ function articleHTML(markdown){
  });
  return '<!doctype html>\n<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Articolo</title><article>\n'+blocks.join('\n')+'\n</article></html>\n';
 }
+
+function proposeArticle(raw, options={}){
+ const cleaned=articleFromText(raw,options);
+ if(!cleaned.markdown)return {lead:'',sections:[],closing:'',passages:[],removedRepeatedWords:cleaned.removedRepeatedWords};
+ const passages=cleaned.markdown.trim().split(/\n\s*\n/).slice(1);
+ const chunks=[...passages];
+ // For a short single-block transcript, separate the original opening at a sentence boundary.
+ if(chunks.length===1){
+  const first=chunks[0],parts=first.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g)?.map(s=>s.trim()).filter(Boolean)??[];
+  if(parts.length>=2)chunks.splice(0,1,parts[0],parts.slice(1).join(' '));
+ }
+ const lead=chunks.shift()??'';
+ const closing=chunks.length>=3?chunks.pop():'';
+ const size=Math.max(1,Math.ceil(chunks.length/5)), sections=[];
+ const labels=['Il punto di partenza','Il passaggio chiave','Da tenere a mente'];
+ for(let i=0;i<chunks.length;i+=size){
+  const block=chunks.slice(i,i+size).join('\n\n');
+  let heading=labels[sections.length]||'Approfondimento '+(sections.length+1);
+  if(/\b(?:per esempio|un esempio|facciamo un esempio)\b/i.test(block))heading='Un esempio';
+  else if(/\b(?:limite|limiti|non possiamo verificare)\b/i.test(block))heading='Limiti e verifiche';
+  if(sections.some(s=>s.heading===heading))heading=labels[sections.length]||'Approfondimento '+(sections.length+1);
+  sections.push({heading,body:block});
+ }
+ return {lead,sections,closing,passages:chunks.length||closing?[lead,...chunks,...(closing?[closing]:[])]:passages,removedRepeatedWords:cleaned.removedRepeatedWords};
+}
+function composeArticle({title,lead,sections,closing}){
+ const line=t=>String(t??'').trim().replace(/\s+/g,' ');
+ const blocks=['# '+(line(title)||'Articolo da transcript')];
+ if(lead.trim())blocks.push(lead.trim());
+ for(const s of sections){
+  if(!s.body.trim())continue;
+  if(line(s.heading))blocks.push('## '+line(s.heading));
+  blocks.push(s.body.trim());
+ }
+ if(closing.trim())blocks.push(closing.trim());
+ return blocks.join('\n\n')+'\n';
+}
