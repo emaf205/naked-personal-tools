@@ -19,7 +19,7 @@
 
 | [Transcript to Article](site/tools/transcript-to-article/index.html) | Cleans TXT, SRT and VTT and exports a draft as Markdown or HTML. No AI or upload. |
 
-| [Simple PDF Sign](site/tools/simple-pdf-sign/index.html) | Places a signature image or stamp on a PDF and exports a new copy. No upload or certified digital signature. |
+| [Simple PDF Sign](site/tools/simple-pdf-sign/index.html) | Add an imported or hand-drawn signature, a stamp, or text to a PDF. No upload or certified digital signature. |
 
 Tools and archived standalone releases are separate. The hub's install button uses its PWA manifest; browser-dependent capabilities like dictation, clipboard and microphone may require permission. Local files are not uploaded automatically by the hub; browser dictation can use the browser provider.
 
@@ -55,3 +55,5 @@ Open [localhost:8765](http://localhost:8765/). HTTPS or localhost is required fo
 For a new tool, add its page under `site/tools/`, link it from the hub, and add its runtime assets to the service worker cache list. Bump that cache's version when changing an offline release. See [the hub spec](docs/HUB_SPEC.md) and [validation](VALIDATION.md).
 
 See [LICENSE.md](LICENSE.md) for reuse terms.
+
+**Simple PDF Sign:** open About in the live tool to install the standalone PWA or download its offline ZIP. The ZIP includes the app and license notices, never your documents or saved signature.

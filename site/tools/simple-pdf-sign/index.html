@@ -6,28 +6,47 @@
   <meta name="description" content="Inserisci firme, timbri e immagini nei PDF direttamente dal browser.">
   <title>NAKED. — Simple PDF Sign</title>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#141414">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="app">
     <header class="toolbar">
-      <div class="brand"><a href="../../index.html">NAKED.</a> <span>Simple PDF Sign</span></div>
-      <div id="fileName" class="filename"></div>
-      <div class="actions">
-        <label id="insertLabel" class="button secondary disabled" for="imageInput">＋ Inserisci immagine</label>
-        <button id="newBtn" class="button secondary" type="button" hidden>Nuovo PDF</button>
-        <button id="exportBtn" class="button primary" type="button" disabled>Esporta PDF</button>
+      <div class="brand"><a id="catalogLink" href="../../">NAKED.</a><span>Simple PDF Sign</span></div>
+      <button id="aboutBtn" class="button secondary" type="button" aria-haspopup="dialog">About</button>
+      <div id="editTools" class="edit-tools" hidden>
+        <div id="fileName" class="filename"></div>
+        <div class="actions">
+          <button id="newBtn" class="button secondary" type="button" hidden>Nuovo PDF</button>
+          <button id="insertLabel" class="button secondary disabled" type="button" disabled>＋ Aggiungi</button>
+          <button id="exportBtn" class="button primary" type="button" disabled>Scarica PDF</button>
+        </div>
+        <div id="itemTools" hidden class="item-tools" role="group" aria-label="Azioni sulla firma">
+          <button id="duplicateBtn" type="button" class="button secondary" disabled>Duplica</button>
+          <button id="cutBtn" type="button" class="button secondary" disabled>Taglia</button>
+          <button id="copyBtn" type="button" class="button secondary" disabled>Copia</button>
+          <button id="pasteBtn" type="button" class="button secondary" disabled>Incolla</button>
+          <button id="cropBtn" type="button" class="button secondary" disabled>Ritaglia margini</button>
+          <button id="saveBtn" type="button" class="button secondary" disabled>Salva firma</button>
+          <button id="reuseBtn" type="button" class="button secondary" hidden>Usa firma salvata</button>
+        </div>
       </div>
     </header>
 
     <section id="dropScreen" class="drop-screen">
-      <label id="dropZone" class="drop-zone" for="pdfInput">
-        <div class="pdf-icon">PDF</div>
-        <h1>Trascina qui il PDF</h1>
-        <p>oppure clicca per sceglierlo dal dispositivo</p>
-        <span class="button primary">Apri PDF</span>
-        <small>Nessun upload. Aggiungi un’immagine di firma o timbro, poi esporta una copia. Non crea una firma digitale certificata.</small>
-      </label>
+      <div id="dropZone" class="drop-zone">
+        <div class="drop-copy">
+          <div class="eyebrow"><span aria-hidden="true"></span> SIMPLE PDF SIGN</div>
+          <h1>Firma un PDF.</h1>
+          <p>Apri o trascina un PDF. Aggiungi una firma, un timbro o una nota. Scarica la tua copia.</p>
+          <button id="openPdf" type="button" class="button primary">Apri PDF <span aria-hidden="true">↗</span></button>
+          <small>Nessun upload. Firma visiva, non certificata.</small>
+        </div>
+        <picture class="landscape" aria-hidden="true"><img src="ridge.svg" alt="" width="980" height="490"></picture>
+      </div>
     </section>
 
     <section id="viewer" class="viewer" hidden>
@@ -35,17 +54,50 @@
       <div id="pages" class="pages"></div>
     </section>
 
-    <footer class="credit">
-      Made with <span aria-label="love">♥</span> in Milan by
-      <a href="mailto:emagumroad@gmail.com">Emanuele BDC</a>
-    </footer>
+    <footer class="credit">Un tool di <a href="https://emanuelebdc.com/">Emanuele BDC</a></footer>
   </main>
 
+  <dialog id="about" aria-labelledby="aboutTitle">
+    <div class="about-top"><p class="eyebrow">NAKED. / DOCUMENTI</p><button id="closeAbout" type="button" class="button secondary" aria-label="Chiudi About">×</button></div>
+    <h2 id="aboutTitle">Simple PDF Sign</h2>
+    <p>Un tool di <a href="https://emanuelebdc.com/">Emanuele BDC</a> per aggiungere una firma visiva o un timbro a un PDF, senza caricarlo online.</p>
+    <ul class="about-notes">
+      <li><strong>File sul dispositivo.</strong> L’app non carica PDF o immagini. Salva una firma in questo browser solo se premi «Salva firma». Evita di farlo su dispositivi condivisi.</li>
+      <li><strong>Firma visiva.</strong> L’app non crea una firma digitale certificata. Conserva l’originale, soprattutto se è già firmato digitalmente.</li>
+      <li><strong>Scorciatoie.</strong> ⌘/Ctrl + D, X, C, V: duplica, taglia, copia e incolla dentro l’app.</li>
+    </ul>
+    <div class="about-actions">
+      <button id="installBtn" class="button primary" type="button">Installa app</button>
+      <a id="zipLink" class="button secondary" href="simple-pdf-sign.zip" download>Scarica ZIP</a>
+      <button id="forgetBtn" class="button secondary danger" type="button" hidden>Rimuovi firma salvata</button>
+    </div>
+    <p id="installHint" role="status" hidden></p>
+    <div class="about-credit"><strong>Crediti</strong><br><a href="https://emanuelebdc.com/">Emanuele BDC</a> · <a href="THIRD_PARTY.md">PDF.js e pdf-lib</a> · <a href="APPLICATION-LICENSE.txt">Licenza MIT</a></div>
+  </dialog>
+  <dialog id="addDialog" aria-labelledby="addTitle">
+    <div class="about-top"><h2 id="addTitle">Aggiungi al PDF</h2><button id="closeAdd" type="button" class="button secondary" aria-label="Chiudi Aggiungi">×</button></div>
+    <div class="about-actions">
+      <button id="imageBtn" type="button" class="button secondary">Firma o timbro da file</button>
+      <button id="drawBtn" type="button" class="button primary">Disegna firma</button>
+      <button id="textBtn" type="button" class="button secondary">Scrivi testo</button>
+    </div>
+    <div id="drawPane" class="add-pane" hidden>
+      <p>Firma col dito, il mouse o la penna.</p>
+      <canvas id="signatureCanvas" width="900" height="360" aria-label="Area per disegnare la firma"></canvas>
+      <div class="about-actions"><button id="clearInk" type="button" class="button secondary">Cancella tratto</button><button id="addInk" type="button" class="button primary" disabled>Inserisci firma</button></div>
+    </div>
+    <div id="textPane" class="add-pane" hidden>
+      <label for="textValue">Nome, data o nota breve</label>
+      <textarea id="textValue" rows="3" maxlength="180" placeholder="Es. Emanuele BDC"></textarea>
+      <button id="addText" type="button" class="button primary">Inserisci testo</button>
+    </div>
+  </dialog>
   <input id="pdfInput" class="hidden-input" type="file" accept="application/pdf,.pdf">
   <input id="imageInput" class="hidden-input" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="vendor/pdf-lib.min.js"></script>
   <script type="module" src="app.js"></script>
+  <script src="install.js" defer></script>
 </body>
 </html>

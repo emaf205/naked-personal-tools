@@ -15,6 +15,30 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
   const newBtn = $('newBtn');
   const fileName = $('fileName');
   const toast = $('toast');
+  const storageKey = 'naked.pdf-sign.saved-signature.v1';
+  let internalClipboard = null;
+  let saved = null;
+  try {
+    const value = JSON.parse(localStorage.getItem(storageKey));
+    if (value?.dataUrl?.startsWith('data:image/png;base64,') && Number.isFinite(value.aspect) && value.aspect > 0) saved = value;
+  } catch {}
+  const selected = () => state.items.find(x => x.id === state.selectedId);
+  function refreshTools() {
+    const item = selected();
+    for (const id of ['duplicateBtn','cutBtn','copyBtn']) $(id).disabled = !item;
+    $('saveBtn').disabled = !item || item.kind === 'text';
+    $('cropBtn').disabled = !item || item.kind === 'text';
+    $('pasteBtn').disabled = !internalClipboard || !state.pages.length;
+    $('reuseBtn').hidden = !saved;
+    $('reuseBtn').disabled = !state.pages.length;
+    $('forgetBtn').hidden = !saved;
+    $('itemTools').hidden = !item && !internalClipboard && !saved;
+  }
+  function markSelected(id) {
+    state.selectedId = id;
+    pagesHost.querySelectorAll('.placed').forEach(el => el.classList.toggle('selected',el.dataset.id === id));
+    refreshTools();
+  }
 
   pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.min.mjs', import.meta.url).href;
 
@@ -40,7 +64,9 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
 
   function resetAll() {
     state.pdfBytes = null;
+    state.pdfProxy?.destroy().catch(() => {});
     state.pdfProxy = null;
+    $('editTools').hidden = true;
     state.fileName = '';
     state.pages = [];
     state.items = [];
@@ -53,6 +79,8 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
     exportBtn.disabled = true;
     newBtn.hidden = true;
     insertLabel.classList.add('disabled');
+    insertLabel.disabled = true;
+    refreshTools();
     pdfInput.value = '';
     imageInput.value = '';
   }
@@ -74,10 +102,13 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
       fileName.textContent = file.name;
       dropScreen.hidden = true;
       viewer.hidden = false;
+      await renderPages();
+      $('editTools').hidden = false;
       exportBtn.disabled = false;
       newBtn.hidden = false;
+      insertLabel.disabled = false;
       insertLabel.classList.remove('disabled');
-      await renderPages();
+      refreshTools();
       notify(`PDF caricato: ${proxy.numPages} pagina${proxy.numPages === 1 ? '' : 'e'}.`);
     } catch (err) {
       console.error(err);
@@ -143,7 +174,7 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
 
   function mostVisiblePageIndex() {
     if (!state.pages.length) return 0;
-    const top = 62;
+    const top = Math.max(0, document.querySelector('.toolbar').getBoundingClientRect().bottom);
     const bottom = window.innerHeight;
     let best = 0;
     let bestVisible = -1;
@@ -189,24 +220,8 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
 
     for (const file of list) {
       try {
-        const { dataUrl, aspect } = await imageFileToPng(file);
-        const p = state.pages[pageIndex];
-        const pageAspect = p.wrap.clientWidth / p.wrap.clientHeight;
-        let w = 0.27;
-        let h = (w * pageAspect) / aspect;
-        if (h > 0.28) { h = 0.28; w = (h * aspect) / pageAspect; }
-        const item = {
-          id: `img-${state.seq++}`,
-          name: file.name || 'Immagine',
-          pageIndex,
-          dataUrl,
-          x: clamp(0.5 - w / 2 + offset, 0, 1 - w),
-          y: clamp(0.5 - h / 2 + offset, 0, 1 - h),
-          w, h,
-          rotation: 0,
-        };
-        state.items.push(item);
-        state.selectedId = item.id;
+        const asset = await imageFileToPng(file);
+        placeAsset({...asset, name:file.name || 'Immagine', kind:'image'},pageIndex,offset);
         offset += 0.025;
       } catch (err) {
         console.error(err);
@@ -217,9 +232,80 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
     imageInput.value = '';
   }
 
-  function selectItem(id) {
-    state.selectedId = id;
+  function placeAsset(asset, pageIndex = mostVisiblePageIndex(), offset = 0) {
+    const p = state.pages[pageIndex];
+    if (!p) return;
+    const pageAspect = p.wrap.clientWidth / p.wrap.clientHeight;
+    let w = asset.kind === 'text' ? Math.min(.72,Math.max(.09,asset.aspect*.031/pageAspect)) : .27;
+    let h = w * pageAspect / asset.aspect;
+    if (h > .28) { h = .28; w = h * asset.aspect / pageAspect; }
+    const item = {...asset, id:'img-'+state.seq++, pageIndex, w, h, rotation:0,
+      x:clamp(.5-w/2+offset,0,1-w), y:clamp(.5-h/2+offset,0,1-h)};
+    state.items.push(item);
+    state.selectedId = item.id;
     renderItems();
+    return item;
+  }
+  function selectItem(id) { markSelected(id); }
+  function cloneOnPage(item,pageIndex,offset=0) {
+    if (!item || !state.pages[pageIndex]) return;
+    if (pageIndex !== item.pageIndex || offset === 0) return placeAsset({dataUrl:item.dataUrl,aspect:item.aspect,name:item.name,kind:item.kind},pageIndex);
+    const copy = {...item,id:'img-'+state.seq++,x:clamp(item.x+offset,0,1-item.w),y:clamp(item.y+offset,0,1-item.h)};
+    state.items.push(copy); state.selectedId=copy.id; renderItems();
+  }
+  function copySelection(cut = false) {
+    const item = selected();
+    if (!item) return;
+    internalClipboard = {...item};
+    if (cut) removeItem(item.id);
+    refreshTools();
+    notify(cut ? 'Elemento tagliato. Puoi incollarlo in un’altra pagina.' : 'Copiato negli appunti dell’app.');
+  }
+  function pasteSelection() {
+    if (!state.pages.length || !internalClipboard) return;
+    cloneOnPage(internalClipboard, mostVisiblePageIndex());
+    notify('Elemento incollato nella pagina visibile.');
+  }
+  function toImage(url){
+    return new Promise((resolve,reject) => {const image = new Image(); image.onload=()=>resolve(image); image.onerror=reject; image.src=url;});
+  }
+  function cropped(input, allowWhite) {
+    const width=input.width, height=input.height;
+    const bytes=input.getContext('2d').getImageData(0,0,width,height).data;
+    let x0=width,y0=height,x1=-1,y1=-1;
+    for(let i=0;i<bytes.length;i+=4){
+      if(bytes[i+3]<16 || (allowWhite && bytes[i]>=249 && bytes[i+1]>=249 && bytes[i+2]>=249)) continue;
+      const x=(i/4)%width, y=Math.floor(i/4/width);
+      x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);
+    }
+    if(x1<0)return null;
+    const pad=Math.max(2,Math.round(Math.min(width,height)*.02));
+    x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(width-1,x1+pad);y1=Math.min(height-1,y1+pad);
+    const out=document.createElement('canvas');
+    out.width=x1-x0+1;out.height=y1-y0+1;
+    out.getContext('2d').drawImage(input,x0,y0,out.width,out.height,0,0,out.width,out.height);
+    return {dataUrl:out.toDataURL('image/png'),aspect:out.width/out.height,x0,y0,width:out.width,height:out.height};
+  }
+  async function cropSelection() {
+    const item = selected(); if(!item || item.kind==='text')return;
+    try {
+      const image=await toImage(item.dataUrl);
+      if(!state.items.includes(item))return;
+      const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;
+      canvas.getContext('2d').drawImage(image,0,0);
+      const asset=cropped(canvas,true);
+      if (!asset || (asset.width===canvas.width && asset.height===canvas.height)) return notify('Non ho trovato margini bianchi o trasparenti da ritagliare.');
+      const oldW=item.w, oldH=item.h;
+      item.w=oldW*asset.width/canvas.width;item.h=oldH*asset.height/canvas.height;
+      const dx=((asset.x0+asset.width/2)/canvas.width-.5)*oldW;
+      const dy=((asset.y0+asset.height/2)/canvas.height-.5)*oldH;
+      const angle=item.rotation*Math.PI/180;
+      const wrap=state.pages[item.pageIndex].wrap;
+      const ratio=wrap.clientWidth/wrap.clientHeight;
+      item.x=clamp(item.x+(oldW-item.w)/2+dx*Math.cos(angle)-dy*Math.sin(angle)/ratio,0,1-item.w);
+      item.y=clamp(item.y+(oldH-item.h)/2+dx*Math.sin(angle)*ratio+dy*Math.cos(angle),0,1-item.h);
+      item.aspect=asset.aspect;item.dataUrl=asset.dataUrl;renderItems();notify('Margini ritagliati.');
+    } catch {notify('Non riesco a ritagliare questa immagine.',true);}
   }
 
   function removeItem(id) {
@@ -250,14 +336,14 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
       p.overlay.appendChild(el);
       bindPlaced(el, item, p);
     }
+    refreshTools();
   }
 
   function bindPlaced(el, item, page) {
     el.addEventListener('pointerdown', (e) => {
       if (e.target.closest('.resize') || e.target.closest('.rotate') || e.target.closest('.delete')) return;
       e.preventDefault(); e.stopPropagation();
-      state.selectedId = item.id;
-      el.classList.add('selected');
+      markSelected(item.id);
       const startX = e.clientX, startY = e.clientY;
       const start = { x: item.x, y: item.y };
       el.setPointerCapture?.(e.pointerId);
@@ -269,14 +355,15 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
         el.style.left = `${item.x * 100}%`;
         el.style.top = `${item.y * 100}%`;
       };
-      const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+      const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
       window.addEventListener('pointermove', move);
       window.addEventListener('pointerup', up, { once: true });
+      window.addEventListener('pointercancel', up, { once: true });
     });
 
     el.querySelector('.resize').addEventListener('pointerdown', (e) => {
       e.preventDefault(); e.stopPropagation();
-      state.selectedId = item.id; el.classList.add('selected');
+      markSelected(item.id);
       const startX = e.clientX, startY = e.clientY;
       const startW = item.w, startH = item.h;
       const aspectNorm = startW / startH;
@@ -296,23 +383,25 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
         el.style.width = `${item.w * 100}%`;
         el.style.height = `${item.h * 100}%`;
       };
-      const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+      const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
       window.addEventListener('pointermove', move);
       window.addEventListener('pointerup', up, { once: true });
+      window.addEventListener('pointercancel', up, { once: true });
     });
 
     el.querySelector('.rotate').addEventListener('pointerdown', (e) => {
       e.preventDefault(); e.stopPropagation();
-      state.selectedId = item.id; el.classList.add('selected');
+      markSelected(item.id);
       const move = (ev) => {
         const r = el.getBoundingClientRect();
         const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         item.rotation = Math.atan2(ev.clientY - cy, ev.clientX - cx) * 180 / Math.PI + 90;
         el.style.transform = `rotate(${item.rotation}deg)`;
       };
-      const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+      const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
       window.addEventListener('pointermove', move);
       window.addEventListener('pointerup', up, { once: true });
+      window.addEventListener('pointercancel', up, { once: true });
     });
 
     el.querySelector('.delete').addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); removeItem(item.id); });
@@ -393,11 +482,90 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
       notify('Errore durante l’esportazione del PDF.', true);
     } finally {
       exportBtn.disabled = false;
-      exportBtn.textContent = 'Esporta PDF';
+      exportBtn.textContent = 'Scarica PDF';
     }
   }
 
-  pdfInput.addEventListener('change', () => loadPdf(pdfInput.files[0]));
+  $('aboutBtn').addEventListener('click',()=>$('about').showModal());
+  $('closeAbout').addEventListener('click',()=>$('about').close());
+  $('openPdf').addEventListener('click',()=>pdfInput.click());
+  const addDialog=$('addDialog'), ink=$('signatureCanvas'), brush=ink.getContext('2d');
+  let strokeId=null, last=null;
+  function showPane(name){
+    $('drawPane').hidden=name!=='draw';
+    $('textPane').hidden=name!=='text';
+    if(name==='text')$('textValue').focus();
+  }
+  function clearInk(){
+    brush.clearRect(0,0,ink.width,ink.height);strokeId=null;last=null;$('addInk').disabled=true;
+  }
+  function point(e){
+    const bounds=ink.getBoundingClientRect();
+    return [(e.clientX-bounds.left)*ink.width/bounds.width,(e.clientY-bounds.top)*ink.height/bounds.height];
+  }
+  function draw(from,to){
+    brush.lineWidth=7;brush.lineCap='round';brush.lineJoin='round';brush.strokeStyle='#141414';
+    brush.beginPath();brush.moveTo(...from);brush.lineTo(...to);brush.stroke();
+    $('addInk').disabled=false;
+  }
+  ink.addEventListener('pointerdown',e=>{
+    if(strokeId!==null || e.button!==0)return;
+    e.preventDefault();strokeId=e.pointerId;ink.setPointerCapture?.(strokeId);last=point(e);draw(last,[last[0]+.01,last[1]]);
+  });
+  ink.addEventListener('pointermove',e=>{if(e.pointerId===strokeId){const next=point(e);draw(last,next);last=next;}});
+  for(const name of ['pointerup','pointercancel','lostpointercapture']) ink.addEventListener(name,e=>{if(e.pointerId===strokeId){strokeId=null;last=null;}});
+  $('clearInk').addEventListener('click',clearInk);
+  insertLabel.addEventListener('click',()=>{showPane(null);clearInk();$('textValue').value='';addDialog.showModal();});
+  $('closeAdd').addEventListener('click',()=>addDialog.close());
+  $('imageBtn').addEventListener('click',()=>{addDialog.close();imageInput.click();});
+  $('drawBtn').addEventListener('click',()=>showPane('draw'));
+  $('textBtn').addEventListener('click',()=>showPane('text'));
+  $('addInk').addEventListener('click',()=>{
+    const asset=cropped(ink,false);
+    if(!asset)return;
+    addDialog.close();placeAsset({...asset,name:'Firma a mano',kind:'image'});clearInk();notify('Firma aggiunta.');
+  });
+  $('addText').addEventListener('click',()=>{
+    const value=$('textValue').value.trim();if(!value){$('textValue').focus();return;}
+    const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');
+    const font='700 54px system-ui, sans-serif';
+    const lines=[];
+    ctx.font=font;
+    for(const paragraph of value.split('\n')){
+      let line='';
+      for(const token of Array.from(paragraph)){
+        if(line && ctx.measureText(line+token).width>1000){lines.push(line);line='';}
+        line+=token;
+      }
+      lines.push(line);
+    }
+    canvas.width=Math.ceil(Math.max(1,...lines.map(x=>ctx.measureText(x).width)))+20;
+    canvas.height=lines.length*70+12;
+    ctx.font=font;ctx.textBaseline='top';ctx.fillStyle='#141414';
+    lines.forEach((line,i)=>ctx.fillText(line,10,6+i*70));
+    addDialog.close();
+    placeAsset({dataUrl:canvas.toDataURL('image/png'),aspect:canvas.width/canvas.height,kind:'text',name:'Testo'});
+    notify('Testo aggiunto.');
+  });
+  $('duplicateBtn').addEventListener('click',()=>{const item=selected();if(item)cloneOnPage(item,item.pageIndex,.028);});
+  $('cutBtn').addEventListener('click',()=>copySelection(true));
+  $('copyBtn').addEventListener('click',()=>copySelection(false));
+  $('pasteBtn').addEventListener('click',pasteSelection);
+  $('cropBtn').addEventListener('click',cropSelection);
+  $('saveBtn').addEventListener('click',()=>{
+    const item=selected();
+    if(!item || item.kind==='text')return;
+    const value={dataUrl:item.dataUrl,aspect:item.aspect,name:'Firma salvata',kind:'image'};
+    try {localStorage.setItem(storageKey,JSON.stringify(value));saved=value;refreshTools();notify('Firma salvata in questo browser.');}
+    catch {notify('Non riesco a salvare la firma. Prova con un’immagine più piccola.',true);}
+  });
+  $('forgetBtn').addEventListener('click',()=>{
+    try {localStorage.removeItem(storageKey);saved=null;refreshTools();notify('Firma salvata rimossa.');}
+    catch {notify('Non riesco a rimuovere la firma salvata.',true);}
+  });
+  $('reuseBtn').addEventListener('click',()=>{if(saved)placeAsset(saved);});
+  refreshTools();
+  pdfInput.addEventListener('change', () => {if(pdfInput.files[0])loadPdf(pdfInput.files[0]);});
   imageInput.addEventListener('change', () => addImages(imageInput.files));
   exportBtn.addEventListener('click', exportPdf);
   newBtn.addEventListener('click', resetAll);
@@ -415,9 +583,21 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
   });
 
   window.addEventListener('keydown', (e) => {
+    if (document.querySelector('dialog[open]') || e.target.closest?.('input,textarea,[contenteditable]') || e.altKey || e.defaultPrevented) return;
     if ((e.key === 'Delete' || e.key === 'Backspace') && state.selectedId) {
-      e.preventDefault(); removeItem(state.selectedId);
+      e.preventDefault(); removeItem(state.selectedId); return;
     }
+    if (!(e.metaKey || e.ctrlKey) || e.shiftKey) return;
+    const key=e.key.toLowerCase(), item=selected();
+    if ((key==='c' || key==='x') && item && !window.getSelection()?.toString()) {e.preventDefault();copySelection(key==='x');}
+    if(key==='d' && item){e.preventDefault();cloneOnPage(item,item.pageIndex,.028);}
+    if(key==='v' && internalClipboard && state.pages.length){e.preventDefault();pasteSelection();}
+  });
+  window.addEventListener('paste',(e)=>{
+    if (document.querySelector('dialog[open]') || !state.pages.length || e.target.closest?.('input,textarea,[contenteditable]'))return;
+    const images=Array.from(e.clipboardData?.files||[]).filter(f=>/^image\/(png|jpeg|webp)$/i.test(f.type));
+    if(images.length){e.preventDefault();addImages(images);}
+
   });
 
   let resizeTimer;
