@@ -525,6 +525,42 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
   $('aboutBtn').addEventListener('click',()=>$('about').showModal());
   $('closeAbout').addEventListener('click',()=>$('about').close());
   $('openPdf').addEventListener('click',()=>pdfInput.click());
+  $('demoBtn').addEventListener('click', async () => {
+    const button=$('demoBtn'), open=$('openPdf');
+    if(button.disabled)return;
+    button.disabled=open.disabled=true;
+    dropScreen.setAttribute('aria-busy','true');
+    try {
+      const pdf=await PDFLib.PDFDocument.create();
+      const page=pdf.addPage([595.28,841.89]);
+      const regular=await pdf.embedFont(PDFLib.StandardFonts.Helvetica);
+      const bold=await pdf.embedFont(PDFLib.StandardFonts.HelveticaBold);
+      const ink=PDFLib.rgb(.09,.09,.09), quiet=PDFLib.rgb(.28,.29,.30), line=PDFLib.rgb(.65,.66,.68);
+      function label(value,x,y,size,font=regular,color=ink){page.drawText(value,{x,y,size,font,color});}
+      function field(name,y){
+        label(name,50,y,13,bold);
+        page.drawLine({start:{x:50,y:y-51},end:{x:545,y:y-51},thickness:1,color:line});
+      }
+      pdf.setTitle('Simple PDF Sign - Documento demo');
+      label('SIMPLE PDF SIGN  /  DEMO',50,773,12,bold);
+      label('Documento di prova',50,720,32,bold);
+      label('Esempio fittizio, senza valore legale.',50,681,14,regular,quiet);
+      label('Scrivi un nome o una data. Poi aggiungi una firma di prova.',50,637,13);
+      field('1. Testo',550);
+      field('2. Firma',425);
+      label('Scarica il PDF per vedere il risultato nel tuo lettore.',50,305,13,regular,quiet);
+      const bytes=await pdf.save();
+      const demo=new File([bytes],'simple-pdf-sign-demo.pdf',{type:'application/pdf'});
+      await loadPdf(demo);
+      if(!viewer.hidden)$('textBtn').focus({preventScroll:true});
+    } catch (error) {
+      console.error(error);
+      notify('Impossibile aprire il PDF demo. Riprova o apri un tuo PDF.',true);
+    } finally {
+      button.disabled=open.disabled=false;
+      dropScreen.removeAttribute('aria-busy');
+    }
+  });
   const addDialog=$('addDialog'), ink=$('signatureCanvas'), brush=ink.getContext('2d');
   let strokeId=null, last=null;
   function showPane(name){ $('drawPane').hidden=name!=='draw'; }

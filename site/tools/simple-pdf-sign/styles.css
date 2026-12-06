@@ -79,3 +79,6 @@ dialog h2{margin:.25rem 0 8px;font-size:clamp(21px,5vw,29px);line-height:1.16}
 @media(max-width:680px){.edit-tools{grid-template-columns:minmax(0,1fr)}.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.actions .button{padding-inline:3px;font-size:.875rem}.item-menu{max-width:calc(100vw - 28px)}}
 @media(max-width:260px){.actions{grid-template-columns:repeat(2,minmax(0,1fr))}.actions .primary{grid-column:1/-1}.document-bar{grid-template-columns:minmax(0,1fr) auto}.filename{grid-column:1/-1}.brand{flex-wrap:wrap}}
 @media(max-height:500px){.toolbar{position:static}}
+
+.start-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:100%}
+.start-actions .button{max-width:100%}

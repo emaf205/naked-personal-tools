@@ -1,6 +1,6 @@
 const base = self.registration.scope;
 const prefix = 'pdf-sign:' + base + ':';
-const cache = prefix + 'v3';
+const cache = prefix + 'v4';
 const shell = './';
 const files = [shell,'styles.css','app.js','install.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','APPLICATION-LICENSE.txt','THIRD_PARTY.md',
   'vendor/pdf.min.mjs','vendor/pdf.worker.min.mjs','vendor/pdf-lib.min.js'];
