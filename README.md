@@ -1,38 +1,36 @@
-# NAKED. — Personal Tools
+# NAKED. Personal Tools
 
-A personal, local-first workbench for Emanuele BDC. One installable PWA, independent tools, a shared visual identity.
+**An installable, local-first workbench for turning ideas, prompts and visual references into prototypes and build kits.** Six independent browser tools, one shared interface, by [Emanuele BDC](https://emanuelebdc.com/).
 
-## Tools
+[Open the live workbench on Cloudflare](https://naked-personal-tools.emagumroad.workers.dev/)
 
-| Tool | Version | Purpose |
-|---|---|---|
-| [PWA Builder](site/tools/pwa-builder/index.html) | 3.1 | Six-step agentic PWA kit generator |
-| [Idea Prototype Builder](site/tools/idea-prototype-builder/index.html) | 3.1 | General-purpose guided software prototype brief and build kit |
-| [Instant UX](site/tools/instant-ux/index.html) | 1.0 | Visual reference & mockup to sampled color palette, design DNA & 1-click Master Prompt |
+![NAKED. Personal Tools home: illustrated cards for the six tools](docs/screenshots/naked-personal-tools.jpg)
 
-Idea Prototype Builder is a new streamlined implementation inspired by the original `emaf205/app-prototype-builder` V2 schema; it is not a byte-for-byte migration of the 45-field engine. Flow Launcher, AI-to-Tool Engine, and Pipeline Hub have been preserved under `releases/`. PWA Builder's independent release is preserved under `releases/pwa-builder/`.
+## The tools
+
+| Tool | What it does |
+|---|---|
+| [PWA Builder](site/tools/pwa-builder/index.html) | Designs an installable, offline-ready app and exports an agent-ready build kit. |
+| [Idea Prototype Builder](site/tools/idea-prototype-builder/index.html) | Turns an idea into a structured prototype brief and kit for a utility, dashboard or website. |
+| [Instant UX](site/tools/instant-ux/index.html) | Extracts a palette and design direction from a visual reference and prepares a reusable prompt. |
+| [Prompt to App Studio](site/tools/prompt-to-app/index.html) | Converts a prompt or workflow into an app specification and build instructions. |
+| [Wireframe & Asset Studio](site/tools/wireframe-studio/index.html) | Plans screen structure and the visual assets a prototype will need. |
+| [Site Template Builder](site/tools/site-template-builder/index.html) | Builds a starting template for a site, with reusable sections and styling choices. |
+
+Tools and archived standalone releases are separate. The hub's install button uses its PWA manifest; browser-dependent capabilities like dictation, clipboard and microphone may require permission. Local files are not uploaded automatically by the hub; browser dictation can use the browser provider.
 
 ## Run locally
 
-Open `site/index.html` directly for basic local use, or run `python3 -m http.server 8765 --directory site` and visit `http://localhost:8765/`. Installation and service workers require HTTPS or localhost. Browser-dependent features (microphone, dictation, sharing, clipboard) may require permissions and a secure origin.
+```bash
+python3 -m http.server 8765 --directory site
+```
+
+Open [localhost:8765](http://localhost:8765/). HTTPS or localhost is required for service workers and app installation.
 
 ## Deploy
 
-Netlify: import the existing GitHub repository and use the provided `netlify.toml`, or unzip the deploy ZIP and upload its contents through Netlify Drop. No build step. Install from the homepage. GitHub privacy does not make a deployed website private; configure access separately if needed.
+**Cloudflare Workers Builds** tracks the `main` branch. It stages the public `site/` assets with `node scripts/prepare-cloudflare.mjs`, then deploys them to the live Worker. Repository documentation, archived releases, agent instructions and local Netlify state are not part of the site. Netlify remains available through the existing `netlify.toml`.
 
-## Add a tool
+For a new tool, add its page under `site/tools/`, link it from the hub, and add its runtime assets to the service worker cache list. Bump that cache's version when changing an offline release. See [the hub spec](docs/HUB_SPEC.md) and [validation](VALIDATION.md).
 
-Add `site/tools/<slug>/index.html`, a card in `site/index.html`, and its runtime files to `FILES` in `site/sw.js`. Increment the cache version whenever a release changes. Keep tools independent and avoid cross-tool storage key collisions. Do not register nested service workers in the portal. Preserve original standalone releases under `releases/`.
-
-## Privacy and quality
-
-Local files are not uploaded automatically. Browser dictation may use its provider. No analytics, accounts, API credentials or CDN. Review the validation report before publishing. The kit is a build specification and baseline, not a guarantee of an AI-produced app.
-
-Made with love in Milan by emanuelebdc.com.
-
-## Visual identities
-
-PWA Builder uses teal (`#52e5cf`); Idea Prototype Builder uses orange (`#ffb36b`). Each tool has a distinct illustrated catalog card. Color supports, but never replaces, text labels and selected-state indicators. New tools should choose one distinct accessible accent and a functional illustration. Original release files remain unchanged.
-
-## Antigravity creative workspace
-Start with [START.md](START.md). Workspace rules are in `AGENTS.md` and five on-demand skills under `.agents/skills/`. The official Antigravity format uses these paths. See `docs/HUB_SPEC.md`, `docs/DESIGN_SYSTEM.md` and `docs/RELEASE.md`. Run `python3 scripts/check_hub.py` (Node optional for syntax checks). This portable folder includes the two existing tools and release backups; no new web tools are claimed. It is not a Git clone; reconcile with the existing remote before committing.
+See [LICENSE.md](LICENSE.md) for reuse terms.
