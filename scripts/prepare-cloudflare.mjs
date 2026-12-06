@@ -1,4 +1,4 @@
-import { cp, mkdir, rm, stat } from 'node:fs/promises';
+import { cp, mkdir, rm, stat, readFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,4 +16,9 @@ await cp(input, output, {
 });
 const pdfTool = join(output, 'tools', 'simple-pdf-sign');
 await makeToolZip(pdfTool, join(pdfTool, 'simple-pdf-sign.zip'));
+const studioTool = join(output, 'tools', 'studio-voce');
+await makeToolZip(studioTool, join(studioTool, 'studio-voce.zip'), {
+  folder: 'studio-voce',
+  extras: [['studio-voce-local.py', await readFile(join(root, 'local', 'studio-voce-local.py'))]],
+});
 console.log('Cloudflare public assets prepared from site/.');

@@ -21,6 +21,11 @@
         <h1 class="brand-title">STUDIO VOCE</h1>
         <p class="brand-sub">Riduci il rumore e confronta la voce prima e dopo. <strong>Nessun upload.</strong></p>
       </div>
+      <div class="distribution">
+        <button id="installBtn" class="btn btn-secondary" type="button" hidden>Installa app</button>
+        <a id="zipLink" class="btn btn-secondary" href="studio-voce.zip" download hidden>Scarica ZIP</a>
+        <p id="installHint" role="status" hidden></p>
+      </div>
     </div>
   </header>
 
@@ -277,5 +282,6 @@
 
   <script src="dsp-engine.js"></script>
   <script src="app.js"></script>
+  <script src="install.js" defer></script>
 </body>
 </html>

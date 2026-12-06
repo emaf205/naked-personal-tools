@@ -1,4 +1,4 @@
-const CACHE_NAME = 'studio-voce:'+self.registration.scope+':v1.1.0';
+const CACHE_NAME = 'studio-voce:'+self.registration.scope+':v1.1.1';
 const ASSETS_TO_CACHE = [
   './',
   'index.html',
@@ -6,6 +6,7 @@ const ASSETS_TO_CACHE = [
   'dsp-engine.js',
   'spectral-worker.js',
   'app.js',
+  'install.js',
   'manifest.webmanifest',
   'assets/icon-192.png',
   'assets/icon-512.png',

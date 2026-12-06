@@ -22,12 +22,19 @@ async function entries(dir,path=''){
   }
   return result;
 }
-export async function makeToolZip(dir, out){
+export async function makeToolZip(dir, out, {folder='simple-pdf-sign', extras=[]}={}){
+  if(!/^[a-z0-9-]+$/.test(folder))throw new Error('Invalid ZIP folder');
   const files=await entries(dir);
+  const known=new Set(files.map(([rel])=>rel));
+  for(const [rel,content] of extras){
+    if(!/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(rel) || known.has(rel))throw new Error('Invalid or duplicate ZIP entry: '+rel);
+    files.push([rel,content]);
+    known.add(rel);
+  }
   const local=[], central=[];
   let offset=0, centralSize=0;
   for(const [rel,content] of files){
-    const name=Buffer.from('simple-pdf-sign/'+rel);
+    const name=Buffer.from(folder+'/'+rel);
     const payload=deflateRawSync(content);
     const crc=crc32(content);
     const h=Buffer.alloc(30), d=Buffer.alloc(46);

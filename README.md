@@ -60,7 +60,7 @@ See [LICENSE.md](LICENSE.md) for reuse terms.
 
 ## Studio Voce · lezioni lunghe
 
-Il [tool web](https://naked-personal-tools.emagumroad.workers.dev/tools/studio-voce/) funziona nel browser. Su Mac puoi anche aprirlo con `./naked voce`. Per registrazioni lunghe usa il comando locale, con Python 3 e FFmpeg installati:
+Il [tool web](https://naked-personal-tools.emagumroad.workers.dev/tools/studio-voce/) si può installare come PWA oppure scaricare come [ZIP autonomo](https://naked-personal-tools.emagumroad.workers.dev/tools/studio-voce/studio-voce.zip). Su Mac puoi anche aprirlo con `./naked voce`. Per registrazioni lunghe usa il comando locale, con Python 3 e FFmpeg installati:
 
 ```bash
 python3 local/studio-voce-local.py "/percorso/lezione.m4a" --anteprima

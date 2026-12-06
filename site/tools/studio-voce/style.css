@@ -940,3 +940,6 @@ kbd {
 [hidden]{display:none!important}.process-actions{display:flex;gap:8px;flex-wrap:wrap}.process-actions .btn{flex:1 1 11rem;min-height:44px}.app-message{margin:12px 0 0;padding:10px 12px;border:1px solid #6b6b61;background:#fff;color:#161616}.app-message.is-error{border-color:#92291b;color:#771d16}:focus-visible{outline:2px solid #3459a3;outline-offset:3px}
 
 .drop-sub .btn-link{min-height:44px}.brand-badge:focus-visible{outline-offset:3px}.footer-tech a{color:inherit;text-decoration:underline}
+
+.distribution{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start;gap:8px}.distribution .btn{min-height:44px;text-decoration:none}.distribution p{width:100%;margin:0;color:#242424;font-size:1rem}
+@media(max-width:680px){.distribution{justify-content:flex-start}.distribution .btn{padding-inline:.7rem}}
