@@ -26,15 +26,17 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
   const selected = () => state.items.find(x => x.id === state.selectedId);
   function refreshTools() {
     const item = selected();
-    for (const id of ['duplicateBtn','cutBtn','copyBtn']) $(id).disabled = !item;
+    const ready=!!state.pages.length;
+    for (const id of ['duplicateBtn','cutBtn','copyBtn']) $(id).hidden = $(id).disabled = !item;
     $('editTextBtn').hidden = item?.kind !== 'text';
-    $('saveBtn').disabled = !item || item.kind === 'text';
-    $('cropBtn').disabled = !item || item.kind === 'text';
-    $('pasteBtn').disabled = !internalClipboard || !state.pages.length;
-    $('reuseBtn').hidden = !saved;
-    $('reuseBtn').disabled = !state.pages.length;
+    $('saveBtn').hidden = $('saveBtn').disabled = !item || item.kind === 'text';
+    $('cropBtn').hidden = $('cropBtn').disabled = !item || item.kind === 'text';
+    $('pasteBtn').hidden = $('pasteBtn').disabled = !internalClipboard || !ready;
+    $('reuseBtn').hidden = $('signatureSavedBtn').hidden = !saved || !ready;
     $('forgetBtn').hidden = !saved;
-    $('itemTools').hidden = !!draft || (!item && !internalClipboard && !saved);
+    const tools=$('itemTools');
+    tools.hidden = !ready || !!draft || (!item && !internalClipboard && !saved);
+    if(tools.hidden)tools.open=false;
   }
   function markSelected(id) {
     state.selectedId = id;
@@ -101,11 +103,13 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
       cancelDraft();
       setTextMode(false);
       state.pdfBytes = bytes;
+      state.pdfProxy?.destroy().catch(() => {});
       state.pdfProxy = proxy;
       state.fileName = file.name;
       state.items = [];
       state.selectedId = null;
       fileName.textContent = file.name;
+      fileName.title = file.name;
       dropScreen.hidden = true;
       viewer.hidden = false;
       await renderPages();
@@ -123,7 +127,7 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
   }
 
   function targetCssWidth(baseWidth) {
-    const available = Math.max(280, Math.min(960, window.innerWidth - 38));
+    const available = Math.max(120, Math.min(960, window.innerWidth - 28));
     return Math.min(baseWidth * 1.32, available);
   }
 
@@ -660,11 +664,22 @@ import * as pdfjsLib from './vendor/pdf.min.mjs';
     catch {notify('Non riesco a rimuovere la firma salvata.',true);}
   });
   $('reuseBtn').addEventListener('click',()=>{if(saved)placeAsset(saved);});
+  $('signatureSavedBtn').addEventListener('click',()=>{if(saved){addDialog.close();placeAsset(saved);}});
+  const toolMenu=$('itemTools'), toolSummary=$('itemSummary');
+  toolMenu.addEventListener('click',e=>{
+    if(!e.target.closest('.item-menu button'))return;
+    if(toolMenu.open){
+      toolMenu.open=false;
+      if(!draft && !toolMenu.hidden)toolSummary.focus({preventScroll:true});
+    }
+  });
+  document.addEventListener('pointerdown',e=>{if(toolMenu.open && !toolMenu.contains(e.target))toolMenu.open=false;});
+  toolMenu.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();toolMenu.open=false;toolSummary.focus({preventScroll:true});}});
   refreshTools();
   pdfInput.addEventListener('change', () => {if(pdfInput.files[0])loadPdf(pdfInput.files[0]);});
   imageInput.addEventListener('change', () => addImages(imageInput.files));
   exportBtn.addEventListener('click', exportPdf);
-  newBtn.addEventListener('click', resetAll);
+  newBtn.addEventListener('click',()=>{pdfInput.value='';pdfInput.click();});
 
   dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
   dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));

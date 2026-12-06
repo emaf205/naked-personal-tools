@@ -18,22 +18,27 @@
       <div class="brand"><a id="catalogLink" href="../../">NAKED.</a><span>Simple PDF Sign</span></div>
       <button id="aboutBtn" class="button secondary" type="button" aria-haspopup="dialog">About</button>
       <div id="editTools" class="edit-tools" hidden>
-        <div id="fileName" class="filename"></div>
-        <div class="actions">
-          <button id="newBtn" class="button secondary" type="button" hidden>Nuovo PDF</button>
-          <button id="insertLabel" class="button secondary disabled" type="button" disabled>Firma</button>
-          <button id="textBtn" class="button secondary" type="button" aria-pressed="false">Testo</button>
-          <button id="exportBtn" class="button primary" type="button" disabled>Scarica PDF</button>
+        <div class="document-bar">
+          <div id="fileName" class="filename"></div>
+          <button id="newBtn" class="button change-file" type="button" aria-label="Cambia PDF" hidden>Cambia</button>
+          <details id="itemTools" hidden class="item-tools">
+            <summary id="itemSummary" class="button secondary">Azioni <span aria-hidden="true">⌄</span></summary>
+            <div class="item-menu" role="group" aria-label="Azioni sul documento">
+              <button id="editTextBtn" type="button" class="button secondary" hidden>Modifica testo</button>
+              <button id="duplicateBtn" type="button" class="button secondary" disabled>Duplica</button>
+              <button id="cutBtn" type="button" class="button secondary" disabled>Taglia</button>
+              <button id="copyBtn" type="button" class="button secondary" disabled>Copia</button>
+              <button id="pasteBtn" type="button" class="button secondary" disabled>Incolla</button>
+              <button id="cropBtn" type="button" class="button secondary" disabled>Ritaglia margini</button>
+              <button id="saveBtn" type="button" class="button secondary" disabled>Salva firma</button>
+              <button id="reuseBtn" type="button" class="button secondary" hidden>Usa firma salvata</button>
+            </div>
+          </details>
         </div>
-        <div id="itemTools" hidden class="item-tools" role="group" aria-label="Azioni sull’elemento selezionato">
-          <button id="editTextBtn" type="button" class="button secondary" hidden>Modifica testo</button>
-          <button id="duplicateBtn" type="button" class="button secondary" disabled>Duplica</button>
-          <button id="cutBtn" type="button" class="button secondary" disabled>Taglia</button>
-          <button id="copyBtn" type="button" class="button secondary" disabled>Copia</button>
-          <button id="pasteBtn" type="button" class="button secondary" disabled>Incolla</button>
-          <button id="cropBtn" type="button" class="button secondary" disabled>Ritaglia margini</button>
-          <button id="saveBtn" type="button" class="button secondary" disabled>Salva firma</button>
-          <button id="reuseBtn" type="button" class="button secondary" hidden>Usa firma salvata</button>
+        <div class="actions" role="group" aria-label="Strumenti PDF">
+          <button id="textBtn" class="button secondary" type="button" aria-pressed="false">Testo</button>
+          <button id="insertLabel" class="button secondary disabled" type="button" disabled>Firma</button>
+          <button id="exportBtn" class="button primary" type="button" disabled>Scarica PDF</button>
         </div>
       </div>
     </header>
@@ -49,7 +54,7 @@
     </section>
 
     <section id="viewer" class="viewer" hidden>
-      <div id="viewerHint" class="viewer-hint" role="status">Usa Testo per scrivere sulla pagina, oppure Firma per aggiungere una firma o un timbro.</div>
+      <div id="viewerHint" class="viewer-hint" role="status">Scegli Testo o Firma per aggiungere qualcosa al PDF.</div>
       <div id="pages" class="pages"></div>
     </section>
 
@@ -78,6 +83,7 @@
     <div class="about-actions">
       <button id="imageBtn" type="button" class="button secondary">Firma o timbro da file</button>
       <button id="drawBtn" type="button" class="button primary">Disegna firma</button>
+      <button id="signatureSavedBtn" type="button" class="button secondary" hidden>Usa firma salvata</button>
     </div>
     <div id="drawPane" class="add-pane" hidden>
       <p>Firma col dito, il mouse o la penna.</p>
