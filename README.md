@@ -1,6 +1,6 @@
 # NAKED. Personal Tools
 
-**An installable, local-first workbench for turning ideas, prompts and visual references into prototypes and build kits.** Eight independent browser tools, one shared interface, by [Emanuele BDC](https://emanuelebdc.com/).
+**An installable, local-first workbench for turning ideas, prompts and visual references into prototypes and build kits.** Nine independent browser tools, one shared interface, by [Emanuele BDC](https://emanuelebdc.com/).
 
 [Open the live workbench on Cloudflare](https://naked-personal-tools.emagumroad.workers.dev/)
 
@@ -16,10 +16,9 @@
 | [Prompt to App Studio](site/tools/prompt-to-app/index.html) | Converts a prompt or workflow into an app specification and build instructions. |
 | [Wireframe & Asset Studio](site/tools/wireframe-studio/index.html) | Plans screen structure and the visual assets a prototype will need. |
 | [Site Template Builder](site/tools/site-template-builder/index.html) | Builds a starting template for a site, with reusable sections and styling choices. |
-
 | [Transcript to Article](site/tools/transcript-to-article/index.html) | Cleans TXT, SRT and VTT and exports a draft as Markdown or HTML. No AI or upload. |
-
 | [Simple PDF Sign](site/tools/simple-pdf-sign/index.html) | Add an imported or hand-drawn signature, a stamp, or text to a PDF. No upload or certified digital signature. |
+| [Studio Voce](site/tools/studio-voce/index.html) | Reduce steady voice noise, audition a 20-second A/B preview and export WAV. No AI or upload. |
 
 Tools and archived standalone releases are separate. The hub's install button uses its PWA manifest; browser-dependent capabilities like dictation, clipboard and microphone may require permission. Local files are not uploaded automatically by the hub; browser dictation can use the browser provider.
 
@@ -32,10 +31,11 @@ Run from the root of this repository with Python 3 installed. No packages, AI ac
 ./naked palette
 ./naked transcript
 ./naked pdf
+./naked voce
 ./naked palette "/path/to/screenshot.png"
 ```
 
-- `./naked` opens a local browser menu with the eight site tools and the new Palette interface.
+- `./naked` opens a local browser menu with the nine site tools and the new Palette interface.
 - `./naked palette` opens the no-AI palette tool directly. Drop an image, or provide it on the command line. The tool samples pixels and exports CSS or JSON. It does not send the image to a server outside your computer.
 - Keep the Terminal window open. Press **Ctrl+C** to stop. If port 8765 is already in use, add `--port 8766`. Use `--no-browser` to print the local URL without opening it.
 - The local launcher runs separately from the public Cloudflare site. Existing tools keep their original capabilities; browser-provided dictation can still use the browser's provider if you opt in to it.
@@ -57,3 +57,14 @@ For a new tool, add its page under `site/tools/`, link it from the hub, and add 
 See [LICENSE.md](LICENSE.md) for reuse terms.
 
 **Simple PDF Sign:** open About in the live tool to install the standalone PWA or download its offline ZIP. The ZIP includes the app and license notices, never your documents or saved signature.
+
+## Studio Voce · lezioni lunghe
+
+Il [tool web](https://naked-personal-tools.emagumroad.workers.dev/tools/studio-voce/) funziona nel browser. Su Mac puoi anche aprirlo con `./naked voce`. Per registrazioni lunghe usa il comando locale, con Python 3 e FFmpeg installati:
+
+```bash
+python3 local/studio-voce-local.py "/percorso/lezione.m4a" --anteprima
+python3 local/studio-voce-local.py "/percorso/lezione.m4a"
+```
+
+Il comando non carica file online e non sovrascrive l'originale. I filtri da terminale e quelli del browser sono distinti.

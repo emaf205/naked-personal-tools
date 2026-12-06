@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f3">
+  <title>STUDIO VOCE — Pulizia audio locale</title>
+  <meta name="description" content="Riduci il rumore costante dalle registrazioni vocali, confronta l’anteprima ed esporta un WAV. Nessun upload.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="shell header-inner">
+      <div class="brand-group">
+        <a class="brand-badge" href="../../index.html">← NAKED. Personal Tools</a>
+        <h1 class="brand-title">STUDIO VOCE</h1>
+        <p class="brand-sub">Riduci il rumore e confronta la voce prima e dopo. <strong>Nessun upload.</strong></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="shell main-grid">
+
+      <!-- SEZIONE 1: CARICAMENTO AUDIO -->
+      <section class="card drop-card">
+        <div class="card-header">
+          <span class="step-num">01</span>
+          <h2 class="card-title">CARICA O REGISTRA AUDIO</h2>
+        </div>
+
+        <div class="dropzone" id="dropZone" aria-label="Area di trascinamento per file audio">
+          <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.webm" class="visually-hidden" tabindex="-1" aria-label="File audio">
+          <div class="drop-icon">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <p class="drop-text">Trascina qui il tuo file audio</p>
+          <p class="drop-sub">oppure <button type="button" class="btn-link" id="browseAudio">sfoglia dal dispositivo</button></p>
+          <span class="drop-formats">MP3 • WAV • M4A • AAC • OGG • FLAC</span>
+        </div>
+
+        <!-- File caricato info -->
+        <div class="file-info-card" id="fileInfoCard" style="display: none;">
+          <div class="file-info-left">
+            <div class="audio-icon-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="16" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <p class="file-name" id="fileNameDisplay">audio.mp3</p>
+              <p class="file-meta" id="fileMetaDisplay">Caricamento...</p>
+            </div>
+          </div>
+          <button type="button" class="btn-icon" id="btnRemoveFile" title="Rimuovi file">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Azioni rapide Demo & Registrazione -->
+        <div class="quick-actions">
+          <button type="button" class="btn btn-secondary" id="btnDemo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            Prova Audio Demo (Rumore + Eco)
+          </button>
+          <button type="button" class="btn btn-secondary" id="btnRecord">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+              <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+            Registra Microfono
+          </button>
+        </div>
+      </section>
+
+      <!-- SEZIONE 2: OPZIONI & TOGGLE -->
+      <section class="card options-card">
+        <div class="card-header">
+          <span class="step-num">02</span>
+          <h2 class="card-title">IMPOSTAZIONI EFFETTO STUDIO</h2>
+        </div>
+
+        <!-- Slider Intensità -->
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="sliderIntensity" class="slider-label">INTENSITÀ STUDIO VOCE</label>
+            <span class="slider-val" id="valIntensity">45%</span>
+          </div>
+          <input type="range" id="sliderIntensity" min="0" max="100" value="45" step="5" class="custom-slider">
+          <p class="slider-desc">Regola l'aggressività complessiva dell'eliminazione rumore ed estensione frequenze.</p>
+        </div>
+
+        <!-- Griglia Toggle -->
+        <div class="toggles-list">
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-title">Rimozione Rumore Fondo</span>
+              <span class="toggle-desc">Riduzione di rumore costante e ronzio elettrico.</span>
+            </div>
+            <div class="switch-container">
+              <input type="checkbox" id="toggleDenoise" checked class="switch-input">
+              <span class="switch-slider"></span>
+            </div>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-title">Riflessi della stanza</span>
+              <span class="toggle-desc">Attenua leggermente le code. Non elimina un’eco marcata.</span>
+            </div>
+            <div class="switch-container">
+              <input type="checkbox" id="toggleDereverb" class="switch-input">
+              <span class="switch-slider"></span>
+            </div>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-title">Presenza &amp; Calore Broadcast</span>
+              <span class="toggle-desc">Equalizzazione leggera per dare presenza alla voce.</span>
+            </div>
+            <div class="switch-container">
+              <input type="checkbox" id="toggleWarmth" class="switch-input">
+              <span class="switch-slider"></span>
+            </div>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-title">Compressione &amp; De-Esser</span>
+              <span class="toggle-desc">Uniforma parole sussurrate e urlate; ammorbidisce le sibilanti 'S' aspre.</span>
+            </div>
+            <div class="switch-container">
+              <input type="checkbox" id="toggleDynamics" checked class="switch-input">
+              <span class="switch-slider"></span>
+            </div>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-title">Regola il picco di uscita</span>
+              <span class="toggle-desc">Avvicina il picco a −1 dBFS con un aumento massimo di 6 dB.</span>
+            </div>
+            <div class="switch-container">
+              <input type="checkbox" id="toggleNormalize" checked class="switch-input">
+              <span class="switch-slider"></span>
+            </div>
+          </label>
+
+        </div>
+
+        <!-- Pulsante Elaborazione -->
+        <div class="action-box">
+          <div class="process-actions">
+            <button type="button" class="btn btn-secondary" id="btnPreview" disabled>Anteprima 20 s</button>
+            <button type="button" class="btn btn-primary" id="btnProcess" disabled>Elabora tutto</button>
+            <button type="button" class="btn btn-secondary" id="btnCancel" hidden>Annulla</button>
+          </div>
+          <p id="appMessage" class="app-message" role="status" hidden></p>
+
+          <!-- Barra di Progresso -->
+          <div class="progress-box" id="progressBox" style="display: none;">
+            <div class="progress-meta">
+              <span class="progress-label" id="progressLabel">Inizializzazione DSP...</span>
+              <span class="progress-percent" id="progressPercent">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressBar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SEZIONE 3: PLAYER A/B & DOWNLOAD -->
+      <section class="card player-card" id="playerSection" style="display: none;">
+        <div class="card-header player-header">
+          <div>
+            <span class="step-num">03</span>
+            <h2 class="card-title">CONFRONTO A/B &amp; DOWNLOAD</h2>
+          </div>
+          <span class="mode-badge badge-cleaned" id="modeBadge">PULITO STUDIO</span>
+        </div>
+
+        <!-- Switch A/B Istantaneo -->
+        <div class="ab-switch-container">
+          <button type="button" class="ab-btn" id="btnSwitchOriginal" aria-pressed="false">
+            <span class="ab-indicator">A</span>
+            ORIGINALE (CON ECO E RUMORE)
+          </button>
+          <button type="button" class="ab-btn active" id="btnSwitchCleaned" aria-pressed="true">
+            <span class="ab-indicator">B</span>
+            PULITO STUDIO VOCE
+          </button>
+        </div>
+        <p class="ab-hint">💡 Clicca su A o B durante la riproduzione (o premi tasto <kbd>S</kbd>) per sentire istantaneamente la differenza.</p>
+
+        <!-- Waveform Canvas -->
+        <div class="waveform-container">
+          <canvas id="waveformCanvas" height="120"></canvas>
+          <div class="timeline-bar" id="timelineBar">
+            <div class="timeline-progress" id="timelineProgress"></div>
+          </div>
+        </div>
+
+        <!-- Controlli Player -->
+        <div class="player-controls">
+          <button type="button" class="btn-play" id="btnPlayPause" aria-label="Riproduci o Metti in pausa">
+            <svg width="24" height="24" viewBox="0 0 24 24" id="btnPlayIcon">
+              <polygon points="6,4 20,12 6,20" fill="currentColor"/>
+            </svg>
+          </button>
+
+          <div class="timecode">
+            <span id="timeCurrent">00:00</span> / <span id="timeTotal">00:00</span>
+          </div>
+
+          <div class="stats-pills">
+            <div class="stat-item">
+              <span class="stat-label">PICCO DI USCITA</span>
+              <span class="stat-value" id="statsReduction">–</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">DURATA</span>
+              <span class="stat-value" id="statsDuration">00:00</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">TEMPO DI ELABORAZIONE</span>
+              <span class="stat-value" id="statsSpeed">–</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Download Finale -->
+        <div class="download-action">
+          <button type="button" class="btn btn-download btn-block" id="btnDownload">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            SCARICA AUDIO PULITO (.WAV)
+          </button>
+          <p class="download-note">WAV PCM 16 bit. La frequenza dipende dal browser.</p>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="shell footer-inner">
+      <p class="footer-copy">STUDIO VOCE v1.1 • Progettato da <a href="https://emanuelebdc.com" target="_blank" rel="noopener">Emanuele BDC</a> (EmaF205)</p>
+      <p class="footer-tech">Per lezioni intere, usa il <a href="https://github.com/emaf205/naked-personal-tools#studio-voce--lezioni-lunghe">comando locale per Mac</a>.</p>
+    </div>
+  </footer>
+
+  <script src="dsp-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
