@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Inserisci firme, timbri e immagini nei PDF direttamente dal browser.">
+  <meta name="description" content="Aggiungi testo, firme e timbri direttamente su un PDF. Nessun upload.">
   <title>NAKED. — Simple PDF Sign</title>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#141414">
@@ -21,10 +21,12 @@
         <div id="fileName" class="filename"></div>
         <div class="actions">
           <button id="newBtn" class="button secondary" type="button" hidden>Nuovo PDF</button>
-          <button id="insertLabel" class="button secondary disabled" type="button" disabled>＋ Aggiungi</button>
+          <button id="insertLabel" class="button secondary disabled" type="button" disabled>Firma</button>
+          <button id="textBtn" class="button secondary" type="button" aria-pressed="false">Testo</button>
           <button id="exportBtn" class="button primary" type="button" disabled>Scarica PDF</button>
         </div>
-        <div id="itemTools" hidden class="item-tools" role="group" aria-label="Azioni sulla firma">
+        <div id="itemTools" hidden class="item-tools" role="group" aria-label="Azioni sull’elemento selezionato">
+          <button id="editTextBtn" type="button" class="button secondary" hidden>Modifica testo</button>
           <button id="duplicateBtn" type="button" class="button secondary" disabled>Duplica</button>
           <button id="cutBtn" type="button" class="button secondary" disabled>Taglia</button>
           <button id="copyBtn" type="button" class="button secondary" disabled>Copia</button>
@@ -38,19 +40,16 @@
 
     <section id="dropScreen" class="drop-screen">
       <div id="dropZone" class="drop-zone">
-        <div class="drop-copy">
-          <div class="eyebrow"><span aria-hidden="true"></span> SIMPLE PDF SIGN</div>
-          <h1>Firma un PDF.</h1>
-          <p>Apri o trascina un PDF. Aggiungi una firma, un timbro o una nota. Scarica la tua copia.</p>
-          <button id="openPdf" type="button" class="button primary">Apri PDF <span aria-hidden="true">↗</span></button>
-          <small>Nessun upload. Firma visiva, non certificata.</small>
-        </div>
-        <picture class="landscape" aria-hidden="true"><img src="ridge.svg" alt="" width="980" height="490"></picture>
+        <img src="icon.svg" width="56" height="56" alt="">
+        <h1>Firma un PDF</h1>
+        <p>Scrivi sulla pagina, aggiungi una firma o un timbro e scarica una copia.</p>
+        <button id="openPdf" type="button" class="button primary">Apri PDF</button>
+        <small>Puoi anche trascinarlo qui. Nessun upload.</small>
       </div>
     </section>
 
     <section id="viewer" class="viewer" hidden>
-      <div class="viewer-hint">Trascina le immagini per spostarle · usa l’angolo per ridimensionare · il pallino per ruotare</div>
+      <div id="viewerHint" class="viewer-hint" role="status">Usa Testo per scrivere sulla pagina, oppure Firma per aggiungere una firma o un timbro.</div>
       <div id="pages" class="pages"></div>
     </section>
 
@@ -60,9 +59,9 @@
   <dialog id="about" aria-labelledby="aboutTitle">
     <div class="about-top"><p class="eyebrow">NAKED. / DOCUMENTI</p><button id="closeAbout" type="button" class="button secondary" aria-label="Chiudi About">×</button></div>
     <h2 id="aboutTitle">Simple PDF Sign</h2>
-    <p>Un tool di <a href="https://emanuelebdc.com/">Emanuele BDC</a> per aggiungere una firma visiva o un timbro a un PDF, senza caricarlo online.</p>
+    <p>Un tool di <a href="https://emanuelebdc.com/">Emanuele BDC</a> per aggiungere testo, una firma visiva o un timbro a un PDF, senza caricarlo online.</p>
     <ul class="about-notes">
-      <li><strong>File sul dispositivo.</strong> L’app non carica PDF o immagini. Salva una firma in questo browser solo se premi «Salva firma». Evita di farlo su dispositivi condivisi.</li>
+      <li><strong>File sul dispositivo.</strong> L’app non carica PDF, testi o immagini. Salva una firma in questo browser solo se premi «Salva firma». Evita di farlo su dispositivi condivisi.</li>
       <li><strong>Firma visiva.</strong> L’app non crea una firma digitale certificata. Conserva l’originale, soprattutto se è già firmato digitalmente.</li>
       <li><strong>Scorciatoie.</strong> ⌘/Ctrl + D, X, C, V: duplica, taglia, copia e incolla dentro l’app.</li>
     </ul>
@@ -75,21 +74,15 @@
     <div class="about-credit"><strong>Crediti</strong><br><a href="https://emanuelebdc.com/">Emanuele BDC</a> · <a href="THIRD_PARTY.md">PDF.js e pdf-lib</a> · <a href="APPLICATION-LICENSE.txt">Licenza MIT</a></div>
   </dialog>
   <dialog id="addDialog" aria-labelledby="addTitle">
-    <div class="about-top"><h2 id="addTitle">Aggiungi al PDF</h2><button id="closeAdd" type="button" class="button secondary" aria-label="Chiudi Aggiungi">×</button></div>
+    <div class="about-top"><h2 id="addTitle">Aggiungi una firma</h2><button id="closeAdd" type="button" class="button secondary" aria-label="Chiudi Aggiungi">×</button></div>
     <div class="about-actions">
       <button id="imageBtn" type="button" class="button secondary">Firma o timbro da file</button>
       <button id="drawBtn" type="button" class="button primary">Disegna firma</button>
-      <button id="textBtn" type="button" class="button secondary">Scrivi testo</button>
     </div>
     <div id="drawPane" class="add-pane" hidden>
       <p>Firma col dito, il mouse o la penna.</p>
       <canvas id="signatureCanvas" width="900" height="360" aria-label="Area per disegnare la firma"></canvas>
       <div class="about-actions"><button id="clearInk" type="button" class="button secondary">Cancella tratto</button><button id="addInk" type="button" class="button primary" disabled>Inserisci firma</button></div>
-    </div>
-    <div id="textPane" class="add-pane" hidden>
-      <label for="textValue">Nome, data o nota breve</label>
-      <textarea id="textValue" rows="3" maxlength="180" placeholder="Es. Emanuele BDC"></textarea>
-      <button id="addText" type="button" class="button primary">Inserisci testo</button>
     </div>
   </dialog>
   <input id="pdfInput" class="hidden-input" type="file" accept="application/pdf,.pdf">

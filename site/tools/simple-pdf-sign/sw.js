@@ -1,8 +1,8 @@
 const base = self.registration.scope;
 const prefix = 'pdf-sign:' + base + ':';
-const cache = prefix + 'v1';
+const cache = prefix + 'v2';
 const shell = './';
-const files = [shell,'styles.css','app.js','install.js','manifest.webmanifest','icon.svg','ridge.svg','icon-192.png','icon-512.png','APPLICATION-LICENSE.txt','THIRD_PARTY.md',
+const files = [shell,'styles.css','app.js','install.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','APPLICATION-LICENSE.txt','THIRD_PARTY.md',
   'vendor/pdf.min.mjs','vendor/pdf.worker.min.mjs','vendor/pdf-lib.min.js'];
 const urls = new Set(files.map(x=>new URL(x,base).href));
 self.addEventListener('install', event => event.waitUntil((async () => {
