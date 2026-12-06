@@ -1,6 +1,6 @@
 # NAKED. Personal Tools
 
-**An installable, local-first workbench for turning ideas, prompts and visual references into prototypes and build kits.** Seven independent browser tools, one shared interface, by [Emanuele BDC](https://emanuelebdc.com/).
+**An installable, local-first workbench for turning ideas, prompts and visual references into prototypes and build kits.** Eight independent browser tools, one shared interface, by [Emanuele BDC](https://emanuelebdc.com/).
 
 [Open the live workbench on Cloudflare](https://naked-personal-tools.emagumroad.workers.dev/)
 
@@ -19,6 +19,8 @@
 
 | [Transcript to Article](site/tools/transcript-to-article/index.html) | Cleans TXT, SRT and VTT and exports a draft as Markdown or HTML. No AI or upload. |
 
+| [Simple PDF Sign](site/tools/simple-pdf-sign/index.html) | Places a signature image or stamp on a PDF and exports a new copy. No upload or certified digital signature. |
+
 Tools and archived standalone releases are separate. The hub's install button uses its PWA manifest; browser-dependent capabilities like dictation, clipboard and microphone may require permission. Local files are not uploaded automatically by the hub; browser dictation can use the browser provider.
 
 ## Local launcher for macOS
@@ -29,10 +31,11 @@ Run from the root of this repository with Python 3 installed. No packages, AI ac
 ./naked
 ./naked palette
 ./naked transcript
+./naked pdf
 ./naked palette "/path/to/screenshot.png"
 ```
 
-- `./naked` opens a local browser menu with the seven site tools and the new Palette interface.
+- `./naked` opens a local browser menu with the eight site tools and the new Palette interface.
 - `./naked palette` opens the no-AI palette tool directly. Drop an image, or provide it on the command line. The tool samples pixels and exports CSS or JSON. It does not send the image to a server outside your computer.
 - Keep the Terminal window open. Press **Ctrl+C** to stop. If port 8765 is already in use, add `--port 8766`. Use `--no-browser` to print the local URL without opening it.
 - The local launcher runs separately from the public Cloudflare site. Existing tools keep their original capabilities; browser-provided dictation can still use the browser's provider if you opt in to it.

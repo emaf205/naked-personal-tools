@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = (ROOT.parent / "site").resolve()
 MAX_IMAGE = 32 * 1024 * 1024
 MIMES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
-         ".js": "text/javascript; charset=utf-8", ".webmanifest": "application/manifest+json"}
+         ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".webmanifest": "application/manifest+json"}
 
 def image_bytes(path):
     with path.expanduser().open("rb") as file:
@@ -46,7 +46,7 @@ def site_asset(path):
 
 def main():
     parser = argparse.ArgumentParser(description="Open NAKED tools in your local browser.")
-    parser.add_argument("tool", nargs="?", choices=("menu", "palette", "transcript"), default="menu")
+    parser.add_argument("tool", nargs="?", choices=("menu", "palette", "transcript", "pdf"), default="menu")
     parser.add_argument("image", nargs="?", type=Path, help="PNG, JPEG, GIF or WebP for palette")
     parser.add_argument("--port", type=int, default=8765, help="local port (default: 8765)")
     parser.add_argument("--no-browser", action="store_true", help="print the URL only")
@@ -113,6 +113,8 @@ def main():
         url += "palette/" + ("?image=" + token if token else "")
     elif args.tool == "transcript":
         url += "site/tools/transcript-to-article/index.html"
+    elif args.tool == "pdf":
+        url += "site/tools/simple-pdf-sign/index.html"
     print("NAKED local: " + url, flush=True)
     print("Keep this window open while working. Ctrl+C stops NAKED.", flush=True)
     with server:

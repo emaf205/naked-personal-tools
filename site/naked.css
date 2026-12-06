@@ -9,3 +9,5 @@ body.idea-tool header{background:var(--accent-light);border-bottom:2px solid #11
 .card-copy{display:flex;flex-direction:column;align-items:stretch;flex:1;min-width:0}.card-copy>*{grid-column:auto!important;grid-row:auto!important;align-self:stretch!important}.toolcard .card-copy strong{overflow-wrap:normal;word-break:normal;letter-spacing:-.05em}.toolcard .card-copy .go{margin-top:auto}.toolcard .card-copy p{margin-bottom:8px}.toolcard .card-copy small{line-height:1.25}@media(max-width:360px){.toolcard{grid-template-columns:90px minmax(0,1fr)}.toolcard .card-copy strong{font-size:24px}.card-art{min-height:180px}.card-copy{padding:10px}}
 
 .transcript-card .card-art{background:#ffcfb3}
+
+.pdf-sign-card .card-art{background:#a9e3ce}

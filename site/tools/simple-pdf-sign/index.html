@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Inserisci firme, timbri e immagini nei PDF direttamente dal browser.">
+  <title>NAKED. — Simple PDF Sign</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="toolbar">
+      <div class="brand"><a href="../../index.html">NAKED.</a> <span>Simple PDF Sign</span></div>
+      <div id="fileName" class="filename"></div>
+      <div class="actions">
+        <label id="insertLabel" class="button secondary disabled" for="imageInput">＋ Inserisci immagine</label>
+        <button id="newBtn" class="button secondary" type="button" hidden>Nuovo PDF</button>
+        <button id="exportBtn" class="button primary" type="button" disabled>Esporta PDF</button>
+      </div>
+    </header>
+
+    <section id="dropScreen" class="drop-screen">
+      <label id="dropZone" class="drop-zone" for="pdfInput">
+        <div class="pdf-icon">PDF</div>
+        <h1>Trascina qui il PDF</h1>
+        <p>oppure clicca per sceglierlo dal dispositivo</p>
+        <span class="button primary">Apri PDF</span>
+        <small>Nessun upload. Aggiungi un’immagine di firma o timbro, poi esporta una copia. Non crea una firma digitale certificata.</small>
+      </label>
+    </section>
+
+    <section id="viewer" class="viewer" hidden>
+      <div class="viewer-hint">Trascina le immagini per spostarle · usa l’angolo per ridimensionare · il pallino per ruotare</div>
+      <div id="pages" class="pages"></div>
+    </section>
+
+    <footer class="credit">
+      Made with <span aria-label="love">♥</span> in Milan by
+      <a href="mailto:emagumroad@gmail.com">Emanuele BDC</a>
+    </footer>
+  </main>
+
+  <input id="pdfInput" class="hidden-input" type="file" accept="application/pdf,.pdf">
+  <input id="imageInput" class="hidden-input" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
