@@ -19,7 +19,22 @@
 
 Tools and archived standalone releases are separate. The hub's install button uses its PWA manifest; browser-dependent capabilities like dictation, clipboard and microphone may require permission. Local files are not uploaded automatically by the hub; browser dictation can use the browser provider.
 
-## Run locally
+## Local launcher for macOS
+
+Run from the root of this repository with Python 3 installed. No packages, AI account or cloud API are required by the launcher or palette extraction.
+
+```bash
+./naked
+./naked palette
+./naked palette "/path/to/screenshot.png"
+```
+
+- `./naked` opens a local browser menu with the six existing tools and the new Palette interface.
+- `./naked palette` opens the no-AI palette tool directly. Drop an image, or provide it on the command line. The tool samples pixels and exports CSS or JSON. It does not send the image to a server outside your computer.
+- Keep the Terminal window open. Press **Ctrl+C** to stop. If port 8765 is already in use, add `--port 8766`. Use `--no-browser` to print the local URL without opening it.
+- The local launcher runs separately from the public Cloudflare site. Existing tools keep their original capabilities; browser-provided dictation can still use the browser's provider if you opt in to it.
+
+## Run just the existing site locally
 
 ```bash
 python3 -m http.server 8765 --directory site
