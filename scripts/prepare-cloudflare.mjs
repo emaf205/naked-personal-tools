@@ -1,4 +1,4 @@
-import { cp, mkdir, rm, stat, readFile } from 'node:fs/promises';
+import { cp, mkdir, rm, stat, readFile, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -21,4 +21,10 @@ await makeToolZip(studioTool, join(studioTool, 'studio-voce.zip'), {
   folder: 'studio-voce',
   extras: [['studio-voce-local.py', await readFile(join(root, 'local', 'studio-voce-local.py'))]],
 });
+// Count visits to the hosted catalog only; tools and portable ZIPs stay tracker-free.
+const catalogPath = join(output, 'index.html');
+const catalogHtml = await readFile(catalogPath, 'utf8');
+if (!/<\/body\s*>/i.test(catalogHtml)) throw new Error('Public catalog HTML has no body close');
+const analytics = "<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\":\"1bd60dc3c32542f6b5f47a3a7a09d4f3\",\"spa\":false}'></script>";
+await writeFile(catalogPath, catalogHtml.replace(/<\/body\s*>/i, tag => analytics + tag));
 console.log('Cloudflare public assets prepared from site/.');
